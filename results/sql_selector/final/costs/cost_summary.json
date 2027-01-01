@@ -1,0 +1,3015 @@
+{
+  "kind": "supplementary_all_cost_audit",
+  "note": "Supplementary all-cost timing audit using exact frozen 100k TEST tuples and prefit params from rishichowdhury11/sql-final-selector. Does NOT replace the original experiment or its verdict. Zero refitting, tuning, or decision changes.",
+  "sqlite": "3.45.1",
+  "orig_sqlite": "3.45.1",
+  "policies_measured": [
+    "cost_tree",
+    "strong_rule",
+    "cheap_ratio",
+    "prev_table",
+    "native"
+  ],
+  "primary_meta": {
+    "artifact_paths": {
+      "summary.json": "/kaggle/input/notebooks/rishichowdhury11/sql-final-selector/summary.json",
+      "train_records.json": "/kaggle/input/notebooks/rishichowdhury11/sql-final-selector/train_records.json",
+      "test_queries.json.gz": "/kaggle/input/notebooks/rishichowdhury11/sql-final-selector/test_queries.json.gz",
+      "excluded_queries.json.gz": "/kaggle/input/notebooks/rishichowdhury11/sql-final-selector/excluded_queries.json.gz",
+      "choices.json.gz": "/kaggle/input/notebooks/rishichowdhury11/sql-final-selector/choices.json.gz"
+    },
+    "artifact_shas": {
+      "summary.json": "e70e600d760e661278ad9d4b1517c13b8c3d8ebef2f832b202480997aef0c16d",
+      "train_records.json": "5b819d8b10143d79d180ef5d9a0f83479057e8f05377e435e77dad9b15c61e28",
+      "test_queries.json.gz": "bfc071663fc24d8bba61abc966fca5b59d74188582691e5fbb9db5138fd6f610",
+      "excluded_queries.json.gz": "2f64a6eec46ab96136ed51e91262ba4656d6fdd24cdcd95874329efa9b31a0ef",
+      "choices.json.gz": "e0a4bce39bf18505e6a4d41fccfe52ee72f9593762accb5a47079eb5ce0a8b8c"
+    },
+    "params_sha": "2023141970bc58b204c19e9465f171d5aa1e9da98a533ce6c8ee4b867051139c",
+    "per_policy_param_sha": {
+      "cost_tree": "a0ad22175961e9cfe29480bc34bf113a7f9561fa9b293da5b84b4d2b7ddc5715",
+      "strong_rule": "fbbe1e191415b905ababe593d2282e0757329cbc7af024e3dab75688ca397a9b",
+      "cheap_ratio": "361c7fbe848e5f90c046464c33c691616e856ce168a36e7799c6b3a9d5642eb6",
+      "prev_table": "d6ecb6530127a09c852b0ba6e8a3a79553cddbe5f044c0d556d23c61a2235826"
+    },
+    "orig_verdict": "FAIL",
+    "orig_sqlite": "3.45.1",
+    "prior_excluded_unique": 12096,
+    "all_excluded_unique": 16192,
+    "global_unique_test": 100000
+  },
+  "verification": {
+    "equivalence_vs_native_checks": 800000,
+    "native_executions": 200000,
+    "total_timed_executions": 1000000,
+    "choice_equality_checks": 400000
+  },
+  "sites": {
+    "boardgames": {
+      "seed": 990100,
+      "n": 10000,
+      "result_digest": "2320e66a7e94dba9091d924921ed394b9c12d7497d99b3bc4f36a463ab18ef6b",
+      "passes": [
+        {
+          "arm_order": [
+            "cost_tree",
+            "strong_rule",
+            "cheap_ratio",
+            "prev_table",
+            "native"
+          ],
+          "timings": {
+            "cost_tree": {
+              "load_ns": 58332443,
+              "db_build_ns": 85706779,
+              "stats_ns": 8298478,
+              "compile_ns": 727233,
+              "loop_wall_ns": 2364865606,
+              "close_ns": 5973394,
+              "total_wall_ns": 2523903933,
+              "sha_ns": 3094139,
+              "position_in_pass": 0
+            },
+            "strong_rule": {
+              "load_ns": 22720939,
+              "db_build_ns": 72411797,
+              "stats_ns": 8314338,
+              "compile_ns": 479136,
+              "loop_wall_ns": 2362844104,
+              "close_ns": 4205204,
+              "total_wall_ns": 2470975518,
+              "sha_ns": 2003264,
+              "position_in_pass": 1
+            },
+            "cheap_ratio": {
+              "load_ns": 21157748,
+              "db_build_ns": 72813375,
+              "stats_ns": 8145850,
+              "compile_ns": 441358,
+              "loop_wall_ns": 2430848465,
+              "close_ns": 3992422,
+              "total_wall_ns": 2537399218,
+              "sha_ns": 2076170,
+              "position_in_pass": 2
+            },
+            "prev_table": {
+              "load_ns": 29574240,
+              "db_build_ns": 79867820,
+              "stats_ns": 8520447,
+              "compile_ns": 576810,
+              "loop_wall_ns": 2436141952,
+              "close_ns": 3802828,
+              "total_wall_ns": 2558484097,
+              "sha_ns": 2026257,
+              "position_in_pass": 3
+            },
+            "native": {
+              "load_ns": 24269518,
+              "db_build_ns": 72698033,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 4161999913,
+              "close_ns": 3808133,
+              "total_wall_ns": 4262775597,
+              "sha_ns": 2008329,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "native",
+            "prev_table",
+            "cheap_ratio",
+            "strong_rule",
+            "cost_tree"
+          ],
+          "timings": {
+            "native": {
+              "load_ns": 21828699,
+              "db_build_ns": 77210859,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 4187392598,
+              "close_ns": 4076133,
+              "total_wall_ns": 4290508289,
+              "sha_ns": 2006740,
+              "position_in_pass": 0
+            },
+            "prev_table": {
+              "load_ns": 20627653,
+              "db_build_ns": 71902971,
+              "stats_ns": 8779068,
+              "compile_ns": 578525,
+              "loop_wall_ns": 2364910145,
+              "close_ns": 3890995,
+              "total_wall_ns": 2470689357,
+              "sha_ns": 2167045,
+              "position_in_pass": 1
+            },
+            "cheap_ratio": {
+              "load_ns": 20645458,
+              "db_build_ns": 72477509,
+              "stats_ns": 8241053,
+              "compile_ns": 428021,
+              "loop_wall_ns": 2395628070,
+              "close_ns": 3889463,
+              "total_wall_ns": 2501309574,
+              "sha_ns": 2077088,
+              "position_in_pass": 2
+            },
+            "strong_rule": {
+              "load_ns": 20706559,
+              "db_build_ns": 72401763,
+              "stats_ns": 8727407,
+              "compile_ns": 780939,
+              "loop_wall_ns": 2352556841,
+              "close_ns": 3866685,
+              "total_wall_ns": 2459040194,
+              "sha_ns": 2002733,
+              "position_in_pass": 3
+            },
+            "cost_tree": {
+              "load_ns": 23017312,
+              "db_build_ns": 73867621,
+              "stats_ns": 8477597,
+              "compile_ns": 694277,
+              "loop_wall_ns": 2400008648,
+              "close_ns": 3937340,
+              "total_wall_ns": 2510002795,
+              "sha_ns": 2017877,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 40674877.5,
+          "db_build_ns": 79787200.0,
+          "stats_ns": 8388037.5,
+          "compile_ns": 710755.0,
+          "loop_wall_ns": 2382437127.0,
+          "close_ns": 4955367.0,
+          "total_wall_ns": 2516953364.0,
+          "sha_ns": 2556008.0
+        },
+        "strong_rule": {
+          "load_ns": 21713749.0,
+          "db_build_ns": 72406780.0,
+          "stats_ns": 8520872.5,
+          "compile_ns": 630037.5,
+          "loop_wall_ns": 2357700472.5,
+          "close_ns": 4035944.5,
+          "total_wall_ns": 2465007856.0,
+          "sha_ns": 2002998.5
+        },
+        "cheap_ratio": {
+          "load_ns": 20901603.0,
+          "db_build_ns": 72645442.0,
+          "stats_ns": 8193451.5,
+          "compile_ns": 434689.5,
+          "loop_wall_ns": 2413238267.5,
+          "close_ns": 3940942.5,
+          "total_wall_ns": 2519354396.0,
+          "sha_ns": 2076629.0
+        },
+        "prev_table": {
+          "load_ns": 25100946.5,
+          "db_build_ns": 75885395.5,
+          "stats_ns": 8649757.5,
+          "compile_ns": 577667.5,
+          "loop_wall_ns": 2400526048.5,
+          "close_ns": 3846911.5,
+          "total_wall_ns": 2514586727.0,
+          "sha_ns": 2096651.0
+        },
+        "native": {
+          "load_ns": 23049108.5,
+          "db_build_ns": 74954446.0,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 4174696255.5,
+          "close_ns": 3942133.0,
+          "total_wall_ns": 4276641943.0,
+          "sha_ns": 2007534.5
+        }
+      }
+    },
+    "chess": {
+      "seed": 990101,
+      "n": 10000,
+      "result_digest": "b7d5e2779e886bf751b80fdf1bce844bf695f221008592af68e110d1d250291d",
+      "passes": [
+        {
+          "arm_order": [
+            "strong_rule",
+            "cheap_ratio",
+            "prev_table",
+            "native",
+            "cost_tree"
+          ],
+          "timings": {
+            "strong_rule": {
+              "load_ns": 49956011,
+              "db_build_ns": 57945724,
+              "stats_ns": 6842454,
+              "compile_ns": 557912,
+              "loop_wall_ns": 2012988837,
+              "close_ns": 3051473,
+              "total_wall_ns": 2131342411,
+              "sha_ns": 1566727,
+              "position_in_pass": 0
+            },
+            "cheap_ratio": {
+              "load_ns": 16417707,
+              "db_build_ns": 58482232,
+              "stats_ns": 6478023,
+              "compile_ns": 439965,
+              "loop_wall_ns": 2022729031,
+              "close_ns": 2974187,
+              "total_wall_ns": 2107521145,
+              "sha_ns": 1553376,
+              "position_in_pass": 1
+            },
+            "prev_table": {
+              "load_ns": 16117477,
+              "db_build_ns": 57114801,
+              "stats_ns": 6480697,
+              "compile_ns": 539570,
+              "loop_wall_ns": 2015886556,
+              "close_ns": 2973231,
+              "total_wall_ns": 2099112332,
+              "sha_ns": 1560541,
+              "position_in_pass": 2
+            },
+            "native": {
+              "load_ns": 15880208,
+              "db_build_ns": 61744705,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 3630656008,
+              "close_ns": 3106797,
+              "total_wall_ns": 3711387718,
+              "sha_ns": 1551686,
+              "position_in_pass": 3
+            },
+            "cost_tree": {
+              "load_ns": 16487376,
+              "db_build_ns": 56822040,
+              "stats_ns": 6611700,
+              "compile_ns": 676730,
+              "loop_wall_ns": 1990387057,
+              "close_ns": 2948362,
+              "total_wall_ns": 2073933265,
+              "sha_ns": 1552848,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "cost_tree",
+            "native",
+            "prev_table",
+            "cheap_ratio",
+            "strong_rule"
+          ],
+          "timings": {
+            "cost_tree": {
+              "load_ns": 16040105,
+              "db_build_ns": 57769308,
+              "stats_ns": 6539085,
+              "compile_ns": 666458,
+              "loop_wall_ns": 1986868401,
+              "close_ns": 2918368,
+              "total_wall_ns": 2070801725,
+              "sha_ns": 1581657,
+              "position_in_pass": 0
+            },
+            "native": {
+              "load_ns": 16263596,
+              "db_build_ns": 57444075,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 3578062486,
+              "close_ns": 2931595,
+              "total_wall_ns": 3654701752,
+              "sha_ns": 1577716,
+              "position_in_pass": 1
+            },
+            "prev_table": {
+              "load_ns": 19251121,
+              "db_build_ns": 57147981,
+              "stats_ns": 6789974,
+              "compile_ns": 554627,
+              "loop_wall_ns": 2069825040,
+              "close_ns": 2974464,
+              "total_wall_ns": 2156543207,
+              "sha_ns": 1582295,
+              "position_in_pass": 2
+            },
+            "cheap_ratio": {
+              "load_ns": 19856135,
+              "db_build_ns": 57057946,
+              "stats_ns": 6411080,
+              "compile_ns": 440789,
+              "loop_wall_ns": 2020900789,
+              "close_ns": 2929176,
+              "total_wall_ns": 2107595915,
+              "sha_ns": 1577688,
+              "position_in_pass": 3
+            },
+            "strong_rule": {
+              "load_ns": 18950734,
+              "db_build_ns": 57707499,
+              "stats_ns": 6706521,
+              "compile_ns": 446657,
+              "loop_wall_ns": 2009618222,
+              "close_ns": 2992213,
+              "total_wall_ns": 2096421846,
+              "sha_ns": 1553222,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 16263740.5,
+          "db_build_ns": 57295674.0,
+          "stats_ns": 6575392.5,
+          "compile_ns": 671594.0,
+          "loop_wall_ns": 1988627729.0,
+          "close_ns": 2933365.0,
+          "total_wall_ns": 2072367495.0,
+          "sha_ns": 1567252.5
+        },
+        "strong_rule": {
+          "load_ns": 34453372.5,
+          "db_build_ns": 57826611.5,
+          "stats_ns": 6774487.5,
+          "compile_ns": 502284.5,
+          "loop_wall_ns": 2011303529.5,
+          "close_ns": 3021843.0,
+          "total_wall_ns": 2113882128.5,
+          "sha_ns": 1559974.5
+        },
+        "cheap_ratio": {
+          "load_ns": 18136921.0,
+          "db_build_ns": 57770089.0,
+          "stats_ns": 6444551.5,
+          "compile_ns": 440377.0,
+          "loop_wall_ns": 2021814910.0,
+          "close_ns": 2951681.5,
+          "total_wall_ns": 2107558530.0,
+          "sha_ns": 1565532.0
+        },
+        "prev_table": {
+          "load_ns": 17684299.0,
+          "db_build_ns": 57131391.0,
+          "stats_ns": 6635335.5,
+          "compile_ns": 547098.5,
+          "loop_wall_ns": 2042855798.0,
+          "close_ns": 2973847.5,
+          "total_wall_ns": 2127827769.5,
+          "sha_ns": 1571418.0
+        },
+        "native": {
+          "load_ns": 16071902.0,
+          "db_build_ns": 59594390.0,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 3604359247.0,
+          "close_ns": 3019196.0,
+          "total_wall_ns": 3683044735.0,
+          "sha_ns": 1564701.0
+        }
+      }
+    },
+    "gardening": {
+      "seed": 990102,
+      "n": 10000,
+      "result_digest": "cc11cdfc288710f44518d6531c33426679973cdc2b6e548a8ec2900029d2548b",
+      "passes": [
+        {
+          "arm_order": [
+            "cheap_ratio",
+            "prev_table",
+            "native",
+            "cost_tree",
+            "strong_rule"
+          ],
+          "timings": {
+            "cheap_ratio": {
+              "load_ns": 62891061,
+              "db_build_ns": 77456307,
+              "stats_ns": 9995298,
+              "compile_ns": 478798,
+              "loop_wall_ns": 2169130012,
+              "close_ns": 4615306,
+              "total_wall_ns": 2324566782,
+              "sha_ns": 2216478,
+              "position_in_pass": 0
+            },
+            "prev_table": {
+              "load_ns": 23333894,
+              "db_build_ns": 77840205,
+              "stats_ns": 9813275,
+              "compile_ns": 558439,
+              "loop_wall_ns": 2197499901,
+              "close_ns": 4472949,
+              "total_wall_ns": 2313518663,
+              "sha_ns": 2220840,
+              "position_in_pass": 1
+            },
+            "native": {
+              "load_ns": 22311808,
+              "db_build_ns": 77396622,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 4270204139,
+              "close_ns": 4490641,
+              "total_wall_ns": 4374403210,
+              "sha_ns": 2216888,
+              "position_in_pass": 2
+            },
+            "cost_tree": {
+              "load_ns": 25605358,
+              "db_build_ns": 77309547,
+              "stats_ns": 9769163,
+              "compile_ns": 695210,
+              "loop_wall_ns": 2114529978,
+              "close_ns": 4448159,
+              "total_wall_ns": 2232357415,
+              "sha_ns": 2206252,
+              "position_in_pass": 3
+            },
+            "strong_rule": {
+              "load_ns": 22474975,
+              "db_build_ns": 77212911,
+              "stats_ns": 9552044,
+              "compile_ns": 455822,
+              "loop_wall_ns": 2102091439,
+              "close_ns": 4435623,
+              "total_wall_ns": 2216222814,
+              "sha_ns": 2231692,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "strong_rule",
+            "cost_tree",
+            "native",
+            "prev_table",
+            "cheap_ratio"
+          ],
+          "timings": {
+            "strong_rule": {
+              "load_ns": 27929803,
+              "db_build_ns": 81311192,
+              "stats_ns": 9612920,
+              "compile_ns": 465437,
+              "loop_wall_ns": 2160144528,
+              "close_ns": 4284834,
+              "total_wall_ns": 2283748714,
+              "sha_ns": 2208819,
+              "position_in_pass": 0
+            },
+            "cost_tree": {
+              "load_ns": 22204661,
+              "db_build_ns": 77253424,
+              "stats_ns": 9334061,
+              "compile_ns": 673333,
+              "loop_wall_ns": 2122337206,
+              "close_ns": 4341713,
+              "total_wall_ns": 2236144398,
+              "sha_ns": 2204032,
+              "position_in_pass": 1
+            },
+            "native": {
+              "load_ns": 21962361,
+              "db_build_ns": 75960280,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 4256527257,
+              "close_ns": 4493064,
+              "total_wall_ns": 4358942962,
+              "sha_ns": 2222727,
+              "position_in_pass": 2
+            },
+            "prev_table": {
+              "load_ns": 22484825,
+              "db_build_ns": 76655988,
+              "stats_ns": 9737343,
+              "compile_ns": 571848,
+              "loop_wall_ns": 2201000927,
+              "close_ns": 4451730,
+              "total_wall_ns": 2314902661,
+              "sha_ns": 2218950,
+              "position_in_pass": 3
+            },
+            "cheap_ratio": {
+              "load_ns": 21821814,
+              "db_build_ns": 76007774,
+              "stats_ns": 9275730,
+              "compile_ns": 447661,
+              "loop_wall_ns": 2147923164,
+              "close_ns": 4253826,
+              "total_wall_ns": 2259729969,
+              "sha_ns": 2227547,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 23905009.5,
+          "db_build_ns": 77281485.5,
+          "stats_ns": 9551612.0,
+          "compile_ns": 684271.5,
+          "loop_wall_ns": 2118433592.0,
+          "close_ns": 4394936.0,
+          "total_wall_ns": 2234250906.5,
+          "sha_ns": 2205142.0
+        },
+        "strong_rule": {
+          "load_ns": 25202389.0,
+          "db_build_ns": 79262051.5,
+          "stats_ns": 9582482.0,
+          "compile_ns": 460629.5,
+          "loop_wall_ns": 2131117983.5,
+          "close_ns": 4360228.5,
+          "total_wall_ns": 2249985764.0,
+          "sha_ns": 2220255.5
+        },
+        "cheap_ratio": {
+          "load_ns": 42356437.5,
+          "db_build_ns": 76732040.5,
+          "stats_ns": 9635514.0,
+          "compile_ns": 463229.5,
+          "loop_wall_ns": 2158526588.0,
+          "close_ns": 4434566.0,
+          "total_wall_ns": 2292148375.5,
+          "sha_ns": 2222012.5
+        },
+        "prev_table": {
+          "load_ns": 22909359.5,
+          "db_build_ns": 77248096.5,
+          "stats_ns": 9775309.0,
+          "compile_ns": 565143.5,
+          "loop_wall_ns": 2199250414.0,
+          "close_ns": 4462339.5,
+          "total_wall_ns": 2314210662.0,
+          "sha_ns": 2219895.0
+        },
+        "native": {
+          "load_ns": 22137084.5,
+          "db_build_ns": 76678451.0,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 4263365698.0,
+          "close_ns": 4491852.5,
+          "total_wall_ns": 4366673086.0,
+          "sha_ns": 2219807.5
+        }
+      }
+    },
+    "linguistics": {
+      "seed": 990103,
+      "n": 10000,
+      "result_digest": "ca8d72e768b695f4e9a8cc3b957059b06fdd2ce55426c54b052b18305d114e87",
+      "passes": [
+        {
+          "arm_order": [
+            "prev_table",
+            "native",
+            "cost_tree",
+            "strong_rule",
+            "cheap_ratio"
+          ],
+          "timings": {
+            "prev_table": {
+              "load_ns": 73115918,
+              "db_build_ns": 50821086,
+              "stats_ns": 6059690,
+              "compile_ns": 624805,
+              "loop_wall_ns": 1419085245,
+              "close_ns": 2963242,
+              "total_wall_ns": 1552669986,
+              "sha_ns": 1447994,
+              "position_in_pass": 0
+            },
+            "native": {
+              "load_ns": 17729036,
+              "db_build_ns": 50293834,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 2561402943,
+              "close_ns": 2860607,
+              "total_wall_ns": 2632286420,
+              "sha_ns": 1433057,
+              "position_in_pass": 1
+            },
+            "cost_tree": {
+              "load_ns": 14835094,
+              "db_build_ns": 50747710,
+              "stats_ns": 6052951,
+              "compile_ns": 806454,
+              "loop_wall_ns": 1385379475,
+              "close_ns": 2898472,
+              "total_wall_ns": 1460720156,
+              "sha_ns": 1455293,
+              "position_in_pass": 2
+            },
+            "strong_rule": {
+              "load_ns": 14967973,
+              "db_build_ns": 50624866,
+              "stats_ns": 6670963,
+              "compile_ns": 553404,
+              "loop_wall_ns": 1434122480,
+              "close_ns": 2854662,
+              "total_wall_ns": 1509794348,
+              "sha_ns": 1437863,
+              "position_in_pass": 3
+            },
+            "cheap_ratio": {
+              "load_ns": 16040202,
+              "db_build_ns": 52973404,
+              "stats_ns": 6701287,
+              "compile_ns": 524213,
+              "loop_wall_ns": 1403930022,
+              "close_ns": 2801327,
+              "total_wall_ns": 1482970455,
+              "sha_ns": 1434847,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "cheap_ratio",
+            "strong_rule",
+            "cost_tree",
+            "native",
+            "prev_table"
+          ],
+          "timings": {
+            "cheap_ratio": {
+              "load_ns": 18119603,
+              "db_build_ns": 49502881,
+              "stats_ns": 6216692,
+              "compile_ns": 514996,
+              "loop_wall_ns": 1406148437,
+              "close_ns": 2821443,
+              "total_wall_ns": 1483324052,
+              "sha_ns": 1502184,
+              "position_in_pass": 0
+            },
+            "strong_rule": {
+              "load_ns": 18470199,
+              "db_build_ns": 50036288,
+              "stats_ns": 6246135,
+              "compile_ns": 544162,
+              "loop_wall_ns": 1390859036,
+              "close_ns": 2844795,
+              "total_wall_ns": 1469000615,
+              "sha_ns": 1443214,
+              "position_in_pass": 1
+            },
+            "cost_tree": {
+              "load_ns": 15260733,
+              "db_build_ns": 50234379,
+              "stats_ns": 6186242,
+              "compile_ns": 770737,
+              "loop_wall_ns": 1383841448,
+              "close_ns": 2876384,
+              "total_wall_ns": 1459169923,
+              "sha_ns": 1445942,
+              "position_in_pass": 2
+            },
+            "native": {
+              "load_ns": 15604301,
+              "db_build_ns": 50300641,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 2586720224,
+              "close_ns": 2857910,
+              "total_wall_ns": 2655483076,
+              "sha_ns": 1448251,
+              "position_in_pass": 3
+            },
+            "prev_table": {
+              "load_ns": 14611277,
+              "db_build_ns": 49372563,
+              "stats_ns": 5956410,
+              "compile_ns": 637937,
+              "loop_wall_ns": 1473461987,
+              "close_ns": 2897699,
+              "total_wall_ns": 1546937873,
+              "sha_ns": 1450003,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 15047913.5,
+          "db_build_ns": 50491044.5,
+          "stats_ns": 6119596.5,
+          "compile_ns": 788595.5,
+          "loop_wall_ns": 1384610461.5,
+          "close_ns": 2887428.0,
+          "total_wall_ns": 1459945039.5,
+          "sha_ns": 1450617.5
+        },
+        "strong_rule": {
+          "load_ns": 16719086.0,
+          "db_build_ns": 50330577.0,
+          "stats_ns": 6458549.0,
+          "compile_ns": 548783.0,
+          "loop_wall_ns": 1412490758.0,
+          "close_ns": 2849728.5,
+          "total_wall_ns": 1489397481.5,
+          "sha_ns": 1440538.5
+        },
+        "cheap_ratio": {
+          "load_ns": 17079902.5,
+          "db_build_ns": 51238142.5,
+          "stats_ns": 6458989.5,
+          "compile_ns": 519604.5,
+          "loop_wall_ns": 1405039229.5,
+          "close_ns": 2811385.0,
+          "total_wall_ns": 1483147253.5,
+          "sha_ns": 1468515.5
+        },
+        "prev_table": {
+          "load_ns": 43863597.5,
+          "db_build_ns": 50096824.5,
+          "stats_ns": 6008050.0,
+          "compile_ns": 631371.0,
+          "loop_wall_ns": 1446273616.0,
+          "close_ns": 2930470.5,
+          "total_wall_ns": 1549803929.5,
+          "sha_ns": 1448998.5
+        },
+        "native": {
+          "load_ns": 16666668.5,
+          "db_build_ns": 50297237.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 2574061583.5,
+          "close_ns": 2859258.5,
+          "total_wall_ns": 2643884748.0,
+          "sha_ns": 1440654.0
+        }
+      }
+    },
+    "earthscience": {
+      "seed": 990104,
+      "n": 10000,
+      "result_digest": "616a46aa3e41e1ad51f5aedc5a91170ea1e485edc0007aa89f931526801b22a2",
+      "passes": [
+        {
+          "arm_order": [
+            "native",
+            "cost_tree",
+            "strong_rule",
+            "cheap_ratio",
+            "prev_table"
+          ],
+          "timings": {
+            "native": {
+              "load_ns": 45919972,
+              "db_build_ns": 26927929,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 1027746065,
+              "close_ns": 1661837,
+              "total_wall_ns": 1102255803,
+              "sha_ns": 831495,
+              "position_in_pass": 0
+            },
+            "cost_tree": {
+              "load_ns": 9034858,
+              "db_build_ns": 26262627,
+              "stats_ns": 3485434,
+              "compile_ns": 749880,
+              "loop_wall_ns": 872921804,
+              "close_ns": 1685535,
+              "total_wall_ns": 914140138,
+              "sha_ns": 838052,
+              "position_in_pass": 1
+            },
+            "strong_rule": {
+              "load_ns": 9196428,
+              "db_build_ns": 26053933,
+              "stats_ns": 3562180,
+              "compile_ns": 525506,
+              "loop_wall_ns": 873464161,
+              "close_ns": 1682426,
+              "total_wall_ns": 914484634,
+              "sha_ns": 834896,
+              "position_in_pass": 2
+            },
+            "cheap_ratio": {
+              "load_ns": 9109470,
+              "db_build_ns": 26275410,
+              "stats_ns": 3527549,
+              "compile_ns": 502357,
+              "loop_wall_ns": 875842095,
+              "close_ns": 1706061,
+              "total_wall_ns": 916962942,
+              "sha_ns": 811134,
+              "position_in_pass": 3
+            },
+            "prev_table": {
+              "load_ns": 12221561,
+              "db_build_ns": 26101511,
+              "stats_ns": 3500336,
+              "compile_ns": 620930,
+              "loop_wall_ns": 879291858,
+              "close_ns": 1703746,
+              "total_wall_ns": 923439942,
+              "sha_ns": 812340,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "prev_table",
+            "cheap_ratio",
+            "strong_rule",
+            "cost_tree",
+            "native"
+          ],
+          "timings": {
+            "prev_table": {
+              "load_ns": 9782654,
+              "db_build_ns": 26523402,
+              "stats_ns": 3406628,
+              "compile_ns": 585781,
+              "loop_wall_ns": 881932415,
+              "close_ns": 1679971,
+              "total_wall_ns": 923910851,
+              "sha_ns": 815377,
+              "position_in_pass": 0
+            },
+            "cheap_ratio": {
+              "load_ns": 9275533,
+              "db_build_ns": 26408803,
+              "stats_ns": 3417398,
+              "compile_ns": 618692,
+              "loop_wall_ns": 875873610,
+              "close_ns": 2038265,
+              "total_wall_ns": 917632301,
+              "sha_ns": 1334098,
+              "position_in_pass": 1
+            },
+            "strong_rule": {
+              "load_ns": 9220284,
+              "db_build_ns": 26167853,
+              "stats_ns": 3529109,
+              "compile_ns": 533496,
+              "loop_wall_ns": 869031755,
+              "close_ns": 1810788,
+              "total_wall_ns": 910293285,
+              "sha_ns": 811817,
+              "position_in_pass": 2
+            },
+            "cost_tree": {
+              "load_ns": 9249734,
+              "db_build_ns": 28768754,
+              "stats_ns": 3472092,
+              "compile_ns": 787348,
+              "loop_wall_ns": 886135862,
+              "close_ns": 1798015,
+              "total_wall_ns": 930211805,
+              "sha_ns": 810153,
+              "position_in_pass": 3
+            },
+            "native": {
+              "load_ns": 12469120,
+              "db_build_ns": 52661804,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 1043303842,
+              "close_ns": 1705093,
+              "total_wall_ns": 1110139859,
+              "sha_ns": 836285,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 9142296.0,
+          "db_build_ns": 27515690.5,
+          "stats_ns": 3478763.0,
+          "compile_ns": 768614.0,
+          "loop_wall_ns": 879528833.0,
+          "close_ns": 1741775.0,
+          "total_wall_ns": 922175971.5,
+          "sha_ns": 824102.5
+        },
+        "strong_rule": {
+          "load_ns": 9208356.0,
+          "db_build_ns": 26110893.0,
+          "stats_ns": 3545644.5,
+          "compile_ns": 529501.0,
+          "loop_wall_ns": 871247958.0,
+          "close_ns": 1746607.0,
+          "total_wall_ns": 912388959.5,
+          "sha_ns": 823356.5
+        },
+        "cheap_ratio": {
+          "load_ns": 9192501.5,
+          "db_build_ns": 26342106.5,
+          "stats_ns": 3472473.5,
+          "compile_ns": 560524.5,
+          "loop_wall_ns": 875857852.5,
+          "close_ns": 1872163.0,
+          "total_wall_ns": 917297621.5,
+          "sha_ns": 1072616.0
+        },
+        "prev_table": {
+          "load_ns": 11002107.5,
+          "db_build_ns": 26312456.5,
+          "stats_ns": 3453482.0,
+          "compile_ns": 603355.5,
+          "loop_wall_ns": 880612136.5,
+          "close_ns": 1691858.5,
+          "total_wall_ns": 923675396.5,
+          "sha_ns": 813858.5
+        },
+        "native": {
+          "load_ns": 29194546.0,
+          "db_build_ns": 39794866.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 1035524953.5,
+          "close_ns": 1683465.0,
+          "total_wall_ns": 1106197831.0,
+          "sha_ns": 833890.0
+        }
+      }
+    },
+    "emacs": {
+      "seed": 990105,
+      "n": 10000,
+      "result_digest": "13de9a06f695bcfc36930692452968b7f2fa4c5c2b5ef6f99cbb481ba27c17f5",
+      "passes": [
+        {
+          "arm_order": [
+            "cost_tree",
+            "strong_rule",
+            "cheap_ratio",
+            "prev_table",
+            "native"
+          ],
+          "timings": {
+            "cost_tree": {
+              "load_ns": 67868223,
+              "db_build_ns": 104369623,
+              "stats_ns": 13439201,
+              "compile_ns": 740003,
+              "loop_wall_ns": 2418068657,
+              "close_ns": 6222583,
+              "total_wall_ns": 2610708290,
+              "sha_ns": 3222353,
+              "position_in_pass": 0
+            },
+            "strong_rule": {
+              "load_ns": 30360258,
+              "db_build_ns": 103942571,
+              "stats_ns": 12776101,
+              "compile_ns": 460826,
+              "loop_wall_ns": 2420841311,
+              "close_ns": 6046342,
+              "total_wall_ns": 2574427409,
+              "sha_ns": 3003431,
+              "position_in_pass": 1
+            },
+            "cheap_ratio": {
+              "load_ns": 32796703,
+              "db_build_ns": 101548563,
+              "stats_ns": 13213227,
+              "compile_ns": 438104,
+              "loop_wall_ns": 2482290071,
+              "close_ns": 6132896,
+              "total_wall_ns": 2636419564,
+              "sha_ns": 3001780,
+              "position_in_pass": 2
+            },
+            "prev_table": {
+              "load_ns": 33445628,
+              "db_build_ns": 103309756,
+              "stats_ns": 12804998,
+              "compile_ns": 543992,
+              "loop_wall_ns": 2525509972,
+              "close_ns": 6145464,
+              "total_wall_ns": 2681759810,
+              "sha_ns": 3061422,
+              "position_in_pass": 3
+            },
+            "native": {
+              "load_ns": 32757846,
+              "db_build_ns": 103825549,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 7134447552,
+              "close_ns": 6054069,
+              "total_wall_ns": 7277085016,
+              "sha_ns": 3004994,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "native",
+            "prev_table",
+            "cheap_ratio",
+            "strong_rule",
+            "cost_tree"
+          ],
+          "timings": {
+            "native": {
+              "load_ns": 32908326,
+              "db_build_ns": 102148886,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 7146946046,
+              "close_ns": 5925637,
+              "total_wall_ns": 7287928895,
+              "sha_ns": 3074707,
+              "position_in_pass": 0
+            },
+            "prev_table": {
+              "load_ns": 29939134,
+              "db_build_ns": 102764320,
+              "stats_ns": 12985022,
+              "compile_ns": 556735,
+              "loop_wall_ns": 2451109882,
+              "close_ns": 6098036,
+              "total_wall_ns": 2603453129,
+              "sha_ns": 3021559,
+              "position_in_pass": 1
+            },
+            "cheap_ratio": {
+              "load_ns": 30316227,
+              "db_build_ns": 100146578,
+              "stats_ns": 12474633,
+              "compile_ns": 420543,
+              "loop_wall_ns": 2501292825,
+              "close_ns": 6384180,
+              "total_wall_ns": 2651034986,
+              "sha_ns": 3010734,
+              "position_in_pass": 2
+            },
+            "strong_rule": {
+              "load_ns": 29223691,
+              "db_build_ns": 100592618,
+              "stats_ns": 12885568,
+              "compile_ns": 434192,
+              "loop_wall_ns": 2501643066,
+              "close_ns": 5888890,
+              "total_wall_ns": 2650668025,
+              "sha_ns": 2988819,
+              "position_in_pass": 3
+            },
+            "cost_tree": {
+              "load_ns": 29757759,
+              "db_build_ns": 100445781,
+              "stats_ns": 12674092,
+              "compile_ns": 675402,
+              "loop_wall_ns": 2415191773,
+              "close_ns": 5916093,
+              "total_wall_ns": 2564660900,
+              "sha_ns": 2997827,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 48812991.0,
+          "db_build_ns": 102407702.0,
+          "stats_ns": 13056646.5,
+          "compile_ns": 707702.5,
+          "loop_wall_ns": 2416630215.0,
+          "close_ns": 6069338.0,
+          "total_wall_ns": 2587684595.0,
+          "sha_ns": 3110090.0
+        },
+        "strong_rule": {
+          "load_ns": 29791974.5,
+          "db_build_ns": 102267594.5,
+          "stats_ns": 12830834.5,
+          "compile_ns": 447509.0,
+          "loop_wall_ns": 2461242188.5,
+          "close_ns": 5967616.0,
+          "total_wall_ns": 2612547717.0,
+          "sha_ns": 2996125.0
+        },
+        "cheap_ratio": {
+          "load_ns": 31556465.0,
+          "db_build_ns": 100847570.5,
+          "stats_ns": 12843930.0,
+          "compile_ns": 429323.5,
+          "loop_wall_ns": 2491791448.0,
+          "close_ns": 6258538.0,
+          "total_wall_ns": 2643727275.0,
+          "sha_ns": 3006257.0
+        },
+        "prev_table": {
+          "load_ns": 31692381.0,
+          "db_build_ns": 103037038.0,
+          "stats_ns": 12895010.0,
+          "compile_ns": 550363.5,
+          "loop_wall_ns": 2488309927.0,
+          "close_ns": 6121750.0,
+          "total_wall_ns": 2642606469.5,
+          "sha_ns": 3041490.5
+        },
+        "native": {
+          "load_ns": 32833086.0,
+          "db_build_ns": 102987217.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 7140696799.0,
+          "close_ns": 5989853.0,
+          "total_wall_ns": 7282506955.5,
+          "sha_ns": 3039850.5
+        }
+      }
+    },
+    "aviation": {
+      "seed": 990106,
+      "n": 10000,
+      "result_digest": "81182173392b85ff2af93082b7f2bef18c72209525048b1340e67b75c1a840ae",
+      "passes": [
+        {
+          "arm_order": [
+            "strong_rule",
+            "cheap_ratio",
+            "prev_table",
+            "native",
+            "cost_tree"
+          ],
+          "timings": {
+            "strong_rule": {
+              "load_ns": 84458749,
+              "db_build_ns": 141689327,
+              "stats_ns": 17578489,
+              "compile_ns": 474937,
+              "loop_wall_ns": 5764577970,
+              "close_ns": 7797197,
+              "total_wall_ns": 6016576669,
+              "sha_ns": 3949768,
+              "position_in_pass": 0
+            },
+            "cheap_ratio": {
+              "load_ns": 38401714,
+              "db_build_ns": 140370785,
+              "stats_ns": 17269877,
+              "compile_ns": 479256,
+              "loop_wall_ns": 5728035840,
+              "close_ns": 7863333,
+              "total_wall_ns": 5932420805,
+              "sha_ns": 3882050,
+              "position_in_pass": 1
+            },
+            "prev_table": {
+              "load_ns": 37718135,
+              "db_build_ns": 139418745,
+              "stats_ns": 16624541,
+              "compile_ns": 586787,
+              "loop_wall_ns": 5814707180,
+              "close_ns": 7644622,
+              "total_wall_ns": 6016700010,
+              "sha_ns": 3864485,
+              "position_in_pass": 2
+            },
+            "native": {
+              "load_ns": 37342807,
+              "db_build_ns": 138016203,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 10645333502,
+              "close_ns": 7859621,
+              "total_wall_ns": 10828552133,
+              "sha_ns": 3891425,
+              "position_in_pass": 3
+            },
+            "cost_tree": {
+              "load_ns": 37616825,
+              "db_build_ns": 140123868,
+              "stats_ns": 16811627,
+              "compile_ns": 730483,
+              "loop_wall_ns": 5773307778,
+              "close_ns": 9241520,
+              "total_wall_ns": 5977832101,
+              "sha_ns": 3891601,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "cost_tree",
+            "native",
+            "prev_table",
+            "cheap_ratio",
+            "strong_rule"
+          ],
+          "timings": {
+            "cost_tree": {
+              "load_ns": 40938307,
+              "db_build_ns": 138824154,
+              "stats_ns": 17304998,
+              "compile_ns": 706988,
+              "loop_wall_ns": 5755696093,
+              "close_ns": 7419875,
+              "total_wall_ns": 5960890415,
+              "sha_ns": 4028953,
+              "position_in_pass": 0
+            },
+            "native": {
+              "load_ns": 37630982,
+              "db_build_ns": 139874046,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 10655948076,
+              "close_ns": 7776443,
+              "total_wall_ns": 10841229547,
+              "sha_ns": 3885260,
+              "position_in_pass": 1
+            },
+            "prev_table": {
+              "load_ns": 38748181,
+              "db_build_ns": 139995464,
+              "stats_ns": 16576459,
+              "compile_ns": 615857,
+              "loop_wall_ns": 5841047384,
+              "close_ns": 7731546,
+              "total_wall_ns": 6044714891,
+              "sha_ns": 4126010,
+              "position_in_pass": 2
+            },
+            "cheap_ratio": {
+              "load_ns": 37944871,
+              "db_build_ns": 142475907,
+              "stats_ns": 16935120,
+              "compile_ns": 433420,
+              "loop_wall_ns": 5764496981,
+              "close_ns": 7540494,
+              "total_wall_ns": 5969826793,
+              "sha_ns": 3873997,
+              "position_in_pass": 3
+            },
+            "strong_rule": {
+              "load_ns": 38026524,
+              "db_build_ns": 143077501,
+              "stats_ns": 17255360,
+              "compile_ns": 439690,
+              "loop_wall_ns": 5756204137,
+              "close_ns": 7613210,
+              "total_wall_ns": 5962616422,
+              "sha_ns": 4021191,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 39277566.0,
+          "db_build_ns": 139474011.0,
+          "stats_ns": 17058312.5,
+          "compile_ns": 718735.5,
+          "loop_wall_ns": 5764501935.5,
+          "close_ns": 8330697.5,
+          "total_wall_ns": 5969361258.0,
+          "sha_ns": 3960277.0
+        },
+        "strong_rule": {
+          "load_ns": 61242636.5,
+          "db_build_ns": 142383414.0,
+          "stats_ns": 17416924.5,
+          "compile_ns": 457313.5,
+          "loop_wall_ns": 5760391053.5,
+          "close_ns": 7705203.5,
+          "total_wall_ns": 5989596545.5,
+          "sha_ns": 3985479.5
+        },
+        "cheap_ratio": {
+          "load_ns": 38173292.5,
+          "db_build_ns": 141423346.0,
+          "stats_ns": 17102498.5,
+          "compile_ns": 456338.0,
+          "loop_wall_ns": 5746266410.5,
+          "close_ns": 7701913.5,
+          "total_wall_ns": 5951123799.0,
+          "sha_ns": 3878023.5
+        },
+        "prev_table": {
+          "load_ns": 38233158.0,
+          "db_build_ns": 139707104.5,
+          "stats_ns": 16600500.0,
+          "compile_ns": 601322.0,
+          "loop_wall_ns": 5827877282.0,
+          "close_ns": 7688084.0,
+          "total_wall_ns": 6030707450.5,
+          "sha_ns": 3995247.5
+        },
+        "native": {
+          "load_ns": 37486894.5,
+          "db_build_ns": 138945124.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 10650640789.0,
+          "close_ns": 7818032.0,
+          "total_wall_ns": 10834890840.0,
+          "sha_ns": 3888342.5
+        }
+      }
+    },
+    "pets": {
+      "seed": 990107,
+      "n": 10000,
+      "result_digest": "993e92c36b3a9fa8b64fcf854385425cc77fbf6fb2526244b0dbf2a71e457d4b",
+      "passes": [
+        {
+          "arm_order": [
+            "cheap_ratio",
+            "prev_table",
+            "native",
+            "cost_tree",
+            "strong_rule"
+          ],
+          "timings": {
+            "cheap_ratio": {
+              "load_ns": 44421263,
+              "db_build_ns": 35905841,
+              "stats_ns": 4787858,
+              "compile_ns": 415590,
+              "loop_wall_ns": 1085783047,
+              "close_ns": 2272637,
+              "total_wall_ns": 1173586236,
+              "sha_ns": 1081328,
+              "position_in_pass": 0
+            },
+            "prev_table": {
+              "load_ns": 11597644,
+              "db_build_ns": 35730914,
+              "stats_ns": 4621031,
+              "compile_ns": 539094,
+              "loop_wall_ns": 1095164206,
+              "close_ns": 2295042,
+              "total_wall_ns": 1149947931,
+              "sha_ns": 1125323,
+              "position_in_pass": 1
+            },
+            "native": {
+              "load_ns": 12745248,
+              "db_build_ns": 47227977,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 2041507048,
+              "close_ns": 2249614,
+              "total_wall_ns": 2103729887,
+              "sha_ns": 1131177,
+              "position_in_pass": 2
+            },
+            "cost_tree": {
+              "load_ns": 11632832,
+              "db_build_ns": 35752411,
+              "stats_ns": 4764078,
+              "compile_ns": 689713,
+              "loop_wall_ns": 1080354467,
+              "close_ns": 2244372,
+              "total_wall_ns": 1135437873,
+              "sha_ns": 1072676,
+              "position_in_pass": 3
+            },
+            "strong_rule": {
+              "load_ns": 11524026,
+              "db_build_ns": 35350543,
+              "stats_ns": 4558252,
+              "compile_ns": 553862,
+              "loop_wall_ns": 1070979087,
+              "close_ns": 2204161,
+              "total_wall_ns": 1125169931,
+              "sha_ns": 1194692,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "strong_rule",
+            "cost_tree",
+            "native",
+            "prev_table",
+            "cheap_ratio"
+          ],
+          "timings": {
+            "strong_rule": {
+              "load_ns": 11551496,
+              "db_build_ns": 35224233,
+              "stats_ns": 4806179,
+              "compile_ns": 432318,
+              "loop_wall_ns": 1073484148,
+              "close_ns": 2194981,
+              "total_wall_ns": 1127693355,
+              "sha_ns": 1074194,
+              "position_in_pass": 0
+            },
+            "cost_tree": {
+              "load_ns": 11755793,
+              "db_build_ns": 35647289,
+              "stats_ns": 4572505,
+              "compile_ns": 680948,
+              "loop_wall_ns": 1076168332,
+              "close_ns": 2186144,
+              "total_wall_ns": 1131011011,
+              "sha_ns": 1080067,
+              "position_in_pass": 1
+            },
+            "native": {
+              "load_ns": 11461891,
+              "db_build_ns": 35395872,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 1984487368,
+              "close_ns": 2255262,
+              "total_wall_ns": 2033600393,
+              "sha_ns": 1112714,
+              "position_in_pass": 2
+            },
+            "prev_table": {
+              "load_ns": 11676375,
+              "db_build_ns": 35352348,
+              "stats_ns": 4748634,
+              "compile_ns": 539235,
+              "loop_wall_ns": 1086357687,
+              "close_ns": 2248971,
+              "total_wall_ns": 1140923250,
+              "sha_ns": 1068786,
+              "position_in_pass": 3
+            },
+            "cheap_ratio": {
+              "load_ns": 19867751,
+              "db_build_ns": 50213971,
+              "stats_ns": 6719492,
+              "compile_ns": 631401,
+              "loop_wall_ns": 1080806527,
+              "close_ns": 2477563,
+              "total_wall_ns": 1160716705,
+              "sha_ns": 1076398,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 11694312.5,
+          "db_build_ns": 35699850.0,
+          "stats_ns": 4668291.5,
+          "compile_ns": 685330.5,
+          "loop_wall_ns": 1078261399.5,
+          "close_ns": 2215258.0,
+          "total_wall_ns": 1133224442.0,
+          "sha_ns": 1076371.5
+        },
+        "strong_rule": {
+          "load_ns": 11537761.0,
+          "db_build_ns": 35287388.0,
+          "stats_ns": 4682215.5,
+          "compile_ns": 493090.0,
+          "loop_wall_ns": 1072231617.5,
+          "close_ns": 2199571.0,
+          "total_wall_ns": 1126431643.0,
+          "sha_ns": 1134443.0
+        },
+        "cheap_ratio": {
+          "load_ns": 32144507.0,
+          "db_build_ns": 43059906.0,
+          "stats_ns": 5753675.0,
+          "compile_ns": 523495.5,
+          "loop_wall_ns": 1083294787.0,
+          "close_ns": 2375100.0,
+          "total_wall_ns": 1167151470.5,
+          "sha_ns": 1078863.0
+        },
+        "prev_table": {
+          "load_ns": 11637009.5,
+          "db_build_ns": 35541631.0,
+          "stats_ns": 4684832.5,
+          "compile_ns": 539164.5,
+          "loop_wall_ns": 1090760946.5,
+          "close_ns": 2272006.5,
+          "total_wall_ns": 1145435590.5,
+          "sha_ns": 1097054.5
+        },
+        "native": {
+          "load_ns": 12103569.5,
+          "db_build_ns": 41311924.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 2012997208.0,
+          "close_ns": 2252438.0,
+          "total_wall_ns": 2068665140.0,
+          "sha_ns": 1121945.5
+        }
+      }
+    },
+    "outdoors": {
+      "seed": 990108,
+      "n": 10000,
+      "result_digest": "0988e01fcac8ea12f17974a6e5505b29863a39286fe07373beaa6b37b8560e4a",
+      "passes": [
+        {
+          "arm_order": [
+            "prev_table",
+            "native",
+            "cost_tree",
+            "strong_rule",
+            "cheap_ratio"
+          ],
+          "timings": {
+            "prev_table": {
+              "load_ns": 42464435,
+              "db_build_ns": 38911765,
+              "stats_ns": 4954152,
+              "compile_ns": 526499,
+              "loop_wall_ns": 1883012063,
+              "close_ns": 2224362,
+              "total_wall_ns": 1972093276,
+              "sha_ns": 1090999,
+              "position_in_pass": 0
+            },
+            "native": {
+              "load_ns": 15098082,
+              "db_build_ns": 39147122,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 3169522393,
+              "close_ns": 2294142,
+              "total_wall_ns": 3226061739,
+              "sha_ns": 1111930,
+              "position_in_pass": 1
+            },
+            "cost_tree": {
+              "load_ns": 12383003,
+              "db_build_ns": 39005247,
+              "stats_ns": 4867815,
+              "compile_ns": 670386,
+              "loop_wall_ns": 1887904991,
+              "close_ns": 2289794,
+              "total_wall_ns": 1947121236,
+              "sha_ns": 1109655,
+              "position_in_pass": 2
+            },
+            "strong_rule": {
+              "load_ns": 12709603,
+              "db_build_ns": 39698457,
+              "stats_ns": 5200343,
+              "compile_ns": 453325,
+              "loop_wall_ns": 1950010626,
+              "close_ns": 2252713,
+              "total_wall_ns": 2010325067,
+              "sha_ns": 1093343,
+              "position_in_pass": 3
+            },
+            "cheap_ratio": {
+              "load_ns": 11848585,
+              "db_build_ns": 38525137,
+              "stats_ns": 4807708,
+              "compile_ns": 418814,
+              "loop_wall_ns": 1889270967,
+              "close_ns": 2275301,
+              "total_wall_ns": 1947146512,
+              "sha_ns": 1115115,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "cheap_ratio",
+            "strong_rule",
+            "cost_tree",
+            "native",
+            "prev_table"
+          ],
+          "timings": {
+            "cheap_ratio": {
+              "load_ns": 14113598,
+              "db_build_ns": 38628892,
+              "stats_ns": 4775718,
+              "compile_ns": 434223,
+              "loop_wall_ns": 1887828329,
+              "close_ns": 2221644,
+              "total_wall_ns": 1948002404,
+              "sha_ns": 1087849,
+              "position_in_pass": 0
+            },
+            "strong_rule": {
+              "load_ns": 12559606,
+              "db_build_ns": 39184110,
+              "stats_ns": 4905007,
+              "compile_ns": 456148,
+              "loop_wall_ns": 1878465673,
+              "close_ns": 2267365,
+              "total_wall_ns": 1937837909,
+              "sha_ns": 1103214,
+              "position_in_pass": 1
+            },
+            "cost_tree": {
+              "load_ns": 15232218,
+              "db_build_ns": 39761082,
+              "stats_ns": 4800035,
+              "compile_ns": 675712,
+              "loop_wall_ns": 1883245464,
+              "close_ns": 2433975,
+              "total_wall_ns": 1946148486,
+              "sha_ns": 1238769,
+              "position_in_pass": 2
+            },
+            "native": {
+              "load_ns": 12367367,
+              "db_build_ns": 39487115,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 3218029189,
+              "close_ns": 2448739,
+              "total_wall_ns": 3272332410,
+              "sha_ns": 1104084,
+              "position_in_pass": 3
+            },
+            "prev_table": {
+              "load_ns": 12428414,
+              "db_build_ns": 39132320,
+              "stats_ns": 4873702,
+              "compile_ns": 529436,
+              "loop_wall_ns": 1892276813,
+              "close_ns": 2248986,
+              "total_wall_ns": 1951489671,
+              "sha_ns": 1119975,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 13807610.5,
+          "db_build_ns": 39383164.5,
+          "stats_ns": 4833925.0,
+          "compile_ns": 673049.0,
+          "loop_wall_ns": 1885575227.5,
+          "close_ns": 2361884.5,
+          "total_wall_ns": 1946634861.0,
+          "sha_ns": 1174212.0
+        },
+        "strong_rule": {
+          "load_ns": 12634604.5,
+          "db_build_ns": 39441283.5,
+          "stats_ns": 5052675.0,
+          "compile_ns": 454736.5,
+          "loop_wall_ns": 1914238149.5,
+          "close_ns": 2260039.0,
+          "total_wall_ns": 1974081488.0,
+          "sha_ns": 1098278.5
+        },
+        "cheap_ratio": {
+          "load_ns": 12981091.5,
+          "db_build_ns": 38577014.5,
+          "stats_ns": 4791713.0,
+          "compile_ns": 426518.5,
+          "loop_wall_ns": 1888549648.0,
+          "close_ns": 2248472.5,
+          "total_wall_ns": 1947574458.0,
+          "sha_ns": 1101482.0
+        },
+        "prev_table": {
+          "load_ns": 27446424.5,
+          "db_build_ns": 39022042.5,
+          "stats_ns": 4913927.0,
+          "compile_ns": 527967.5,
+          "loop_wall_ns": 1887644438.0,
+          "close_ns": 2236674.0,
+          "total_wall_ns": 1961791473.5,
+          "sha_ns": 1105487.0
+        },
+        "native": {
+          "load_ns": 13732724.5,
+          "db_build_ns": 39317118.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 3193775791.0,
+          "close_ns": 2371440.5,
+          "total_wall_ns": 3249197074.5,
+          "sha_ns": 1108007.0
+        }
+      }
+    },
+    "fitness": {
+      "seed": 990109,
+      "n": 10000,
+      "result_digest": "6138247f51f9801bd4948c595bf4d1a17c516ed5fba74337a311b8d6b77fd43a",
+      "passes": [
+        {
+          "arm_order": [
+            "native",
+            "cost_tree",
+            "strong_rule",
+            "cheap_ratio",
+            "prev_table"
+          ],
+          "timings": {
+            "native": {
+              "load_ns": 49854634,
+              "db_build_ns": 54680337,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 3018504782,
+              "close_ns": 3177676,
+              "total_wall_ns": 3126217429,
+              "sha_ns": 1571347,
+              "position_in_pass": 0
+            },
+            "cost_tree": {
+              "load_ns": 16023989,
+              "db_build_ns": 54632293,
+              "stats_ns": 6661364,
+              "compile_ns": 665946,
+              "loop_wall_ns": 1557307104,
+              "close_ns": 3093692,
+              "total_wall_ns": 1638384388,
+              "sha_ns": 1542079,
+              "position_in_pass": 1
+            },
+            "strong_rule": {
+              "load_ns": 17389586,
+              "db_build_ns": 53880704,
+              "stats_ns": 6769235,
+              "compile_ns": 464108,
+              "loop_wall_ns": 1615585250,
+              "close_ns": 3013288,
+              "total_wall_ns": 1697102171,
+              "sha_ns": 1506809,
+              "position_in_pass": 2
+            },
+            "cheap_ratio": {
+              "load_ns": 17991275,
+              "db_build_ns": 55119577,
+              "stats_ns": 6691908,
+              "compile_ns": 456841,
+              "loop_wall_ns": 1577674436,
+              "close_ns": 3169150,
+              "total_wall_ns": 1661103187,
+              "sha_ns": 1554315,
+              "position_in_pass": 3
+            },
+            "prev_table": {
+              "load_ns": 16233559,
+              "db_build_ns": 55250587,
+              "stats_ns": 6652402,
+              "compile_ns": 536889,
+              "loop_wall_ns": 1583513360,
+              "close_ns": 3109592,
+              "total_wall_ns": 1665296389,
+              "sha_ns": 1518463,
+              "position_in_pass": 4
+            }
+          }
+        },
+        {
+          "arm_order": [
+            "prev_table",
+            "cheap_ratio",
+            "strong_rule",
+            "cost_tree",
+            "native"
+          ],
+          "timings": {
+            "prev_table": {
+              "load_ns": 17057017,
+              "db_build_ns": 55525303,
+              "stats_ns": 6719103,
+              "compile_ns": 525686,
+              "loop_wall_ns": 1577525012,
+              "close_ns": 3358439,
+              "total_wall_ns": 1660710560,
+              "sha_ns": 1516200,
+              "position_in_pass": 0
+            },
+            "cheap_ratio": {
+              "load_ns": 18500160,
+              "db_build_ns": 54066273,
+              "stats_ns": 6655652,
+              "compile_ns": 427891,
+              "loop_wall_ns": 1579250485,
+              "close_ns": 3138493,
+              "total_wall_ns": 1662038954,
+              "sha_ns": 1527186,
+              "position_in_pass": 1
+            },
+            "strong_rule": {
+              "load_ns": 16329581,
+              "db_build_ns": 53902438,
+              "stats_ns": 6913392,
+              "compile_ns": 436855,
+              "loop_wall_ns": 1560356512,
+              "close_ns": 3083405,
+              "total_wall_ns": 1641022183,
+              "sha_ns": 1520767,
+              "position_in_pass": 2
+            },
+            "cost_tree": {
+              "load_ns": 19316370,
+              "db_build_ns": 54564591,
+              "stats_ns": 6722931,
+              "compile_ns": 727092,
+              "loop_wall_ns": 1613717099,
+              "close_ns": 3277716,
+              "total_wall_ns": 1698325799,
+              "sha_ns": 1512921,
+              "position_in_pass": 3
+            },
+            "native": {
+              "load_ns": 15561729,
+              "db_build_ns": 54895232,
+              "stats_ns": 0,
+              "compile_ns": 0,
+              "loop_wall_ns": 3024727510,
+              "close_ns": 3160414,
+              "total_wall_ns": 3098344885,
+              "sha_ns": 1522511,
+              "position_in_pass": 4
+            }
+          }
+        }
+      ],
+      "mean_timings": {
+        "cost_tree": {
+          "load_ns": 17670179.5,
+          "db_build_ns": 54598442.0,
+          "stats_ns": 6692147.5,
+          "compile_ns": 696519.0,
+          "loop_wall_ns": 1585512101.5,
+          "close_ns": 3185704.0,
+          "total_wall_ns": 1668355093.5,
+          "sha_ns": 1527500.0
+        },
+        "strong_rule": {
+          "load_ns": 16859583.5,
+          "db_build_ns": 53891571.0,
+          "stats_ns": 6841313.5,
+          "compile_ns": 450481.5,
+          "loop_wall_ns": 1587970881.0,
+          "close_ns": 3048346.5,
+          "total_wall_ns": 1669062177.0,
+          "sha_ns": 1513788.0
+        },
+        "cheap_ratio": {
+          "load_ns": 18245717.5,
+          "db_build_ns": 54592925.0,
+          "stats_ns": 6673780.0,
+          "compile_ns": 442366.0,
+          "loop_wall_ns": 1578462460.5,
+          "close_ns": 3153821.5,
+          "total_wall_ns": 1661571070.5,
+          "sha_ns": 1540750.5
+        },
+        "prev_table": {
+          "load_ns": 16645288.0,
+          "db_build_ns": 55387945.0,
+          "stats_ns": 6685752.5,
+          "compile_ns": 531287.5,
+          "loop_wall_ns": 1580519186.0,
+          "close_ns": 3234015.5,
+          "total_wall_ns": 1663003474.5,
+          "sha_ns": 1517331.5
+        },
+        "native": {
+          "load_ns": 32708181.5,
+          "db_build_ns": 54787784.5,
+          "stats_ns": 0.0,
+          "compile_ns": 0.0,
+          "loop_wall_ns": 3021616146.0,
+          "close_ns": 3169045.0,
+          "total_wall_ns": 3112281157.0,
+          "sha_ns": 1546929.0
+        }
+      }
+    }
+  },
+  "offline_supplementary": {
+    "passes": [
+      {
+        "train_load_ns": 412319184,
+        "train_sha_ns": 11390365,
+        "train_panel_gen_ns": 21312076,
+        "train_label_loop_overhead_ns": 11291547,
+        "train_close_ns": 22208611,
+        "fit_prep_unaltered_ns": {
+          "cost_tree": 9211296,
+          "strong_rule": 2248879,
+          "cheap_ratio": 3298016,
+          "prev_table": 2126127
+        },
+        "fit_prep_dedup_ns": {
+          "cost_tree": 2165220,
+          "strong_rule": 2248879,
+          "cheap_ratio": 3298016,
+          "prev_table": 2126127
+        },
+        "post_fit_diag_ns": {
+          "cost_tree": 805920,
+          "strong_rule": 487634,
+          "cheap_ratio": 976057,
+          "prev_table": 8030268
+        },
+        "per_site": {
+          "3dprinting": {
+            "load_ns": 73744949,
+            "sha_ns": 745645,
+            "panel_gen_ns": 2700758,
+            "label_loop_ns": 1397375,
+            "close_ns": 1455888
+          },
+          "astronomy": {
+            "load_ns": 59470327,
+            "sha_ns": 1825261,
+            "panel_gen_ns": 2632078,
+            "label_loop_ns": 1315841,
+            "close_ns": 3528568
+          },
+          "devops": {
+            "load_ns": 41130528,
+            "sha_ns": 691344,
+            "panel_gen_ns": 2660542,
+            "label_loop_ns": 1835439,
+            "close_ns": 1764697
+          },
+          "anime": {
+            "load_ns": 51775703,
+            "sha_ns": 1644376,
+            "panel_gen_ns": 2692077,
+            "label_loop_ns": 1300684,
+            "close_ns": 2978541
+          },
+          "bioinformatics": {
+            "load_ns": 33672093,
+            "sha_ns": 691355,
+            "panel_gen_ns": 2653720,
+            "label_loop_ns": 1351055,
+            "close_ns": 1252545
+          },
+          "engineering": {
+            "load_ns": 45677029,
+            "sha_ns": 1940526,
+            "panel_gen_ns": 2620524,
+            "label_loop_ns": 1336792,
+            "close_ns": 3570287
+          },
+          "economics": {
+            "load_ns": 46019023,
+            "sha_ns": 1769475,
+            "panel_gen_ns": 2632624,
+            "label_loop_ns": 1377950,
+            "close_ns": 3485677
+          },
+          "chinese": {
+            "load_ns": 60829532,
+            "sha_ns": 2082383,
+            "panel_gen_ns": 2719753,
+            "label_loop_ns": 1376411,
+            "close_ns": 4172408
+          }
+        }
+      },
+      {
+        "train_load_ns": 129622367,
+        "train_sha_ns": 11407121,
+        "train_panel_gen_ns": 22546888,
+        "train_label_loop_overhead_ns": 11798722,
+        "train_close_ns": 21543406,
+        "fit_prep_unaltered_ns": {
+          "prev_table": 2239092,
+          "cheap_ratio": 2954811,
+          "strong_rule": 2283654,
+          "cost_tree": 9113297
+        },
+        "fit_prep_dedup_ns": {
+          "prev_table": 2239092,
+          "cheap_ratio": 2954811,
+          "strong_rule": 2283654,
+          "cost_tree": 2608114
+        },
+        "post_fit_diag_ns": {
+          "prev_table": 8061889,
+          "cheap_ratio": 953410,
+          "strong_rule": 501010,
+          "cost_tree": 809801
+        },
+        "per_site": {
+          "chinese": {
+            "load_ns": 21985999,
+            "sha_ns": 2071726,
+            "panel_gen_ns": 3934652,
+            "label_loop_ns": 1952809,
+            "close_ns": 4088208
+          },
+          "economics": {
+            "load_ns": 22014405,
+            "sha_ns": 1772615,
+            "panel_gen_ns": 2629353,
+            "label_loop_ns": 1372542,
+            "close_ns": 3639875
+          },
+          "engineering": {
+            "load_ns": 20468485,
+            "sha_ns": 1920270,
+            "panel_gen_ns": 2634888,
+            "label_loop_ns": 1339240,
+            "close_ns": 3489767
+          },
+          "bioinformatics": {
+            "load_ns": 8357652,
+            "sha_ns": 738734,
+            "panel_gen_ns": 2659847,
+            "label_loop_ns": 1425291,
+            "close_ns": 1325054
+          },
+          "anime": {
+            "load_ns": 20565976,
+            "sha_ns": 1648555,
+            "panel_gen_ns": 2666856,
+            "label_loop_ns": 1419173,
+            "close_ns": 3031991
+          },
+          "devops": {
+            "load_ns": 8074377,
+            "sha_ns": 694032,
+            "panel_gen_ns": 2658995,
+            "label_loop_ns": 1444597,
+            "close_ns": 1233480
+          },
+          "astronomy": {
+            "load_ns": 19171414,
+            "sha_ns": 1813862,
+            "panel_gen_ns": 2669050,
+            "label_loop_ns": 1418204,
+            "close_ns": 3290929
+          },
+          "3dprinting": {
+            "load_ns": 8984059,
+            "sha_ns": 747327,
+            "panel_gen_ns": 2693247,
+            "label_loop_ns": 1426866,
+            "close_ns": 1444102
+          }
+        }
+      }
+    ],
+    "mean": {
+      "train_load_ns": 270970775.5,
+      "train_sha_ns": 11398743.0,
+      "train_panel_gen_ns": 21929482.0,
+      "train_label_loop_overhead_ns": 11545134.5,
+      "train_close_ns": 21876008.5,
+      "fit_prep_unaltered_ns": {
+        "cost_tree": 9162296.5,
+        "strong_rule": 2266266.5,
+        "cheap_ratio": 3126413.5,
+        "prev_table": 2182609.5
+      },
+      "fit_prep_dedup_ns": {
+        "cost_tree": 2386667.0,
+        "strong_rule": 2266266.5,
+        "cheap_ratio": 3126413.5,
+        "prev_table": 2182609.5
+      },
+      "post_fit_diag_ns": {
+        "cost_tree": 807860.5,
+        "strong_rule": 494322.0,
+        "cheap_ratio": 964733.5,
+        "prev_table": 8046078.5
+      }
+    },
+    "stage0": {
+      "total_with_sha_ns": 318276540,
+      "read_parse_ns": 212468293,
+      "sha_ns": 12941957,
+      "excl_sha_ns": 305334583,
+      "reads": 10,
+      "prior_unique": 12096
+    }
+  },
+  "accounting": {
+    "cost_tree": {
+      "orig_serving_ns": 22526028915.5,
+      "orig_offline_fixed_ns": 8750748035,
+      "orig_all_in_ns": 31276776950.5,
+      "wall_test_load_ns": 236296496.5,
+      "wall_test_db_build_ns": 663934264.0,
+      "wall_test_stats_ns": 80422724.5,
+      "wall_test_compile_ns": 7105166.5,
+      "wall_test_loop_ns": 21484118621.5,
+      "wall_test_close_ns": 39075753.0,
+      "wall_serving_ns": 22510953026.0,
+      "wall_minus_orig_serving_ns": -15075889.5,
+      "test_sha_ns": 19451573.0,
+      "supp_train_load_ns": 270970775.5,
+      "supp_train_sha_ns": 11398743.0,
+      "supp_train_close_ns": 21876008.5,
+      "supp_train_label_loop_ns": 11545134.5,
+      "supp_train_panel_gen_ns": 21929482.0,
+      "supp_fit_prep_dedup_ns": 2386667.0,
+      "supp_fit_prep_unaltered_ns": 9162296.5,
+      "supp_post_fit_diag_ns": 807860.5,
+      "supp_stage0_excl_sha_ns": 305334583,
+      "supp_stage0_with_sha_ns": 318276540,
+      "supp_offline_core_ns": 306778585.5,
+      "supp_offline_recomp_ns": 313554215.0,
+      "supp_offline_strict_ns": 347690300.5,
+      "offline_core_ns": 9057526620.5,
+      "offline_recomp_ns": 9064302250.0,
+      "offline_strict_ns": 9098438335.5,
+      "offline_strict_plus_stage0_ns": 9416714875.5,
+      "total_all_in_core_ns": 31568479646.5,
+      "total_all_in_recomp_ns": 31575255276.0,
+      "total_all_in_strict_ns": 31628842934.5,
+      "total_all_in_strict_plus_stage0_ns": 31947119474.5
+    },
+    "strong_rule": {
+      "orig_serving_ns": 22483938707.0,
+      "orig_offline_fixed_ns": 5493567159,
+      "orig_all_in_ns": 27977505866.0,
+      "wall_test_load_ns": 239363512.5,
+      "wall_test_db_build_ns": 659208164.0,
+      "wall_test_stats_ns": 81705998.5,
+      "wall_test_compile_ns": 4974366.0,
+      "wall_test_loop_ns": 21579934591.5,
+      "wall_test_close_ns": 37195127.5,
+      "wall_serving_ns": 22602381760.0,
+      "wall_minus_orig_serving_ns": 118443053.0,
+      "test_sha_ns": 18775237.5,
+      "supp_train_load_ns": 270970775.5,
+      "supp_train_sha_ns": 11398743.0,
+      "supp_train_close_ns": 21876008.5,
+      "supp_train_label_loop_ns": 11545134.5,
+      "supp_train_panel_gen_ns": 21929482.0,
+      "supp_fit_prep_dedup_ns": 2266266.5,
+      "supp_fit_prep_unaltered_ns": 2266266.5,
+      "supp_post_fit_diag_ns": 494322.0,
+      "supp_stage0_excl_sha_ns": 305334583,
+      "supp_stage0_with_sha_ns": 318276540,
+      "supp_offline_core_ns": 306658185.0,
+      "supp_offline_recomp_ns": 306658185.0,
+      "supp_offline_strict_ns": 340480732.0,
+      "offline_core_ns": 5800225344.0,
+      "offline_recomp_ns": 5800225344.0,
+      "offline_strict_ns": 5834047891.0,
+      "offline_strict_plus_stage0_ns": 6152324431.0,
+      "total_all_in_core_ns": 28402607104.0,
+      "total_all_in_recomp_ns": 28402607104.0,
+      "total_all_in_strict_ns": 28455204888.5,
+      "total_all_in_strict_plus_stage0_ns": 28773481428.5
+    },
+    "cheap_ratio": {
+      "orig_serving_ns": 22678929199.0,
+      "orig_offline_fixed_ns": 4992678613.0,
+      "orig_all_in_ns": 27671607812.0,
+      "wall_test_load_ns": 240768439.0,
+      "wall_test_db_build_ns": 663228582.5,
+      "wall_test_stats_ns": 81370576.5,
+      "wall_test_compile_ns": 4696466.5,
+      "wall_test_loop_ns": 21662841601.5,
+      "wall_test_close_ns": 37748583.5,
+      "wall_serving_ns": 22690654249.5,
+      "wall_minus_orig_serving_ns": 11725050.5,
+      "test_sha_ns": 19010681.0,
+      "supp_train_load_ns": 270970775.5,
+      "supp_train_sha_ns": 11398743.0,
+      "supp_train_close_ns": 21876008.5,
+      "supp_train_label_loop_ns": 11545134.5,
+      "supp_train_panel_gen_ns": 21929482.0,
+      "supp_fit_prep_dedup_ns": 3126413.5,
+      "supp_fit_prep_unaltered_ns": 3126413.5,
+      "supp_post_fit_diag_ns": 964733.5,
+      "supp_stage0_excl_sha_ns": 305334583,
+      "supp_stage0_with_sha_ns": 318276540,
+      "supp_offline_core_ns": 307518332.0,
+      "supp_offline_recomp_ns": 307518332.0,
+      "supp_offline_strict_ns": 341811290.5,
+      "offline_core_ns": 5300196945.0,
+      "offline_recomp_ns": 5300196945.0,
+      "offline_strict_ns": 5334489903.5,
+      "offline_strict_plus_stage0_ns": 5652766443.5,
+      "total_all_in_core_ns": 27990851194.5,
+      "total_all_in_recomp_ns": 27990851194.5,
+      "total_all_in_strict_ns": 28044154834.0,
+      "total_all_in_strict_plus_stage0_ns": 28362431374.0
+    },
+    "prev_table": {
+      "orig_serving_ns": 22768736471.5,
+      "orig_offline_fixed_ns": 5279523339.0,
+      "orig_all_in_ns": 28048259810.5,
+      "wall_test_load_ns": 246214571.0,
+      "wall_test_db_build_ns": 659369925.0,
+      "wall_test_stats_ns": 80301956.0,
+      "wall_test_compile_ns": 5674741.0,
+      "wall_test_loop_ns": 21844629792.5,
+      "wall_test_close_ns": 37457957.5,
+      "wall_serving_ns": 22873648943.0,
+      "wall_minus_orig_serving_ns": 104912471.5,
+      "test_sha_ns": 18907432.0,
+      "supp_train_load_ns": 270970775.5,
+      "supp_train_sha_ns": 11398743.0,
+      "supp_train_close_ns": 21876008.5,
+      "supp_train_label_loop_ns": 11545134.5,
+      "supp_train_panel_gen_ns": 21929482.0,
+      "supp_fit_prep_dedup_ns": 2182609.5,
+      "supp_fit_prep_unaltered_ns": 2182609.5,
+      "supp_post_fit_diag_ns": 8046078.5,
+      "supp_stage0_excl_sha_ns": 305334583,
+      "supp_stage0_with_sha_ns": 318276540,
+      "supp_offline_core_ns": 306574528.0,
+      "supp_offline_recomp_ns": 306574528.0,
+      "supp_offline_strict_ns": 347948831.5,
+      "offline_core_ns": 5586097867.0,
+      "offline_recomp_ns": 5586097867.0,
+      "offline_strict_ns": 5627472170.5,
+      "offline_strict_plus_stage0_ns": 5945748710.5,
+      "total_all_in_core_ns": 28459746810.0,
+      "total_all_in_recomp_ns": 28459746810.0,
+      "total_all_in_strict_ns": 28520028545.5,
+      "total_all_in_strict_plus_stage0_ns": 28838305085.5
+    },
+    "native": {
+      "orig_serving_ns": 43254509862.0,
+      "orig_offline_fixed_ns": 0.0,
+      "orig_all_in_ns": 43254509862.0,
+      "wall_test_load_ns": 235983765.5,
+      "wall_test_db_build_ns": 678668560.5,
+      "wall_test_stats_ns": 0.0,
+      "wall_test_compile_ns": 0.0,
+      "wall_test_loop_ns": 41671734470.5,
+      "wall_test_close_ns": 37596713.5,
+      "wall_serving_ns": 42623983510.0,
+      "wall_minus_orig_serving_ns": -630526352.0,
+      "test_sha_ns": 18771661.5,
+      "supp_train_load_ns": 0.0,
+      "supp_train_sha_ns": 0.0,
+      "supp_train_close_ns": 0.0,
+      "supp_train_label_loop_ns": 0.0,
+      "supp_train_panel_gen_ns": 0.0,
+      "supp_fit_prep_dedup_ns": 0.0,
+      "supp_fit_prep_unaltered_ns": 0.0,
+      "supp_post_fit_diag_ns": 0.0,
+      "supp_stage0_excl_sha_ns": 0.0,
+      "supp_stage0_with_sha_ns": 0.0,
+      "supp_offline_core_ns": 0.0,
+      "supp_offline_recomp_ns": 0.0,
+      "supp_offline_strict_ns": 0.0,
+      "offline_core_ns": 0.0,
+      "offline_recomp_ns": 0.0,
+      "offline_strict_ns": 0.0,
+      "offline_strict_plus_stage0_ns": 0.0,
+      "total_all_in_core_ns": 42623983510.0,
+      "total_all_in_recomp_ns": 42623983510.0,
+      "total_all_in_strict_ns": 42642755171.5,
+      "total_all_in_strict_plus_stage0_ns": 42642755171.5
+    }
+  },
+  "per_site_wall_ns": {
+    "cost_tree": [
+      2516953364.0,
+      2072367495.0,
+      2234250906.5,
+      1459945039.5,
+      922175971.5,
+      2587684595.0,
+      5969361258.0,
+      1133224442.0,
+      1946634861.0,
+      1668355093.5
+    ],
+    "strong_rule": [
+      2465007856.0,
+      2113882128.5,
+      2249985764.0,
+      1489397481.5,
+      912388959.5,
+      2612547717.0,
+      5989596545.5,
+      1126431643.0,
+      1974081488.0,
+      1669062177.0
+    ],
+    "cheap_ratio": [
+      2519354396.0,
+      2107558530.0,
+      2292148375.5,
+      1483147253.5,
+      917297621.5,
+      2643727275.0,
+      5951123799.0,
+      1167151470.5,
+      1947574458.0,
+      1661571070.5
+    ],
+    "prev_table": [
+      2514586727.0,
+      2127827769.5,
+      2314210662.0,
+      1549803929.5,
+      923675396.5,
+      2642606469.5,
+      6030707450.5,
+      1145435590.5,
+      1961791473.5,
+      1663003474.5
+    ],
+    "native": [
+      4276641943.0,
+      3683044735.0,
+      4366673086.0,
+      2643884748.0,
+      1106197831.0,
+      7282506955.5,
+      10834890840.0,
+      2068665140.0,
+      3249197074.5,
+      3112281157.0
+    ]
+  },
+  "per_site_sha_ns": {
+    "cost_tree": [
+      2556008.0,
+      1567252.5,
+      2205142.0,
+      1450617.5,
+      824102.5,
+      3110090.0,
+      3960277.0,
+      1076371.5,
+      1174212.0,
+      1527500.0
+    ],
+    "strong_rule": [
+      2002998.5,
+      1559974.5,
+      2220255.5,
+      1440538.5,
+      823356.5,
+      2996125.0,
+      3985479.5,
+      1134443.0,
+      1098278.5,
+      1513788.0
+    ],
+    "cheap_ratio": [
+      2076629.0,
+      1565532.0,
+      2222012.5,
+      1468515.5,
+      1072616.0,
+      3006257.0,
+      3878023.5,
+      1078863.0,
+      1101482.0,
+      1540750.5
+    ],
+    "prev_table": [
+      2096651.0,
+      1571418.0,
+      2219895.0,
+      1448998.5,
+      813858.5,
+      3041490.5,
+      3995247.5,
+      1097054.5,
+      1105487.0,
+      1517331.5
+    ],
+    "native": [
+      2007534.5,
+      1564701.0,
+      2219807.5,
+      1440654.0,
+      833890.0,
+      3039850.5,
+      3888342.5,
+      1121945.5,
+      1108007.0,
+      1546929.0
+    ]
+  },
+  "comparisons": {
+    "serving_wall": {
+      "strong_rule": {
+        "saving": 0.0040450929008643,
+        "ci95_low": -0.003893298099337189,
+        "ci95_high": 0.011002977645327242,
+        "loso_min": 0.0024362008637889287,
+        "loso_max": 0.007119808306857767,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 7,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": 0.006700756912069283,
+        "pass1_saving": 0.001374337573139317
+      },
+      "cheap_ratio": {
+        "saving": 0.00791961401923702,
+        "ci95_low": 0.0009550167802407084,
+        "ci95_high": 0.017403341728071193,
+        "loso_min": 0.005971209619585527,
+        "loso_max": 0.01182462573160692,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 7,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": 0.00904741086243166,
+        "pass1_saving": 0.0067888865942273835
+      },
+      "prev_table": {
+        "saving": 0.01585649573899728,
+        "ci95_low": 0.007626371157432835,
+        "ci95_high": 0.027000035493600003,
+        "loso_min": 0.012794926375954696,
+        "loso_max": 0.01793120675829074,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 8,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": 0.018248080564516878,
+        "pass1_saving": 0.01345246285259527
+      },
+      "native": {
+        "saving": 0.47187120554514306,
+        "ci95_low": 0.4150089236869384,
+        "ci95_high": 0.5369214724259325,
+        "loso_min": 0.43626383577164984,
+        "loso_max": 0.48001135654448546,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 10,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": 0.47204436230570745,
+        "pass1_saving": 0.4716978799374222
+      }
+    },
+    "all_in_core": {
+      "strong_rule": {
+        "saving": -0.1114641529528515,
+        "ci95_low": -0.148090803310788,
+        "ci95_high": -0.08237603941160557,
+        "loso_min": -0.14215438937504477,
+        "loso_max": -0.11480758406173086,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": -0.10908974190453069,
+        "pass1_saving": -0.11384929534180155
+      },
+      "cheap_ratio": {
+        "saving": -0.12781420711860947,
+        "ci95_low": -0.16953212099307163,
+        "ci95_high": -0.09666214864093763,
+        "loso_min": -0.16149886652984402,
+        "loso_max": -0.1319645790999171,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": -0.12675711578872928,
+        "pass1_saving": -0.12887352462485557
+      },
+      "prev_table": {
+        "saving": -0.1092326244943147,
+        "ci95_low": -0.1485433087988524,
+        "ci95_high": -0.07905715052739248,
+        "loso_min": -0.14133815444294928,
+        "loso_max": -0.11295119825899191,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": -0.10704906322720098,
+        "pass1_saving": -0.1114253156174454
+      },
+      "native": {
+        "saving": 0.2593728448892223,
+        "ci95_low": 0.09891002403521656,
+        "ci95_high": 0.3567029424298175,
+        "loso_min": 0.17997780860092838,
+        "loso_max": 0.26185120006288953,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 9,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": 0.2596495055244936,
+        "pass1_saving": 0.2590959144789712
+      }
+    },
+    "all_in_recomp": {
+      "strong_rule": {
+        "saving": -0.11170270955701067,
+        "ci95_low": -0.14840324552127815,
+        "ci95_high": -0.08255666069421486,
+        "loso_min": -0.14245669724583787,
+        "loso_max": -0.11505405826082171,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": -0.10932776184635262,
+        "pass1_saving": -0.11408839103378643
+      },
+      "cheap_ratio": {
+        "saving": -0.12805627297980515,
+        "ci95_low": -0.16986179813730057,
+        "ci95_high": -0.09684724096340938,
+        "loso_min": -0.16180629453829498,
+        "loso_max": -0.13221484656043825,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": -0.1269989272968648,
+        "pass1_saving": -0.12911584537476517
+      },
+      "prev_table": {
+        "saving": -0.10947070213939125,
+        "ci95_low": -0.14886175319234124,
+        "ci95_high": -0.07923567655687618,
+        "loso_min": -0.14164024627093164,
+        "loso_max": -0.11319726202743063,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": -0.10728664522229803,
+        "pass1_saving": -0.1116638909849017
+      },
+      "native": {
+        "saving": 0.2592138820485387,
+        "ci95_low": 0.09866410036820562,
+        "ci95_high": 0.3565969422801323,
+        "loso_min": 0.1797860896870468,
+        "loso_max": 0.2616880018241302,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 9,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222,
+        "pass0_saving": 0.25949062011156,
+        "pass1_saving": 0.25893687413503685
+      }
+    },
+    "all_in_strict": {
+      "strong_rule": {
+        "saving": -0.11153102071960852,
+        "ci95_low": -0.14810470975371545,
+        "ci95_high": -0.08244881680737964,
+        "loso_min": -0.1421935785944508,
+        "loso_max": -0.11487368895593364,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      },
+      "cheap_ratio": {
+        "saving": -0.12782300346430908,
+        "ci95_low": -0.16944285958819777,
+        "ci95_high": -0.09672245307281117,
+        "loso_min": -0.16145337877569532,
+        "loso_max": -0.1319798972547297,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      },
+      "prev_table": {
+        "saving": -0.10900460299470915,
+        "ci95_low": -0.14814267914746235,
+        "ci95_high": -0.07892082061934991,
+        "loso_min": -0.14098953128368708,
+        "loso_max": -0.11271037457386268,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      },
+      "native": {
+        "saving": 0.2582833166549491,
+        "ci95_low": 0.09738045841933958,
+        "ci95_high": 0.35583054919019225,
+        "loso_min": 0.17872338932068965,
+        "loso_max": 0.26073653448955714,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 9,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      }
+    },
+    "all_in_strict_plus_stage0": {
+      "strong_rule": {
+        "saving": -0.1102973254691566,
+        "ci95_low": -0.14595663157848676,
+        "ci95_high": -0.08175330956812138,
+        "loso_min": -0.14020687622129158,
+        "loso_max": -0.11356136852893806,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      },
+      "cheap_ratio": {
+        "saving": -0.12638860375652072,
+        "ci95_low": -0.16697628241695311,
+        "ci95_high": -0.09589008680003232,
+        "loso_min": -0.1591600848193344,
+        "loso_max": -0.13044928905360154,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      },
+      "prev_table": {
+        "saving": -0.10780156391934148,
+        "ci95_low": -0.145969652741224,
+        "ci95_high": -0.0782722378838802,
+        "loso_min": -0.13902169920914642,
+        "loso_max": -0.11142523791396264,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      },
+      "native": {
+        "saving": 0.250819527349592,
+        "ci95_low": 0.08616380487577269,
+        "ci95_high": 0.35010599294757555,
+        "loso_min": 0.16972164527150269,
+        "loso_max": 0.2530738163866859,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 8,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261222
+      }
+    }
+  },
+  "comparisons_audit_seed": {
+    "serving_wall": {
+      "strong_rule": {
+        "saving": 0.0040450929008643,
+        "ci95_low": -0.003756898409827064,
+        "ci95_high": 0.01091454498908796,
+        "loso_min": 0.0024362008637889287,
+        "loso_max": 0.007119808306857767,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 7,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": 0.006700756912069283,
+        "pass1_saving": 0.001374337573139317
+      },
+      "cheap_ratio": {
+        "saving": 0.00791961401923702,
+        "ci95_low": 0.0010580764083334114,
+        "ci95_high": 0.01719309052920448,
+        "loso_min": 0.005971209619585527,
+        "loso_max": 0.01182462573160692,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 7,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": 0.00904741086243166,
+        "pass1_saving": 0.0067888865942273835
+      },
+      "prev_table": {
+        "saving": 0.01585649573899728,
+        "ci95_low": 0.00771608050730363,
+        "ci95_high": 0.02691916010081885,
+        "loso_min": 0.012794926375954696,
+        "loso_max": 0.01793120675829074,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 8,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": 0.018248080564516878,
+        "pass1_saving": 0.01345246285259527
+      },
+      "native": {
+        "saving": 0.47187120554514306,
+        "ci95_low": 0.4141979104807448,
+        "ci95_high": 0.5378122322693941,
+        "loso_min": 0.43626383577164984,
+        "loso_max": 0.48001135654448546,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 10,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": 0.47204436230570745,
+        "pass1_saving": 0.4716978799374222
+      }
+    },
+    "all_in_core": {
+      "strong_rule": {
+        "saving": -0.1114641529528515,
+        "ci95_low": -0.14824507929981123,
+        "ci95_high": -0.08279845704777632,
+        "loso_min": -0.14215438937504477,
+        "loso_max": -0.11480758406173086,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": -0.10908974190453069,
+        "pass1_saving": -0.11384929534180155
+      },
+      "cheap_ratio": {
+        "saving": -0.12781420711860947,
+        "ci95_low": -0.1688314626849521,
+        "ci95_high": -0.09790157745758574,
+        "loso_min": -0.16149886652984402,
+        "loso_max": -0.1319645790999171,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": -0.12675711578872928,
+        "pass1_saving": -0.12887352462485557
+      },
+      "prev_table": {
+        "saving": -0.1092326244943147,
+        "ci95_low": -0.14831034810390303,
+        "ci95_high": -0.08009265164316973,
+        "loso_min": -0.14133815444294928,
+        "loso_max": -0.11295119825899191,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": -0.10704906322720098,
+        "pass1_saving": -0.1114253156174454
+      },
+      "native": {
+        "saving": 0.2593728448892223,
+        "ci95_low": 0.09994531824630061,
+        "ci95_high": 0.3575659525023925,
+        "loso_min": 0.17997780860092838,
+        "loso_max": 0.26185120006288953,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 9,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": 0.2596495055244936,
+        "pass1_saving": 0.2590959144789712
+      }
+    },
+    "all_in_recomp": {
+      "strong_rule": {
+        "saving": -0.11170270955701067,
+        "ci95_low": -0.14855334805438686,
+        "ci95_high": -0.08297712969589674,
+        "loso_min": -0.14245669724583787,
+        "loso_max": -0.11505405826082171,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": -0.10932776184635262,
+        "pass1_saving": -0.11408839103378643
+      },
+      "cheap_ratio": {
+        "saving": -0.12805627297980515,
+        "ci95_low": -0.16914930693877092,
+        "ci95_high": -0.09808728937071516,
+        "loso_min": -0.16180629453829498,
+        "loso_max": -0.13221484656043825,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": -0.1269989272968648,
+        "pass1_saving": -0.12911584537476517
+      },
+      "prev_table": {
+        "saving": -0.10947070213939125,
+        "ci95_low": -0.1486277264768187,
+        "ci95_high": -0.08027376727178281,
+        "loso_min": -0.14164024627093164,
+        "loso_max": -0.11319726202743063,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": -0.10728664522229803,
+        "pass1_saving": -0.1116638909849017
+      },
+      "native": {
+        "saving": 0.2592138820485387,
+        "ci95_low": 0.09970310941217432,
+        "ci95_high": 0.3574496567302698,
+        "loso_min": 0.1797860896870468,
+        "loso_max": 0.2616880018241302,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 9,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223,
+        "pass0_saving": 0.25949062011156,
+        "pass1_saving": 0.25893687413503685
+      }
+    },
+    "all_in_strict": {
+      "strong_rule": {
+        "saving": -0.11153102071960852,
+        "ci95_low": -0.14825585899446392,
+        "ci95_high": -0.08285842438037386,
+        "loso_min": -0.1421935785944508,
+        "loso_max": -0.11487368895593364,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      },
+      "cheap_ratio": {
+        "saving": -0.12782300346430908,
+        "ci95_low": -0.16877477156203136,
+        "ci95_high": -0.097936039232053,
+        "loso_min": -0.16145337877569532,
+        "loso_max": -0.1319798972547297,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      },
+      "prev_table": {
+        "saving": -0.10900460299470915,
+        "ci95_low": -0.14792247856756863,
+        "ci95_high": -0.07994937281545517,
+        "loso_min": -0.14098953128368708,
+        "loso_max": -0.11271037457386268,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      },
+      "native": {
+        "saving": 0.2582833166549491,
+        "ci95_low": 0.09840088312035818,
+        "ci95_high": 0.3566914375828044,
+        "loso_min": 0.17872338932068965,
+        "loso_max": 0.26073653448955714,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 9,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      }
+    },
+    "all_in_strict_plus_stage0": {
+      "strong_rule": {
+        "saving": -0.1102973254691566,
+        "ci95_low": -0.14610527170417253,
+        "ci95_high": -0.08217396706946421,
+        "loso_min": -0.14020687622129158,
+        "loso_max": -0.11356136852893806,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      },
+      "cheap_ratio": {
+        "saving": -0.12638860375652072,
+        "ci95_low": -0.16625184435862142,
+        "ci95_high": -0.09711819393807766,
+        "loso_min": -0.1591600848193344,
+        "loso_max": -0.13044928905360154,
+        "site_wins_serving": 7,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      },
+      "prev_table": {
+        "saving": -0.10780156391934148,
+        "ci95_low": -0.145743430040279,
+        "ci95_high": -0.07927455700922051,
+        "loso_min": -0.13902169920914642,
+        "loso_max": -0.11142523791396264,
+        "site_wins_serving": 8,
+        "site_wins_all_in": 0,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      },
+      "native": {
+        "saving": 0.250819527349592,
+        "ci95_low": 0.08750233116761685,
+        "ci95_high": 0.3509497049985692,
+        "loso_min": 0.16972164527150269,
+        "loso_max": 0.2530738163866859,
+        "site_wins_serving": 10,
+        "site_wins_all_in": 8,
+        "n_sites": 10,
+        "reps": 10000,
+        "seed": 20261223
+      }
+    }
+  }
+}

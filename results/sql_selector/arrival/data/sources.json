@@ -1,0 +1,182 @@
+{
+  "3dprinting": {
+    "site": "3dprinting",
+    "url": "https://seqlite.puny.engineering/2024-04-01/3dprinting.stackexchange.com.sqlite.br",
+    "rows": 14640,
+    "pairs": 8905,
+    "sha": "8d233d47385d76023237199eb78cdfe12eea095da99899bba158e6169605789c",
+    "numeric_sha": "e0ca7f695ed610f7f096b64c78a7f09f6cad8d4ee950d9247e99a38b2fb9183b",
+    "seconds": 0.6152066259999742
+  },
+  "astronomy": {
+    "site": "astronomy",
+    "url": "https://seqlite.puny.engineering/2024-04-01/astronomy.stackexchange.com.sqlite.br",
+    "rows": 34981,
+    "pairs": 20328,
+    "sha": "f543ce9173884e6ec30b5c470c231ae6ea95e947a91e32664964901ef1f07a54",
+    "numeric_sha": "5c264200444a50cc5d9721347bcb49a69c665549272350221e2bd1e59c243cba",
+    "seconds": 0.8093860660000018
+  },
+  "devops": {
+    "site": "devops",
+    "url": "https://seqlite.puny.engineering/2024-04-01/devops.stackexchange.com.sqlite.br",
+    "rows": 12997,
+    "pairs": 7309,
+    "sha": "5a21cd72cc6d9afc27c5a61315ce8f33d389db09db8513a7c35fea00721786a4",
+    "numeric_sha": "34828cbd4bf2d79a79b9dc5e70e315c96e3d2b5f2453b8920ffd10b92460fc0c",
+    "seconds": 0.4360627020000152
+  },
+  "anime": {
+    "site": "anime",
+    "url": "https://seqlite.puny.engineering/2024-04-01/anime.stackexchange.com.sqlite.br",
+    "rows": 31710,
+    "pairs": 19336,
+    "sha": "9e2392c8ce4606e6ba76a625d38d1c7786fe580460a9eeb3faf3cde4a81d0ac6",
+    "numeric_sha": "e5b841e3b1ce26a0e592062a2266f0aca54646fbc5226b7dc5c1bf5eab88752b",
+    "seconds": 0.6054396149999945
+  },
+  "bioinformatics": {
+    "site": "bioinformatics",
+    "url": "https://seqlite.puny.engineering/2024-04-01/bioinformatics.stackexchange.com.sqlite.br",
+    "rows": 13644,
+    "pairs": 7551,
+    "sha": "9c02f452f882ec59cd77830e9ceee5f877071558f376a10eeabc3c024bcb7cff",
+    "numeric_sha": "84a54787c1da87f3a29d00898b7be41f13cbb8edc0151a30187f95f00981d55b",
+    "seconds": 0.4057105400000012
+  },
+  "engineering": {
+    "site": "engineering",
+    "url": "https://seqlite.puny.engineering/2024-04-01/engineering.stackexchange.com.sqlite.br",
+    "rows": 37402,
+    "pairs": 21229,
+    "sha": "425975943648a51b790cf82142c09c7967955bf6da495f5b8b4e47a2e5722a6d",
+    "numeric_sha": "3e7bf62fb616ac4c95939040f22ccb2bea320c4404ebecba5dc56d00d7c29ea8",
+    "seconds": 0.725485486999986
+  },
+  "economics": {
+    "site": "economics",
+    "url": "https://seqlite.puny.engineering/2024-04-01/economics.stackexchange.com.sqlite.br",
+    "rows": 34450,
+    "pairs": 18630,
+    "sha": "5345fc910a28891cc8a0cc57177c911d4f7f711e43d5d5ec3a0fa1e2e603824f",
+    "numeric_sha": "76e233cb312acd15f76e93c138d2e70e8cd337a789b932efd9c4c4735d6b59a3",
+    "seconds": 0.7354188449999981
+  },
+  "chinese": {
+    "site": "chinese",
+    "url": "https://seqlite.puny.engineering/2024-04-01/chinese.stackexchange.com.sqlite.br",
+    "rows": 40455,
+    "pairs": 28885,
+    "sha": "4b9025fbb3b8f495e9831191411efe808883ac21091e5f8c31aacbb78a8ce590",
+    "numeric_sha": "3de282609a2d377205fa578f32a79a622386b5227a669611315f922f2bdbeb50",
+    "seconds": 0.8082768630000032
+  },
+  "ham": {
+    "site": "ham",
+    "url": "https://seqlite.puny.engineering/2024-04-01/ham.stackexchange.com.sqlite.br",
+    "rows": 13625,
+    "pairs": 8891,
+    "sha": "0ac1866cea7ac73bd405d6e7aa9574b1820319fe38e4d04e43593f5ed40572e6",
+    "numeric_sha": "b1ce1783d7ab89bb6ba483b94ee0987c483f178753544c773e1cfadee911ea61",
+    "seconds": 0.4604016709999996
+  },
+  "cogsci": {
+    "site": "cogsci",
+    "url": "https://seqlite.puny.engineering/2024-04-01/cogsci.stackexchange.com.sqlite.br",
+    "rows": 16443,
+    "pairs": 8390,
+    "sha": "7cf289137591329e0df0d3520ffe62921827ad62244ed4251312ff190f30f9ab",
+    "numeric_sha": "7b8b2fca4d4057b7bf4ac720e514438385e2de6318c2d975bed4f6e8f807bfea",
+    "seconds": 0.49970431200000576
+  },
+  "boardgames": {
+    "site": "boardgames",
+    "url": "https://seqlite.puny.engineering/2024-04-01/boardgames.stackexchange.com.sqlite.br",
+    "rows": 38981,
+    "pairs": 25108,
+    "sha": "562607b4566ece1aa3a4a5e2bd01d7bd0aac81ffd4de989d41e3da52219735d3",
+    "numeric_sha": "e5f6276a1f91a9e87517291b41a5daf9ada40e01fc2fe94f3e9681c05f800d76",
+    "seconds": 0.7286990339999875
+  },
+  "chess": {
+    "site": "chess",
+    "url": "https://seqlite.puny.engineering/2024-04-01/chess.stackexchange.com.sqlite.br",
+    "rows": 30061,
+    "pairs": 21106,
+    "sha": "70c8725f15e546701d870293ba17e3a19f377b77d695b2d3ab66cad3a4fc49fb",
+    "numeric_sha": "bca58eedaca51152e7df2c18bfd2f655de87bb11ae0dcd5b36eb7b856641bfa3",
+    "seconds": 0.6453934150000009
+  },
+  "gardening": {
+    "site": "gardening",
+    "url": "https://seqlite.puny.engineering/2024-04-01/gardening.stackexchange.com.sqlite.br",
+    "rows": 43281,
+    "pairs": 25421,
+    "sha": "67ae36026660a4ce8226483306d9023fa0412215b18680be29a52d15d46b3e21",
+    "numeric_sha": "2d4f18465e81863dc37f30f5db14202dddc718262c4ef11f9b1d7b534a74dc32",
+    "seconds": 1.909126184999991
+  },
+  "linguistics": {
+    "site": "linguistics",
+    "url": "https://seqlite.puny.engineering/2024-04-01/linguistics.stackexchange.com.sqlite.br",
+    "rows": 27971,
+    "pairs": 16846,
+    "sha": "6d91a6590cfde438c1910566b45930ee46249ef2db5a2fc30c43f398f7b8410c",
+    "numeric_sha": "def1843147b225bcb265dc5dcb2d2b73a8968d8cec0e02056275cbe644025638",
+    "seconds": 0.7436502689999998
+  },
+  "earthscience": {
+    "site": "earthscience",
+    "url": "https://seqlite.puny.engineering/2024-04-01/earthscience.stackexchange.com.sqlite.br",
+    "rows": 15963,
+    "pairs": 8846,
+    "sha": "99a34bcc0424b0c7c316d4e37dace3f0bda556fd35aadb7cbf1d65b0ac19ab9d",
+    "numeric_sha": "50e7d0e45b36d8cb8eb31a45f95b9483d2266a94cc89fbd45741982338deee28",
+    "seconds": 0.4099809470000082
+  },
+  "emacs": {
+    "site": "emacs",
+    "url": "https://seqlite.puny.engineering/2024-04-01/emacs.stackexchange.com.sqlite.br",
+    "rows": 58497,
+    "pairs": 31473,
+    "sha": "883db54c63a9012f3fc47279373890d816584ea0f05a3bb776ca55453935e6a2",
+    "numeric_sha": "4a2883faedd88bfcdb0578be89c7bc192cf7f687207506d1ec9f4473669db0c7",
+    "seconds": 0.9464240500000187
+  },
+  "aviation": {
+    "site": "aviation",
+    "url": "https://seqlite.puny.engineering/2024-04-01/aviation.stackexchange.com.sqlite.br",
+    "rows": 73784,
+    "pairs": 48309,
+    "sha": "8ae663e41f6a6f0e854ff14ae5480e904886c4d3a3534fa74cb04c3836849e2d",
+    "numeric_sha": "b3d22e4856f554c6993e1edf778c46b5431564c17601885abf9b12922d30bcd5",
+    "seconds": 1.3127607260000218
+  },
+  "pets": {
+    "site": "pets",
+    "url": "https://seqlite.puny.engineering/2024-04-01/pets.stackexchange.com.sqlite.br",
+    "rows": 20800,
+    "pairs": 12440,
+    "sha": "11bc19a16fc6fd37da001edc0ca24174ed210de69a1716c6368445029bdcbde1",
+    "numeric_sha": "4a1e04352dc44242a8e5b7ca019181b22ecdeaa370a12443656151a0c335eef9",
+    "seconds": 0.43592717600000697
+  },
+  "outdoors": {
+    "site": "outdoors",
+    "url": "https://seqlite.puny.engineering/2024-04-01/outdoors.stackexchange.com.sqlite.br",
+    "rows": 21246,
+    "pairs": 15078,
+    "sha": "7d1d34df506d273cf41642d98819ca49b80e6344a968c82860544574402638e8",
+    "numeric_sha": "13886533b75c7814f710db4b5c513a4e1a61eefc8548c4d2911ee1a3199f7c2e",
+    "seconds": 0.47193671200000153
+  },
+  "fitness": {
+    "site": "fitness",
+    "url": "https://seqlite.puny.engineering/2024-04-01/fitness.stackexchange.com.sqlite.br",
+    "rows": 29388,
+    "pairs": 19171,
+    "sha": "640dcf5328f28d3b82217c5ee5e2de5b84dc077bc1f8330013f842413ae1cb03",
+    "numeric_sha": "c209f9d00214b7a49518a718e3ed815e40dd372ee16e13948aab44edd5832813",
+    "seconds": 0.5495876989999999
+  }
+}

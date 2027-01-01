@@ -1,0 +1,532 @@
+{
+  "status": "complete",
+  "database": "SQLite 3.45.1",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cases": [
+    {
+      "name": "date_filter",
+      "original": "SELECT count(*) AS n, sum(cents) AS total FROM orders\nWHERE substr(ordered_on, 1, 7) = '2024-02'",
+      "original_plan": [
+        [
+          3,
+          0,
+          0,
+          "SCAN orders"
+        ]
+      ],
+      "inference_s": 17.178122205000022,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 161,
+        "prompt_tokens": 230,
+        "total_tokens": 391,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "status": "rejected",
+      "sql": "WITH filtered_orders AS (\n    SELECT id, customer_id, ordered_on, cents\n    FROM orders\n    WHERE substr(ordered_on, 1, 7) = '2024-02'\n)\nSELECT \n    COUNT(*) AS n,\n    SUM(cents) AS total\nFROM filtered_orders\nGROUP BY * -- but we need to preserve original columns? Actually only count and sum.\n-- Wait: Original query selects from orders directly without grouping by id etc. It just counts rows and sums cents across all matching rows, not per customer or region.\n-- So we can just do:\nSELECT COUNT(*) AS n, SUM(cents) AS total FROM orders WHERE substr(ordered_on, 1, 7) = '2024-02'",
+      "candidate": "WITH filtered_orders AS (\n    SELECT id, customer_id, ordered_on, cents\n    FROM orders\n    WHERE substr(ordered_on, 1, 7) = '2024-02'\n)\nSELECT \n    COUNT(*) AS n,\n    SUM(cents) AS total\nFROM filtered_orders\nGROUP BY * -- but we need to preserve original columns? Actually only count and sum.\n-- Wait: Original query selects from orders directly without grouping by id etc. It just counts rows and sums cents across all matching rows, not per customer or region.\n-- So we can just do:\nSELECT COUNT(*) AS n, SUM(cents) AS total FROM orders WHERE substr(ordered_on, 1, 7) = '2024-02'",
+      "checked": [],
+      "fixture": "empty",
+      "error": "near \"*\": syntax error"
+    },
+    {
+      "name": "repeated_aggregates",
+      "original": "SELECT c.id,\n(SELECT count(o.cents) FROM orders o WHERE o.customer_id=c.id) AS priced,\n(SELECT sum(o.cents) FROM orders o WHERE o.customer_id=c.id) AS total\nFROM customers c ORDER BY c.id",
+      "original_plan": [
+        [
+          3,
+          0,
+          0,
+          "SCAN c"
+        ],
+        [
+          7,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 1"
+        ],
+        [
+          13,
+          7,
+          0,
+          "SEARCH o USING INDEX by_customer (customer_id=?)"
+        ],
+        [
+          27,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 2"
+        ],
+        [
+          33,
+          27,
+          0,
+          "SEARCH o USING INDEX by_customer (customer_id=?)"
+        ]
+      ],
+      "inference_s": 19.917870023999996,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 171,
+        "prompt_tokens": 345,
+        "total_tokens": 516,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "status": "rejected",
+      "sql": "WITH cust_priced AS (\n    SELECT c.id,\n           COALESCE(SUM(o.cents), 0) AS priced,\n           COALESCE(SUM(o.cents), 0) AS total\n    FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\n    GROUP BY c.id, c.region\n),\ncust_total AS (\n    SELECT c.id,\n           SUM(o.cents) AS total\n    FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\n    GROUP BY c.id\n)\nSELECT c.id,\n       cp.priced,\n       ct.total\nFROM customers c\nLEFT JOIN cust_priced cp ON cp.id = c.id\nLEFT JOIN cust_total ct ON ct.id = c.id\nORDER BY c.id;",
+      "candidate": "WITH cust_priced AS (\n    SELECT c.id,\n           COALESCE(SUM(o.cents), 0) AS priced,\n           COALESCE(SUM(o.cents), 0) AS total\n    FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\n    GROUP BY c.id, c.region\n),\ncust_total AS (\n    SELECT c.id,\n           SUM(o.cents) AS total\n    FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\n    GROUP BY c.id\n)\nSELECT c.id,\n       cp.priced,\n       ct.total\nFROM customers c\nLEFT JOIN cust_priced cp ON cp.id = c.id\nLEFT JOIN cust_total ct ON ct.id = c.id\nORDER BY c.id;",
+      "checked": [
+        "empty"
+      ],
+      "fixture": "edge",
+      "counterexample": {
+        "kind": "order_or_value",
+        "index": 0,
+        "expected": [
+          1,
+          2,
+          18
+        ],
+        "actual": [
+          1,
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "name": "missing_paid_orders",
+      "original": "SELECT c.id FROM customers c WHERE\n(SELECT count(*) FROM orders o WHERE o.customer_id=c.id AND o.status='paid') = 0",
+      "original_plan": [
+        [
+          2,
+          0,
+          0,
+          "SCAN c"
+        ],
+        [
+          5,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 1"
+        ],
+        [
+          11,
+          5,
+          0,
+          "SEARCH o USING INDEX by_customer (customer_id=?)"
+        ]
+      ],
+      "inference_s": 14.092038136999975,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 275,
+        "total_tokens": 384,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "status": "rejected",
+      "sql": "WITH paid_counts AS (\n    SELECT c.id,\n           SUM(CASE WHEN o.status = 'paid' THEN 1 ELSE 0 END) OVER (PARTITION BY c.id) AS paid_cnt\n    FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\n)\nSELECT id, region\nFROM customers\nWHERE NOT EXISTS (\n    SELECT 1 FROM orders o WHERE o.customer_id = customers.id AND o.status = 'paid'\n)\nORDER BY customers.id;",
+      "candidate": "WITH paid_counts AS (\n    SELECT c.id,\n           SUM(CASE WHEN o.status = 'paid' THEN 1 ELSE 0 END) OVER (PARTITION BY c.id) AS paid_cnt\n    FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\n)\nSELECT id, region\nFROM customers\nWHERE NOT EXISTS (\n    SELECT 1 FROM orders o WHERE o.customer_id = customers.id AND o.status = 'paid'\n)\nORDER BY customers.id;",
+      "checked": [],
+      "fixture": "empty",
+      "counterexample": {
+        "kind": "columns",
+        "expected": [
+          "id"
+        ],
+        "actual": [
+          "id",
+          "region"
+        ]
+      }
+    },
+    {
+      "name": "duplicate_membership",
+      "original": "SELECT o.cents FROM orders o WHERE o.customer_id IN\n(SELECT DISTINCT c.id FROM customers c JOIN orders p ON p.customer_id=c.id\n WHERE c.region='west' AND p.status='returned')",
+      "original_plan": [
+        [
+          3,
+          0,
+          0,
+          "SEARCH o USING INDEX by_customer (customer_id=?)"
+        ],
+        [
+          7,
+          0,
+          0,
+          "LIST SUBQUERY 1"
+        ],
+        [
+          12,
+          7,
+          0,
+          "SCAN c"
+        ],
+        [
+          16,
+          7,
+          0,
+          "SEARCH p USING INDEX by_customer (customer_id=?)"
+        ]
+      ],
+      "inference_s": 13.865370409000008,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 310,
+        "total_tokens": 402,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "status": "no_reliable_gain",
+      "sql": "WITH west_returns AS (\n    SELECT DISTINCT p.customer_id\n    FROM orders p\n    JOIN customers c ON p.customer_id = c.id\n    WHERE c.region = 'west' AND p.status = 'returned'\n)\nSELECT o.cents\nFROM orders o\nWHERE o.customer_id IN (SELECT customer_id FROM west_returns)\nORDER BY o.id, o.ordered_on;",
+      "candidate": "WITH west_returns AS (\n    SELECT DISTINCT p.customer_id\n    FROM orders p\n    JOIN customers c ON p.customer_id = c.id\n    WHERE c.region = 'west' AND p.status = 'returned'\n)\nSELECT o.cents\nFROM orders o\nWHERE o.customer_id IN (SELECT customer_id FROM west_returns)\nORDER BY o.id, o.ordered_on;",
+      "checked": [
+        "empty",
+        "edge",
+        "random_19",
+        "random_38",
+        "scale"
+      ],
+      "plans": {
+        "original": [
+          [
+            3,
+            0,
+            0,
+            "SEARCH o USING INDEX by_customer (customer_id=?)"
+          ],
+          [
+            7,
+            0,
+            0,
+            "LIST SUBQUERY 1"
+          ],
+          [
+            12,
+            7,
+            0,
+            "SCAN c"
+          ],
+          [
+            16,
+            7,
+            0,
+            "SEARCH p USING INDEX by_customer (customer_id=?)"
+          ]
+        ],
+        "candidate": [
+          [
+            4,
+            0,
+            0,
+            "SEARCH o USING INDEX by_customer (customer_id=?)"
+          ],
+          [
+            8,
+            0,
+            0,
+            "LIST SUBQUERY 2"
+          ],
+          [
+            11,
+            8,
+            0,
+            "MATERIALIZE west_returns"
+          ],
+          [
+            17,
+            11,
+            0,
+            "SCAN p USING INDEX by_customer"
+          ],
+          [
+            23,
+            11,
+            0,
+            "BLOOM FILTER ON c (id=?)"
+          ],
+          [
+            31,
+            11,
+            0,
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            48,
+            8,
+            0,
+            "SCAN west_returns"
+          ],
+          [
+            69,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ]
+      },
+      "timing": {
+        "original_ms": 42.9317305,
+        "candidate_ms": 63.706704,
+        "speedup": 0.6738965886541548,
+        "paired_wins": 1,
+        "faster": false,
+        "samples_ms": {
+          "original": [
+            70.08724,
+            44.264764,
+            42.606358,
+            43.366005,
+            43.258834,
+            42.101688,
+            41.408909,
+            41.333748,
+            43.257103,
+            41.995382
+          ],
+          "candidate": [
+            65.248039,
+            65.221125,
+            64.080567,
+            64.660803,
+            63.427731,
+            62.983558,
+            62.307582,
+            63.985677,
+            63.380052,
+            63.091604
+          ]
+        },
+        "loops": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "top_customers",
+      "original": "SELECT c.id, (SELECT count(*) FROM orders o\nWHERE o.customer_id=c.id) AS n FROM customers c ORDER BY n DESC, c.id ASC LIMIT 8",
+      "original_plan": [
+        [
+          4,
+          0,
+          0,
+          "SCAN c"
+        ],
+        [
+          7,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 1"
+        ],
+        [
+          12,
+          7,
+          0,
+          "SEARCH o USING COVERING INDEX by_customer (customer_id=?)"
+        ],
+        [
+          32,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "inference_s": 91.61900070099998,
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 1200,
+        "prompt_tokens": 303,
+        "total_tokens": 1503,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "status": "truncated"
+    },
+    {
+      "name": "indexed_lookup",
+      "original": "SELECT id, status FROM orders WHERE id=7",
+      "original_plan": [
+        [
+          2,
+          0,
+          0,
+          "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "inference_s": 8.117907744999968,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 216,
+        "total_tokens": 260,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "status": "no_reliable_gain",
+      "sql": "WITH filtered_orders AS (\n    SELECT *\n    FROM orders\n    WHERE id = 7\n)\nSELECT `id`, `status`\nFROM filtered_orders\nORDER BY `id`;",
+      "candidate": "WITH filtered_orders AS (\n    SELECT *\n    FROM orders\n    WHERE id = 7\n)\nSELECT `id`, `status`\nFROM filtered_orders\nORDER BY `id`;",
+      "checked": [
+        "empty",
+        "edge",
+        "random_19",
+        "random_38",
+        "scale"
+      ],
+      "plans": {
+        "original": [
+          [
+            2,
+            0,
+            0,
+            "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        ],
+        "candidate": [
+          [
+            3,
+            0,
+            0,
+            "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        ]
+      },
+      "timing": {
+        "original_ms": 0.0057626,
+        "candidate_ms": 0.00587177,
+        "speedup": 0.9814076505040217,
+        "paired_wins": 2,
+        "faster": false,
+        "samples_ms": {
+          "original": [
+            0.006945125,
+            0.0058492449999999994,
+            0.005935279999999999,
+            0.0058607799999999995,
+            0.005802415,
+            0.005722785,
+            0.0056825700000000005,
+            0.005675515,
+            0.00570109,
+            0.00570762
+          ],
+          "candidate": [
+            0.00800643,
+            0.0068114,
+            0.00589357,
+            0.0057722450000000005,
+            0.005884355,
+            0.005887409999999999,
+            0.005773195,
+            0.005695194999999999,
+            0.005859185,
+            0.0057272749999999996
+          ]
+        },
+        "loops": [
+          200,
+          200
+        ]
+      }
+    }
+  ],
+  "model": {
+    "repo": "LiquidAI/LFM3-1.7B-GGUF",
+    "weights": "LFM3-1.7B-Q4_K_M.gguf",
+    "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+    "llama_cpp": "b11960",
+    "threads": 4
+  },
+  "controls": {
+    "rejected_controls": [
+      "null_count",
+      "duplicates",
+      "row_order",
+      "missing_join"
+    ],
+    "statement_controls": 3,
+    "handwritten_date_range": {
+      "original": "SELECT count(*) AS n, sum(cents) AS total FROM orders\nWHERE substr(ordered_on, 1, 7) = '2024-02'",
+      "candidate": "SELECT count(*) AS n, sum(cents) AS total FROM orders\nWHERE ordered_on >= '2024-02-01' AND ordered_on < '2024-03-01'",
+      "checked": [
+        "empty",
+        "edge",
+        "random_19",
+        "random_38",
+        "scale"
+      ],
+      "plans": {
+        "original": [
+          [
+            3,
+            0,
+            0,
+            "SCAN orders"
+          ]
+        ],
+        "candidate": [
+          [
+            4,
+            0,
+            0,
+            "SEARCH orders USING INDEX by_date (ordered_on>? AND ordered_on<?)"
+          ]
+        ]
+      },
+      "timing": {
+        "original_ms": 8.60524575,
+        "candidate_ms": 0.34364633333333333,
+        "speedup": 25.040993938535646,
+        "paired_wins": 10,
+        "faster": true,
+        "samples_ms": {
+          "original": [
+            8.530832,
+            8.6436675,
+            8.524783,
+            8.4224725,
+            8.566824,
+            8.6938735,
+            8.796861,
+            8.811081,
+            8.7609235,
+            8.522446
+          ],
+          "candidate": [
+            0.3474460952380952,
+            0.3261199047619048,
+            0.3583680476190476,
+            0.3262123333333333,
+            0.3457780476190476,
+            0.33336638095238097,
+            0.3855287142857143,
+            0.34808242857142857,
+            0.34151461904761904,
+            0.3310349523809524
+          ]
+        },
+        "loops": [
+          2,
+          21
+        ]
+      },
+      "status": "accepted"
+    }
+  },
+  "outcomes": {
+    "no_reliable_gain": 2,
+    "rejected": 3,
+    "truncated": 1
+  }
+}

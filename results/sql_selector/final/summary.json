@@ -1,0 +1,6403 @@
+{
+  "sqlite": "3.45.1",
+  "attribution": "Numeric post projections from SEqlite (2024-04-01), remixed by Jason Punyon from Stack Exchange contributor data under CC BY-SA 4.0.",
+  "disclosure": "The 10 TEST databases were never seen by sibling, sibling_lite, or this selector, but were reused by unrelated prior SQL studies (e.g., sql-arrival-test).",
+  "seeds": {
+    "train_base": 980100,
+    "test_base": 990100,
+    "train_n": 512,
+    "train_reps": 2,
+    "test_n": 10000,
+    "test_reps": 2,
+    "bootstrap_seed": 20261222,
+    "bootstrap_reps": 10000
+  },
+  "splits": {
+    "train": [
+      "3dprinting",
+      "astronomy",
+      "devops",
+      "anime",
+      "bioinformatics",
+      "engineering",
+      "economics",
+      "chinese"
+    ],
+    "pilot_excluded": [
+      "ham",
+      "cogsci"
+    ],
+    "test": [
+      "boardgames",
+      "chess",
+      "gardening",
+      "linguistics",
+      "earthscience",
+      "emacs",
+      "aviation",
+      "pets",
+      "outdoors",
+      "fitness"
+    ]
+  },
+  "read_log": [
+    {
+      "phase": "prep",
+      "site": "3dprinting",
+      "numeric_sha": "e0ca7f695ed610f7f096b64c78a7f09f6cad8d4ee950d9247e99a38b2fb9183b",
+      "rows": 14640
+    },
+    {
+      "phase": "prep",
+      "site": "astronomy",
+      "numeric_sha": "5c264200444a50cc5d9721347bcb49a69c665549272350221e2bd1e59c243cba",
+      "rows": 34981
+    },
+    {
+      "phase": "prep",
+      "site": "devops",
+      "numeric_sha": "34828cbd4bf2d79a79b9dc5e70e315c96e3d2b5f2453b8920ffd10b92460fc0c",
+      "rows": 12997
+    },
+    {
+      "phase": "prep",
+      "site": "anime",
+      "numeric_sha": "e5b841e3b1ce26a0e592062a2266f0aca54646fbc5226b7dc5c1bf5eab88752b",
+      "rows": 31710
+    },
+    {
+      "phase": "prep",
+      "site": "bioinformatics",
+      "numeric_sha": "84a54787c1da87f3a29d00898b7be41f13cbb8edc0151a30187f95f00981d55b",
+      "rows": 13644
+    },
+    {
+      "phase": "prep",
+      "site": "engineering",
+      "numeric_sha": "3e7bf62fb616ac4c95939040f22ccb2bea320c4404ebecba5dc56d00d7c29ea8",
+      "rows": 37402
+    },
+    {
+      "phase": "prep",
+      "site": "economics",
+      "numeric_sha": "76e233cb312acd15f76e93c138d2e70e8cd337a789b932efd9c4c4735d6b59a3",
+      "rows": 34450
+    },
+    {
+      "phase": "prep",
+      "site": "chinese",
+      "numeric_sha": "3de282609a2d377205fa578f32a79a622386b5227a669611315f922f2bdbeb50",
+      "rows": 40455
+    },
+    {
+      "phase": "prep",
+      "site": "ham",
+      "numeric_sha": "b1ce1783d7ab89bb6ba483b94ee0987c483f178753544c773e1cfadee911ea61",
+      "rows": 13625
+    },
+    {
+      "phase": "prep",
+      "site": "cogsci",
+      "numeric_sha": "7b8b2fca4d4057b7bf4ac720e514438385e2de6318c2d975bed4f6e8f807bfea",
+      "rows": 16443
+    },
+    {
+      "phase": "train",
+      "site": "3dprinting",
+      "numeric_sha": "e0ca7f695ed610f7f096b64c78a7f09f6cad8d4ee950d9247e99a38b2fb9183b",
+      "rows": 14640
+    },
+    {
+      "phase": "train",
+      "site": "astronomy",
+      "numeric_sha": "5c264200444a50cc5d9721347bcb49a69c665549272350221e2bd1e59c243cba",
+      "rows": 34981
+    },
+    {
+      "phase": "train",
+      "site": "devops",
+      "numeric_sha": "34828cbd4bf2d79a79b9dc5e70e315c96e3d2b5f2453b8920ffd10b92460fc0c",
+      "rows": 12997
+    },
+    {
+      "phase": "train",
+      "site": "anime",
+      "numeric_sha": "e5b841e3b1ce26a0e592062a2266f0aca54646fbc5226b7dc5c1bf5eab88752b",
+      "rows": 31710
+    },
+    {
+      "phase": "train",
+      "site": "bioinformatics",
+      "numeric_sha": "84a54787c1da87f3a29d00898b7be41f13cbb8edc0151a30187f95f00981d55b",
+      "rows": 13644
+    },
+    {
+      "phase": "train",
+      "site": "engineering",
+      "numeric_sha": "3e7bf62fb616ac4c95939040f22ccb2bea320c4404ebecba5dc56d00d7c29ea8",
+      "rows": 37402
+    },
+    {
+      "phase": "train",
+      "site": "economics",
+      "numeric_sha": "76e233cb312acd15f76e93c138d2e70e8cd337a789b932efd9c4c4735d6b59a3",
+      "rows": 34450
+    },
+    {
+      "phase": "train",
+      "site": "chinese",
+      "numeric_sha": "3de282609a2d377205fa578f32a79a622386b5227a669611315f922f2bdbeb50",
+      "rows": 40455
+    },
+    {
+      "phase": "test",
+      "site": "boardgames",
+      "numeric_sha": "e5f6276a1f91a9e87517291b41a5daf9ada40e01fc2fe94f3e9681c05f800d76",
+      "rows": 38981
+    },
+    {
+      "phase": "test",
+      "site": "chess",
+      "numeric_sha": "bca58eedaca51152e7df2c18bfd2f655de87bb11ae0dcd5b36eb7b856641bfa3",
+      "rows": 30061
+    },
+    {
+      "phase": "test",
+      "site": "gardening",
+      "numeric_sha": "2d4f18465e81863dc37f30f5db14202dddc718262c4ef11f9b1d7b534a74dc32",
+      "rows": 43281
+    },
+    {
+      "phase": "test",
+      "site": "linguistics",
+      "numeric_sha": "def1843147b225bcb265dc5dcb2d2b73a8968d8cec0e02056275cbe644025638",
+      "rows": 27971
+    },
+    {
+      "phase": "test",
+      "site": "earthscience",
+      "numeric_sha": "50e7d0e45b36d8cb8eb31a45f95b9483d2266a94cc89fbd45741982338deee28",
+      "rows": 15963
+    },
+    {
+      "phase": "test",
+      "site": "emacs",
+      "numeric_sha": "4a2883faedd88bfcdb0578be89c7bc192cf7f687207506d1ec9f4473669db0c7",
+      "rows": 58497
+    },
+    {
+      "phase": "test",
+      "site": "aviation",
+      "numeric_sha": "b3d22e4856f554c6993e1edf778c46b5431564c17601885abf9b12922d30bcd5",
+      "rows": 73784
+    },
+    {
+      "phase": "test",
+      "site": "pets",
+      "numeric_sha": "4a1e04352dc44242a8e5b7ca019181b22ecdeaa370a12443656151a0c335eef9",
+      "rows": 20800
+    },
+    {
+      "phase": "test",
+      "site": "outdoors",
+      "numeric_sha": "13886533b75c7814f710db4b5c513a4e1a61eefc8548c4d2911ee1a3199f7c2e",
+      "rows": 21246
+    },
+    {
+      "phase": "test",
+      "site": "fitness",
+      "numeric_sha": "c209f9d00214b7a49518a718e3ed815e40dd372ee16e13948aab44edd5832813",
+      "rows": 29388
+    }
+  ],
+  "train_timings": {
+    "train_db_build_ns": 523287939,
+    "train_stats_setup_ns": 62183937,
+    "train_base_feature_ns": 4271232,
+    "train_ov_feature_ns": 3041036,
+    "train_tree_feature_ns": 8299631,
+    "train_label_ns": 4397715099
+  },
+  "train_meta": {
+    "3dprinting": {
+      "seed": 980100,
+      "n": 512,
+      "rejects": 0,
+      "queries": "ad28e04ac0b3a002b0f8fa89213e2bf94337185b2983fcc01d72beff53b114c4",
+      "inv_top": 4.312947468299836e-05,
+      "db_build_ns": 40102065,
+      "stats_setup_ns": 3289677,
+      "base_feature_ns": 417074,
+      "ov_feature_ns": 321019,
+      "tree_feature_ns": 1092646,
+      "label_ns": 280182823
+    },
+    "astronomy": {
+      "seed": 980101,
+      "n": 512,
+      "rejects": 0,
+      "queries": "08ff59dee3ba148912f5ef7d99618f84f35a94f51939cc2dba461e704a64d9bb",
+      "inv_top": 1.7444700300048844e-05,
+      "db_build_ns": 76019062,
+      "stats_setup_ns": 8448342,
+      "base_feature_ns": 474964,
+      "ov_feature_ns": 382891,
+      "tree_feature_ns": 901917,
+      "label_ns": 805254770
+    },
+    "devops": {
+      "seed": 980102,
+      "n": 512,
+      "rejects": 0,
+      "queries": "6a2d80942c31b021b1f36d4abed19c69b84d8751b0d8ab7d3cacc53fae267d18",
+      "inv_top": 5.227391531625719e-05,
+      "db_build_ns": 24887533,
+      "stats_setup_ns": 2991265,
+      "base_feature_ns": 435687,
+      "ov_feature_ns": 348616,
+      "tree_feature_ns": 872947,
+      "label_ns": 243364600
+    },
+    "anime": {
+      "seed": 980103,
+      "n": 512,
+      "rejects": 0,
+      "queries": "256a8514e45bdfd412c567d8970bd96f68c2f01c714f69e3f33789a4d5a9f4d7",
+      "inv_top": 1.4560279557367501e-05,
+      "db_build_ns": 67476565,
+      "stats_setup_ns": 7538063,
+      "base_feature_ns": 524466,
+      "ov_feature_ns": 365313,
+      "tree_feature_ns": 933101,
+      "label_ns": 628308689
+    },
+    "bioinformatics": {
+      "seed": 980104,
+      "n": 512,
+      "rejects": 0,
+      "queries": "13096cf85db14e87c603b3c0f370089f6463ce2a352122dd1c9724896f9a4c58",
+      "inv_top": 4.477277815088426e-05,
+      "db_build_ns": 31802892,
+      "stats_setup_ns": 4657617,
+      "base_feature_ns": 592524,
+      "ov_feature_ns": 381118,
+      "tree_feature_ns": 1033998,
+      "label_ns": 270265857
+    },
+    "engineering": {
+      "seed": 980105,
+      "n": 512,
+      "rejects": 0,
+      "queries": "58f662576e4cb887b1d7c6c1a277695d22918c99802c1f8cf3f913bfba7438cd",
+      "inv_top": 1.658264791721942e-05,
+      "db_build_ns": 72736303,
+      "stats_setup_ns": 9153076,
+      "base_feature_ns": 538389,
+      "ov_feature_ns": 392960,
+      "tree_feature_ns": 1032660,
+      "label_ns": 652371961
+    },
+    "economics": {
+      "seed": 980106,
+      "n": 512,
+      "rejects": 0,
+      "queries": "30529561e86e96ab0cab3c29999b6e7012057463dea94f5beaa421be7e8fe2c8",
+      "inv_top": 1.724108205030948e-05,
+      "db_build_ns": 77703237,
+      "stats_setup_ns": 12053287,
+      "base_feature_ns": 654294,
+      "ov_feature_ns": 390289,
+      "tree_feature_ns": 1190451,
+      "label_ns": 639709070
+    },
+    "chinese": {
+      "seed": 980107,
+      "n": 512,
+      "rejects": 0,
+      "queries": "5c9b4856bffe884a14760312628754f3727824f6830e351de8f69356e8398b57",
+      "inv_top": 1.7252385142245916e-05,
+      "db_build_ns": 132560282,
+      "stats_setup_ns": 14052610,
+      "base_feature_ns": 633834,
+      "ov_feature_ns": 458830,
+      "tree_feature_ns": 1241911,
+      "label_ns": 878257329
+    }
+  },
+  "params": {
+    "cheap_ratio": {
+      "threshold": 1.8356968478770455,
+      "train_loss_ns": 561493094.5,
+      "fit_ns": 5220406,
+      "model_bytes": 32,
+      "source_bytes": 735,
+      "param_count": 1
+    },
+    "strong_rule": {
+      "weights": [
+        1.0,
+        8.0,
+        4.0,
+        2.0,
+        0.0
+      ],
+      "threshold": 0.8039348455204988,
+      "train_loss_ns": 552847716.0,
+      "baseline_loss_ns": 561493094.5,
+      "baseline_threshold": 1.8356968478770455,
+      "evals": 62,
+      "fit_ns": 503067916,
+      "model_bytes": 64,
+      "source_bytes": 770,
+      "param_count": 6
+    },
+    "prev_table": {
+      "min_count": 12,
+      "table": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "A",
+        "A",
+        "P",
+        "P",
+        "A",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "A",
+        "P",
+        "P",
+        "P",
+        "A",
+        "A",
+        "P",
+        "P",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "P",
+        "P",
+        "P",
+        "A",
+        "A",
+        "P",
+        "P",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "P",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "levels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "level_cells": {
+        "3": 93,
+        "2": 35
+      },
+      "populated_3d": 128,
+      "default": "P",
+      "cv_ns": {
+        "4": 559159479.5,
+        "8": 558688469.5,
+        "12": 558555841.5,
+        "16": 559416597.0,
+        "24": 562028811.5,
+        "32": 561899604.0
+      },
+      "train_loss_ns": 557055174.0,
+      "fit_ns": 292065132,
+      "model_bytes": 513,
+      "source_bytes": 1000,
+      "param_count": 128
+    },
+    "cost_tree": {
+      "criterion": "weighted_gini",
+      "max_depth": 4,
+      "min_leaf": 24,
+      "n_bins": 24,
+      "tree": {
+        "feat": 0,
+        "thr": -0.08823429660424492,
+        "cmp_thr": 0.9155463421929464,
+        "left": {
+          "feat": 0,
+          "thr": -0.3129498403356995,
+          "cmp_thr": 0.731286592738941,
+          "left": {
+            "leaf": "P"
+          },
+          "right": {
+            "feat": 14,
+            "thr": 0.44819614711033273,
+            "cmp_thr": 0.44819614711033273,
+            "left": {
+              "feat": 10,
+              "thr": 267.89713783496944,
+              "cmp_thr": 267.89713783496944,
+              "left": {
+                "leaf": "A"
+              },
+              "right": {
+                "leaf": "P"
+              }
+            },
+            "right": {
+              "feat": 11,
+              "thr": 0.4443742098609355,
+              "cmp_thr": 0.4443742098609355,
+              "left": {
+                "leaf": "P"
+              },
+              "right": {
+                "leaf": "A"
+              }
+            }
+          }
+        },
+        "right": {
+          "feat": 0,
+          "thr": 0.16457562473837947,
+          "cmp_thr": 1.1788927196340886,
+          "left": {
+            "feat": 11,
+            "thr": 0.16191983122362869,
+            "cmp_thr": 0.16191983122362869,
+            "left": {
+              "leaf": "P"
+            },
+            "right": {
+              "leaf": "A"
+            }
+          },
+          "right": {
+            "leaf": "A"
+          }
+        }
+      },
+      "stats": {
+        "nodes": 15,
+        "internal": 7,
+        "leaves": 8,
+        "depth": 4,
+        "used_features": [
+          "log_p_over_a",
+          "na_est",
+          "qp",
+          "ov_frac_a"
+        ],
+        "used_ids": [
+          0,
+          10,
+          11,
+          14
+        ]
+      },
+      "train_loss_ns": 551815964.0,
+      "train_oracle_ns": 545182942.0,
+      "train_default_p_ns": 1038096787.5,
+      "train_default_a_ns": 1160760762.0,
+      "train_ulp_diffs": 0,
+      "cv_ns": {
+        "regret:2:24": 553743004.5,
+        "regret:3:24": 553635324.0,
+        "regret:4:24": 553635324.0,
+        "regret:5:24": 553635324.0,
+        "regret:2:48": 553904717.0,
+        "regret:3:48": 553904717.0,
+        "regret:4:48": 553904717.0,
+        "regret:5:48": 553904717.0,
+        "regret:2:96": 554013519.5,
+        "regret:3:96": 554013519.5,
+        "regret:4:96": 554013519.5,
+        "regret:5:96": 554013519.5,
+        "weighted_gini:2:24": 554013519.5,
+        "weighted_gini:3:24": 553477840.0,
+        "weighted_gini:4:24": 552655374.0,
+        "weighted_gini:5:24": 552832844.0,
+        "weighted_gini:2:48": 554013519.5,
+        "weighted_gini:3:48": 553237995.0,
+        "weighted_gini:4:48": 553178200.5,
+        "weighted_gini:5:48": 553178200.5,
+        "weighted_gini:2:96": 554013519.5,
+        "weighted_gini:3:96": 554013519.5,
+        "weighted_gini:4:96": 554013519.5,
+        "weighted_gini:5:96": 554013519.5
+      },
+      "fit_ns": 3751949161,
+      "model_bytes": 674,
+      "source_bytes": 1592,
+      "param_count": 29
+    }
+  },
+  "sites": {
+    "boardgames": {
+      "seed": 990100,
+      "n": 10000,
+      "nonempty": 6088,
+      "queries_digest": "3006d134384dac76596a1147898ca784a4911304135644ba2935781b23902f56",
+      "result_digest": "2320e66a7e94dba9091d924921ed394b9c12d7497d99b3bc4f36a463ab18ef6b",
+      "db_build_ns": 120093931,
+      "stats_setup_ns": 12831695,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 3869550281,
+            "total_ns": 3869550281
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 4690878204,
+            "total_ns": 4690878204
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 4169118339,
+            "total_ns": 4169118339
+          },
+          "cheap_ratio": {
+            "infer_ns": 23650366,
+            "sql_ns": 2338779446,
+            "total_ns": 2362429812
+          },
+          "strong_rule": {
+            "infer_ns": 24964843,
+            "sql_ns": 2332240594,
+            "total_ns": 2357205437
+          },
+          "prev_table": {
+            "infer_ns": 33014581,
+            "sql_ns": 2372756810,
+            "total_ns": 2405771391
+          },
+          "cost_tree": {
+            "infer_ns": 32961526,
+            "sql_ns": 2332893439,
+            "total_ns": 2365854965
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 3863779324,
+            "total_ns": 3863779324
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 4693352215,
+            "total_ns": 4693352215
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 4164978626,
+            "total_ns": 4164978626
+          },
+          "cheap_ratio": {
+            "infer_ns": 24836886,
+            "sql_ns": 2339130894,
+            "total_ns": 2363967780
+          },
+          "strong_rule": {
+            "infer_ns": 25530863,
+            "sql_ns": 2334063867,
+            "total_ns": 2359594730
+          },
+          "prev_table": {
+            "infer_ns": 34008402,
+            "sql_ns": 2343465342,
+            "total_ns": 2377473744
+          },
+          "cost_tree": {
+            "infer_ns": 34180291,
+            "sql_ns": 2329494825,
+            "total_ns": 2363675116
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 3866664802.5,
+          "total_ns": 3866664802.5
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 4692115209.5,
+          "total_ns": 4692115209.5
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 4167048482.5,
+          "total_ns": 4167048482.5
+        },
+        "cheap_ratio": {
+          "infer_ns": 24243626.0,
+          "sql_ns": 2338955170.0,
+          "total_ns": 2363198796.0
+        },
+        "strong_rule": {
+          "infer_ns": 25247853.0,
+          "sql_ns": 2333152230.5,
+          "total_ns": 2358400083.5
+        },
+        "prev_table": {
+          "infer_ns": 33511491.5,
+          "sql_ns": 2358111076.0,
+          "total_ns": 2391622567.5
+        },
+        "cost_tree": {
+          "infer_ns": 33570908.5,
+          "sql_ns": 2331194132.0,
+          "total_ns": 2364765040.5
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5242,
+          "A": 4758
+        },
+        "strong_rule": {
+          "P": 5722,
+          "A": 4278
+        },
+        "prev_table": {
+          "P": 5410,
+          "A": 4590
+        },
+        "cost_tree": {
+          "P": 5691,
+          "A": 4309
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "a91f3992ffad33b80d9e1641bf50d8702fb794251a6af6486a2d631f219bbb84",
+        "strong_rule": "ca5026aeca81a3efd74bb7514b9a6c983fd590a702011916252521417646d321",
+        "prev_table": "3f9c12b81861202f00310643b62ba877eea10683f09de20115da4a414fdcd899",
+        "cost_tree": "bb6d7c79a7295f14231b1a7880022ee8b2470de1895a4822f66c8b1b691cc970"
+      },
+      "disagree_tree_vs_strong": 267,
+      "disagree_tree_vs_cheap": 687,
+      "disagree_tree_vs_table": 507,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 162709.0,
+          "p99_sql_ns": 2713016.389999994,
+          "max_sql_ns": 9966625
+        },
+        "A": {
+          "p50_sql_ns": 204517.0,
+          "p99_sql_ns": 2896849.9799999944,
+          "max_sql_ns": 8761177
+        },
+        "native": {
+          "p50_sql_ns": 172461.5,
+          "p99_sql_ns": 3182570.899999977,
+          "max_sql_ns": 11978928
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 78201.0,
+          "p99_sql_ns": 2396897.029999995,
+          "max_sql_ns": 8705229,
+          "p50_infer_ns": 1870.0,
+          "p99_infer_ns": 14850.329999999947
+        },
+        "strong_rule": {
+          "p50_sql_ns": 78279.5,
+          "p99_sql_ns": 2432578.479999976,
+          "max_sql_ns": 9970527,
+          "p50_infer_ns": 1958.0,
+          "p99_infer_ns": 14889.099999999984
+        },
+        "prev_table": {
+          "p50_sql_ns": 78292.0,
+          "p99_sql_ns": 2434101.5299999914,
+          "max_sql_ns": 21966260,
+          "p50_infer_ns": 2592.0,
+          "p99_infer_ns": 17566.159999999974
+        },
+        "cost_tree": {
+          "p50_sql_ns": 78186.0,
+          "p99_sql_ns": 2369527.599999968,
+          "max_sql_ns": 10700998,
+          "p50_infer_ns": 2587.0,
+          "p99_infer_ns": 19719.43999999993
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            9966625,
+            1,
+            6510,
+            "P",
+            0,
+            9966625
+          ],
+          [
+            9236429,
+            1,
+            7877,
+            "P",
+            0,
+            9236429
+          ],
+          [
+            8741640,
+            1,
+            5257,
+            "P",
+            0,
+            8741640
+          ],
+          [
+            8712696,
+            0,
+            5257,
+            "P",
+            0,
+            8712696
+          ],
+          [
+            8552759,
+            0,
+            7877,
+            "P",
+            0,
+            8552759
+          ]
+        ],
+        "A": [
+          [
+            8761177,
+            1,
+            5257,
+            "A",
+            0,
+            8761177
+          ],
+          [
+            8756312,
+            0,
+            5257,
+            "A",
+            0,
+            8756312
+          ],
+          [
+            8511143,
+            1,
+            7877,
+            "A",
+            0,
+            8511143
+          ],
+          [
+            8435589,
+            0,
+            7877,
+            "A",
+            0,
+            8435589
+          ],
+          [
+            7852070,
+            1,
+            1576,
+            "A",
+            0,
+            7852070
+          ]
+        ],
+        "native": [
+          [
+            11978928,
+            0,
+            5257,
+            "native",
+            0,
+            11978928
+          ],
+          [
+            11603620,
+            1,
+            5257,
+            "native",
+            0,
+            11603620
+          ],
+          [
+            10716798,
+            1,
+            6510,
+            "native",
+            0,
+            10716798
+          ],
+          [
+            10474374,
+            0,
+            7877,
+            "native",
+            0,
+            10474374
+          ],
+          [
+            10466876,
+            1,
+            7877,
+            "native",
+            0,
+            10466876
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            8714161,
+            1,
+            5257,
+            "P",
+            8932,
+            8705229
+          ],
+          [
+            8702164,
+            0,
+            5257,
+            "P",
+            3358,
+            8698806
+          ],
+          [
+            8539157,
+            0,
+            7877,
+            "P",
+            6584,
+            8532573
+          ],
+          [
+            8515339,
+            1,
+            7877,
+            "P",
+            5668,
+            8509671
+          ],
+          [
+            8212248,
+            1,
+            6510,
+            "P",
+            11259,
+            8200989
+          ]
+        ],
+        "strong_rule": [
+          [
+            9983100,
+            0,
+            1487,
+            "P",
+            12573,
+            9970527
+          ],
+          [
+            9414166,
+            1,
+            6510,
+            "P",
+            4757,
+            9409409
+          ],
+          [
+            9384683,
+            0,
+            5257,
+            "P",
+            9593,
+            9375090
+          ],
+          [
+            8844379,
+            1,
+            7877,
+            "P",
+            12799,
+            8831580
+          ],
+          [
+            8833187,
+            1,
+            5257,
+            "P",
+            8197,
+            8824990
+          ]
+        ],
+        "prev_table": [
+          [
+            21973119,
+            0,
+            1939,
+            "P",
+            6859,
+            21966260
+          ],
+          [
+            8982356,
+            0,
+            7877,
+            "A",
+            10528,
+            8971828
+          ],
+          [
+            8717162,
+            0,
+            5257,
+            "P",
+            4012,
+            8713150
+          ],
+          [
+            8672650,
+            1,
+            5257,
+            "P",
+            8461,
+            8664189
+          ],
+          [
+            8622343,
+            0,
+            1487,
+            "A",
+            11004,
+            8611339
+          ]
+        ],
+        "cost_tree": [
+          [
+            10709920,
+            0,
+            1487,
+            "A",
+            8922,
+            10700998
+          ],
+          [
+            8834091,
+            0,
+            7877,
+            "P",
+            8179,
+            8825912
+          ],
+          [
+            8758049,
+            1,
+            5257,
+            "P",
+            3795,
+            8754254
+          ],
+          [
+            8717651,
+            0,
+            5257,
+            "P",
+            10075,
+            8707576
+          ],
+          [
+            8660888,
+            1,
+            7877,
+            "P",
+            3821,
+            8657067
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 2307305825.0,
+        "min_sql_ns": 2288487462.0,
+        "pa_agreements": 9649
+      },
+      "rejects": 0
+    },
+    "chess": {
+      "seed": 990101,
+      "n": 10000,
+      "nonempty": 6046,
+      "queries_digest": "d9219a925815b8c029f581004e17f836f4c7f377a2088e1b4332c40683f86d2a",
+      "result_digest": "b7d5e2779e886bf751b80fdf1bce844bf695f221008592af68e110d1d250291d",
+      "db_build_ns": 59698721,
+      "stats_setup_ns": 7747492,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_score (parent=? AND score>?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2990933887,
+            "total_ns": 2990933887
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 4063241109,
+            "total_ns": 4063241109
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 3670252626,
+            "total_ns": 3670252626
+          },
+          "cheap_ratio": {
+            "infer_ns": 21811824,
+            "sql_ns": 2011475937,
+            "total_ns": 2033287761
+          },
+          "strong_rule": {
+            "infer_ns": 23049536,
+            "sql_ns": 1991728561,
+            "total_ns": 2014778097
+          },
+          "prev_table": {
+            "infer_ns": 29603644,
+            "sql_ns": 2001999995,
+            "total_ns": 2031603639
+          },
+          "cost_tree": {
+            "infer_ns": 30712367,
+            "sql_ns": 1985429433,
+            "total_ns": 2016141800
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2987155709,
+            "total_ns": 2987155709
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 4043380326,
+            "total_ns": 4043380326
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 3656009644,
+            "total_ns": 3656009644
+          },
+          "cheap_ratio": {
+            "infer_ns": 21914111,
+            "sql_ns": 2011520419,
+            "total_ns": 2033434530
+          },
+          "strong_rule": {
+            "infer_ns": 23302455,
+            "sql_ns": 1990902466,
+            "total_ns": 2014204921
+          },
+          "prev_table": {
+            "infer_ns": 28699559,
+            "sql_ns": 2004286349,
+            "total_ns": 2032985908
+          },
+          "cost_tree": {
+            "infer_ns": 31106655,
+            "sql_ns": 1982194146,
+            "total_ns": 2013300801
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 2989044798.0,
+          "total_ns": 2989044798.0
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 4053310717.5,
+          "total_ns": 4053310717.5
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 3663131135.0,
+          "total_ns": 3663131135.0
+        },
+        "cheap_ratio": {
+          "infer_ns": 21862967.5,
+          "sql_ns": 2011498178.0,
+          "total_ns": 2033361145.5
+        },
+        "strong_rule": {
+          "infer_ns": 23175995.5,
+          "sql_ns": 1991315513.5,
+          "total_ns": 2014491509.0
+        },
+        "prev_table": {
+          "infer_ns": 29151601.5,
+          "sql_ns": 2003143172.0,
+          "total_ns": 2032294773.5
+        },
+        "cost_tree": {
+          "infer_ns": 30909511.0,
+          "sql_ns": 1983811789.5,
+          "total_ns": 2014721300.5
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5684,
+          "A": 4316
+        },
+        "strong_rule": {
+          "P": 6022,
+          "A": 3978
+        },
+        "prev_table": {
+          "P": 5846,
+          "A": 4154
+        },
+        "cost_tree": {
+          "P": 5889,
+          "A": 4111
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "3e46d71d047bf31504a6c23a42c85b5a3d9fbb12f05b08f50ffdf56e7840fcda",
+        "strong_rule": "6c6ac2eaebd0f0049949fda5e63eb8297095ab9dc5b441e5ee647d1176061aab",
+        "prev_table": "dda68eefa5adaea0a5a22eb25a96357c62f77df5007ac06f353888f7072c6139",
+        "cost_tree": "aa8a234db0beddf75cecedfab0ee75d369d52d03b5634e2e89e4562c201e591c"
+      },
+      "disagree_tree_vs_strong": 267,
+      "disagree_tree_vs_cheap": 617,
+      "disagree_tree_vs_table": 547,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 130863.5,
+          "p99_sql_ns": 2167845.7399999993,
+          "max_sql_ns": 5822437
+        },
+        "A": {
+          "p50_sql_ns": 178074.0,
+          "p99_sql_ns": 2522162.6199999913,
+          "max_sql_ns": 5650712
+        },
+        "native": {
+          "p50_sql_ns": 158425.0,
+          "p99_sql_ns": 2393366.0199999916,
+          "max_sql_ns": 6094089
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 65985.5,
+          "p99_sql_ns": 2030323.3599999966,
+          "max_sql_ns": 5938539,
+          "p50_infer_ns": 1827.0,
+          "p99_infer_ns": 8125.349999999944
+        },
+        "strong_rule": {
+          "p50_sql_ns": 65486.5,
+          "p99_sql_ns": 2026234.1299999892,
+          "max_sql_ns": 9829338,
+          "p50_infer_ns": 1937.0,
+          "p99_infer_ns": 8460.299999999952
+        },
+        "prev_table": {
+          "p50_sql_ns": 65779.0,
+          "p99_sql_ns": 2043143.01,
+          "max_sql_ns": 5563735,
+          "p50_infer_ns": 2443.0,
+          "p99_infer_ns": 9926.05999999999
+        },
+        "cost_tree": {
+          "p50_sql_ns": 65390.5,
+          "p99_sql_ns": 2019694.1399999917,
+          "max_sql_ns": 7041845,
+          "p50_infer_ns": 2553.0,
+          "p99_infer_ns": 11477.139999999978
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            5822437,
+            0,
+            8085,
+            "P",
+            0,
+            5822437
+          ],
+          [
+            5496708,
+            0,
+            6492,
+            "P",
+            0,
+            5496708
+          ],
+          [
+            5406507,
+            1,
+            8085,
+            "P",
+            0,
+            5406507
+          ],
+          [
+            5225106,
+            1,
+            6492,
+            "P",
+            0,
+            5225106
+          ],
+          [
+            5044924,
+            1,
+            8378,
+            "P",
+            0,
+            5044924
+          ]
+        ],
+        "A": [
+          [
+            5650712,
+            0,
+            8085,
+            "A",
+            0,
+            5650712
+          ],
+          [
+            5534436,
+            1,
+            3161,
+            "A",
+            0,
+            5534436
+          ],
+          [
+            5504313,
+            1,
+            8085,
+            "A",
+            0,
+            5504313
+          ],
+          [
+            5323224,
+            0,
+            3264,
+            "A",
+            0,
+            5323224
+          ],
+          [
+            5311986,
+            1,
+            3264,
+            "A",
+            0,
+            5311986
+          ]
+        ],
+        "native": [
+          [
+            6094089,
+            1,
+            8085,
+            "native",
+            0,
+            6094089
+          ],
+          [
+            5999124,
+            0,
+            8085,
+            "native",
+            0,
+            5999124
+          ],
+          [
+            5843944,
+            0,
+            6492,
+            "native",
+            0,
+            5843944
+          ],
+          [
+            5437987,
+            1,
+            6492,
+            "native",
+            0,
+            5437987
+          ],
+          [
+            5368890,
+            0,
+            5068,
+            "native",
+            0,
+            5368890
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            5943416,
+            1,
+            8085,
+            "P",
+            4877,
+            5938539
+          ],
+          [
+            5842565,
+            0,
+            8085,
+            "P",
+            2391,
+            5840174
+          ],
+          [
+            5820456,
+            1,
+            8378,
+            "P",
+            10683,
+            5809773
+          ],
+          [
+            5590101,
+            0,
+            6492,
+            "P",
+            9166,
+            5580935
+          ],
+          [
+            5276224,
+            1,
+            8283,
+            "P",
+            2195,
+            5274029
+          ]
+        ],
+        "strong_rule": [
+          [
+            9854285,
+            1,
+            8085,
+            "P",
+            24947,
+            9829338
+          ],
+          [
+            5495753,
+            0,
+            8085,
+            "P",
+            2788,
+            5492965
+          ],
+          [
+            5388880,
+            0,
+            6492,
+            "P",
+            9074,
+            5379806
+          ],
+          [
+            5218835,
+            1,
+            8378,
+            "P",
+            7480,
+            5211355
+          ],
+          [
+            5109308,
+            1,
+            6492,
+            "P",
+            5158,
+            5104150
+          ]
+        ],
+        "prev_table": [
+          [
+            5566729,
+            1,
+            5418,
+            "P",
+            2994,
+            5563735
+          ],
+          [
+            5545779,
+            0,
+            8085,
+            "P",
+            13460,
+            5532319
+          ],
+          [
+            5509656,
+            1,
+            8085,
+            "P",
+            9537,
+            5500119
+          ],
+          [
+            4939565,
+            0,
+            7623,
+            "P",
+            10045,
+            4929520
+          ],
+          [
+            4885371,
+            0,
+            6492,
+            "A",
+            10249,
+            4875122
+          ]
+        ],
+        "cost_tree": [
+          [
+            7048720,
+            0,
+            6492,
+            "P",
+            6875,
+            7041845
+          ],
+          [
+            6485106,
+            1,
+            4736,
+            "P",
+            5248,
+            6479858
+          ],
+          [
+            5515506,
+            0,
+            8085,
+            "P",
+            11593,
+            5503913
+          ],
+          [
+            5480416,
+            1,
+            8085,
+            "P",
+            7036,
+            5473380
+          ],
+          [
+            5433736,
+            1,
+            6492,
+            "P",
+            5540,
+            5428196
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 1969483820.0,
+        "min_sql_ns": 1953558846.0,
+        "pa_agreements": 9644
+      },
+      "rejects": 0
+    },
+    "gardening": {
+      "seed": 990102,
+      "n": 10000,
+      "nonempty": 5183,
+      "queries_digest": "779701d3821f06b712dea82b444be989a683e0ffb99b5ae0da00e6479e0ad4b9",
+      "result_digest": "cc11cdfc288710f44518d6531c33426679973cdc2b6e548a8ec2900029d2548b",
+      "db_build_ns": 83232915,
+      "stats_setup_ns": 10852450,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 4077962735,
+            "total_ns": 4077962735
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 4401961034,
+            "total_ns": 4401961034
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 4294421824,
+            "total_ns": 4294421824
+          },
+          "cheap_ratio": {
+            "infer_ns": 23192480,
+            "sql_ns": 2142499526,
+            "total_ns": 2165692006
+          },
+          "strong_rule": {
+            "infer_ns": 24598235,
+            "sql_ns": 2110086868,
+            "total_ns": 2134685103
+          },
+          "prev_table": {
+            "infer_ns": 32095396,
+            "sql_ns": 2136335488,
+            "total_ns": 2168430884
+          },
+          "cost_tree": {
+            "infer_ns": 32318466,
+            "sql_ns": 2099284362,
+            "total_ns": 2131602828
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 4126606800,
+            "total_ns": 4126606800
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 4433679588,
+            "total_ns": 4433679588
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 4340914578,
+            "total_ns": 4340914578
+          },
+          "cheap_ratio": {
+            "infer_ns": 24390976,
+            "sql_ns": 2152226552,
+            "total_ns": 2176617528
+          },
+          "strong_rule": {
+            "infer_ns": 25320426,
+            "sql_ns": 2115760738,
+            "total_ns": 2141081164
+          },
+          "prev_table": {
+            "infer_ns": 33166873,
+            "sql_ns": 2137407557,
+            "total_ns": 2170574430
+          },
+          "cost_tree": {
+            "infer_ns": 33652817,
+            "sql_ns": 2115389327,
+            "total_ns": 2149042144
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 4102284767.5,
+          "total_ns": 4102284767.5
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 4417820311.0,
+          "total_ns": 4417820311.0
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 4317668201.0,
+          "total_ns": 4317668201.0
+        },
+        "cheap_ratio": {
+          "infer_ns": 23791728.0,
+          "sql_ns": 2147363039.0,
+          "total_ns": 2171154767.0
+        },
+        "strong_rule": {
+          "infer_ns": 24959330.5,
+          "sql_ns": 2112923803.0,
+          "total_ns": 2137883133.5
+        },
+        "prev_table": {
+          "infer_ns": 32631134.5,
+          "sql_ns": 2136871522.5,
+          "total_ns": 2169502657.0
+        },
+        "cost_tree": {
+          "infer_ns": 32985641.5,
+          "sql_ns": 2107336844.5,
+          "total_ns": 2140322486.0
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 4868,
+          "A": 5132
+        },
+        "strong_rule": {
+          "P": 5211,
+          "A": 4789
+        },
+        "prev_table": {
+          "P": 4806,
+          "A": 5194
+        },
+        "cost_tree": {
+          "P": 5255,
+          "A": 4745
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "c8a43234a1bcb63b9d916ad88e8d2f4c45b8ab1fb56dcafa2c9a963567f0ca9d",
+        "strong_rule": "b15eb669d6247d8ae1ca5f9bc07cef148e160ff936d7413b32e04991348542b2",
+        "prev_table": "5cf1b10bc84fa90e035dd52467ceb135c646fa11aa5069ab853664a1d382ed2c",
+        "cost_tree": "30d782928c5d7e36531dcf1e580b293b1c22be17e738a0c0f036e140dfcba78e"
+      },
+      "disagree_tree_vs_strong": 288,
+      "disagree_tree_vs_cheap": 867,
+      "disagree_tree_vs_table": 577,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 165400.0,
+          "p99_sql_ns": 2736830.2899999763,
+          "max_sql_ns": 6503477
+        },
+        "A": {
+          "p50_sql_ns": 183491.5,
+          "p99_sql_ns": 2796648.489999985,
+          "max_sql_ns": 6736437
+        },
+        "native": {
+          "p50_sql_ns": 173155.5,
+          "p99_sql_ns": 2967446.599999999,
+          "max_sql_ns": 8006347
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 75675.5,
+          "p99_sql_ns": 2133654.4299999955,
+          "max_sql_ns": 6361388,
+          "p50_infer_ns": 1811.0,
+          "p99_infer_ns": 16943.0
+        },
+        "strong_rule": {
+          "p50_sql_ns": 73445.0,
+          "p99_sql_ns": 2182059.509999999,
+          "max_sql_ns": 6575568,
+          "p50_infer_ns": 1909.0,
+          "p99_infer_ns": 17346.589999999906
+        },
+        "prev_table": {
+          "p50_sql_ns": 74330.5,
+          "p99_sql_ns": 2220279.279999993,
+          "max_sql_ns": 6439059,
+          "p50_infer_ns": 2546.0,
+          "p99_infer_ns": 18108.01
+        },
+        "cost_tree": {
+          "p50_sql_ns": 73731.5,
+          "p99_sql_ns": 2164815.869999998,
+          "max_sql_ns": 6574724,
+          "p50_infer_ns": 2512.0,
+          "p99_infer_ns": 21713.039999999994
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            6503477,
+            0,
+            4377,
+            "P",
+            0,
+            6503477
+          ],
+          [
+            6475802,
+            1,
+            4377,
+            "P",
+            0,
+            6475802
+          ],
+          [
+            6010167,
+            1,
+            2626,
+            "P",
+            0,
+            6010167
+          ],
+          [
+            5289846,
+            1,
+            9363,
+            "P",
+            0,
+            5289846
+          ],
+          [
+            5282873,
+            0,
+            9363,
+            "P",
+            0,
+            5282873
+          ]
+        ],
+        "A": [
+          [
+            6736437,
+            1,
+            975,
+            "A",
+            0,
+            6736437
+          ],
+          [
+            6679254,
+            0,
+            2823,
+            "A",
+            0,
+            6679254
+          ],
+          [
+            6179002,
+            0,
+            4377,
+            "A",
+            0,
+            6179002
+          ],
+          [
+            6083381,
+            1,
+            4377,
+            "A",
+            0,
+            6083381
+          ],
+          [
+            5364174,
+            0,
+            5535,
+            "A",
+            0,
+            5364174
+          ]
+        ],
+        "native": [
+          [
+            8006347,
+            1,
+            4630,
+            "native",
+            0,
+            8006347
+          ],
+          [
+            7720473,
+            0,
+            4377,
+            "native",
+            0,
+            7720473
+          ],
+          [
+            7653036,
+            1,
+            4377,
+            "native",
+            0,
+            7653036
+          ],
+          [
+            6332626,
+            1,
+            9363,
+            "native",
+            0,
+            6332626
+          ],
+          [
+            6196715,
+            0,
+            9363,
+            "native",
+            0,
+            6196715
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            6366568,
+            0,
+            1944,
+            "A",
+            5180,
+            6361388
+          ],
+          [
+            6296315,
+            0,
+            4377,
+            "A",
+            6583,
+            6289732
+          ],
+          [
+            6157567,
+            1,
+            4377,
+            "A",
+            2479,
+            6155088
+          ],
+          [
+            5664161,
+            1,
+            5614,
+            "A",
+            5063,
+            5659098
+          ],
+          [
+            5522815,
+            0,
+            6631,
+            "P",
+            5145,
+            5517670
+          ]
+        ],
+        "strong_rule": [
+          [
+            6636958,
+            0,
+            4377,
+            "A",
+            61390,
+            6575568
+          ],
+          [
+            6484456,
+            0,
+            3993,
+            "P",
+            7835,
+            6476621
+          ],
+          [
+            6046100,
+            1,
+            4377,
+            "A",
+            3356,
+            6042744
+          ],
+          [
+            5703474,
+            0,
+            4255,
+            "P",
+            7624,
+            5695850
+          ],
+          [
+            5048011,
+            1,
+            7453,
+            "P",
+            5031,
+            5042980
+          ]
+        ],
+        "prev_table": [
+          [
+            6442052,
+            0,
+            4377,
+            "A",
+            2993,
+            6439059
+          ],
+          [
+            6144660,
+            1,
+            4377,
+            "A",
+            7706,
+            6136954
+          ],
+          [
+            5088132,
+            1,
+            5535,
+            "A",
+            11389,
+            5076743
+          ],
+          [
+            5081622,
+            1,
+            7453,
+            "P",
+            6194,
+            5075428
+          ],
+          [
+            5047227,
+            0,
+            1944,
+            "A",
+            8744,
+            5038483
+          ]
+        ],
+        "cost_tree": [
+          [
+            6583776,
+            0,
+            4377,
+            "A",
+            9052,
+            6574724
+          ],
+          [
+            6157391,
+            1,
+            4377,
+            "A",
+            6767,
+            6150624
+          ],
+          [
+            4985512,
+            0,
+            7453,
+            "P",
+            6991,
+            4978521
+          ],
+          [
+            4973838,
+            1,
+            7453,
+            "P",
+            3263,
+            4970575
+          ],
+          [
+            4840045,
+            1,
+            188,
+            "P",
+            2554,
+            4837491
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 2078218584.5,
+        "min_sql_ns": 2062885211.0,
+        "pa_agreements": 9657
+      },
+      "rejects": 0
+    },
+    "linguistics": {
+      "seed": 990103,
+      "n": 10000,
+      "nonempty": 5555,
+      "queries_digest": "3274bd7f1b946739ef6b5913731be95ad09dba2a4b1e8f17695f8dd213dcc25e",
+      "result_digest": "ca8d72e768b695f4e9a8cc3b957059b06fdd2ce55426c54b052b18305d114e87",
+      "db_build_ns": 52950225,
+      "stats_setup_ns": 8100833,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2499965013,
+            "total_ns": 2499965013
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 2966215116,
+            "total_ns": 2966215116
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 2665510348,
+            "total_ns": 2665510348
+          },
+          "cheap_ratio": {
+            "infer_ns": 22288250,
+            "sql_ns": 1417914481,
+            "total_ns": 1440202731
+          },
+          "strong_rule": {
+            "infer_ns": 23272236,
+            "sql_ns": 1397846817,
+            "total_ns": 1421119053
+          },
+          "prev_table": {
+            "infer_ns": 30080866,
+            "sql_ns": 1421991211,
+            "total_ns": 1452072077
+          },
+          "cost_tree": {
+            "infer_ns": 30746994,
+            "sql_ns": 1391720592,
+            "total_ns": 1422467586
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2483567615,
+            "total_ns": 2483567615
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 2944083576,
+            "total_ns": 2944083576
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 2638878665,
+            "total_ns": 2638878665
+          },
+          "cheap_ratio": {
+            "infer_ns": 21869764,
+            "sql_ns": 1402774098,
+            "total_ns": 1424643862
+          },
+          "strong_rule": {
+            "infer_ns": 22632475,
+            "sql_ns": 1388544273,
+            "total_ns": 1411176748
+          },
+          "prev_table": {
+            "infer_ns": 29562944,
+            "sql_ns": 1407296313,
+            "total_ns": 1436859257
+          },
+          "cost_tree": {
+            "infer_ns": 30343908,
+            "sql_ns": 1386537761,
+            "total_ns": 1416881669
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 2491766314.0,
+          "total_ns": 2491766314.0
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 2955149346.0,
+          "total_ns": 2955149346.0
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 2652194506.5,
+          "total_ns": 2652194506.5
+        },
+        "cheap_ratio": {
+          "infer_ns": 22079007.0,
+          "sql_ns": 1410344289.5,
+          "total_ns": 1432423296.5
+        },
+        "strong_rule": {
+          "infer_ns": 22952355.5,
+          "sql_ns": 1393195545.0,
+          "total_ns": 1416147900.5
+        },
+        "prev_table": {
+          "infer_ns": 29821905.0,
+          "sql_ns": 1414643762.0,
+          "total_ns": 1444465667.0
+        },
+        "cost_tree": {
+          "infer_ns": 30545451.0,
+          "sql_ns": 1389129176.5,
+          "total_ns": 1419674627.5
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5273,
+          "A": 4727
+        },
+        "strong_rule": {
+          "P": 5632,
+          "A": 4368
+        },
+        "prev_table": {
+          "P": 5478,
+          "A": 4522
+        },
+        "cost_tree": {
+          "P": 5583,
+          "A": 4417
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "501aa13257a5aa0d0d5fcba3c404f13ad81bedd280a43906c0d02f26c188fe49",
+        "strong_rule": "2427c8a58cd4e8fe802528609e6b6c620e8d207c1807800c8a8ccc2509837dd3",
+        "prev_table": "cc61304588bd1f679f782eb758a64718fc9476c8a0a616b444e938d0cc8e511c",
+        "cost_tree": "ba0c0bfa8967f36d71f090eeb8c0256afba2034bb6ef7f1397c6fbd024026490"
+      },
+      "disagree_tree_vs_strong": 293,
+      "disagree_tree_vs_cheap": 724,
+      "disagree_tree_vs_table": 595,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 103840.0,
+          "p99_sql_ns": 1675383.8999999939,
+          "max_sql_ns": 4237493
+        },
+        "A": {
+          "p50_sql_ns": 129925.0,
+          "p99_sql_ns": 1748989.2799999998,
+          "max_sql_ns": 5000505
+        },
+        "native": {
+          "p50_sql_ns": 109934.5,
+          "p99_sql_ns": 1841431.699999995,
+          "max_sql_ns": 6459506
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 50094.0,
+          "p99_sql_ns": 1356080.519999998,
+          "max_sql_ns": 4286650,
+          "p50_infer_ns": 1818.0,
+          "p99_infer_ns": 8079.009999999998
+        },
+        "strong_rule": {
+          "p50_sql_ns": 49619.0,
+          "p99_sql_ns": 1347688.0099999942,
+          "max_sql_ns": 4046931,
+          "p50_infer_ns": 1914.0,
+          "p99_infer_ns": 8280.009999999998
+        },
+        "prev_table": {
+          "p50_sql_ns": 50402.5,
+          "p99_sql_ns": 1386538.8999999973,
+          "max_sql_ns": 4121530,
+          "p50_infer_ns": 2485.0,
+          "p99_infer_ns": 9933.039999999994
+        },
+        "cost_tree": {
+          "p50_sql_ns": 49755.5,
+          "p99_sql_ns": 1347253.73,
+          "max_sql_ns": 4140689,
+          "p50_infer_ns": 2565.0,
+          "p99_infer_ns": 9770.159999999974
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            4237493,
+            0,
+            995,
+            "P",
+            0,
+            4237493
+          ],
+          [
+            4063982,
+            1,
+            2654,
+            "P",
+            0,
+            4063982
+          ],
+          [
+            4019162,
+            0,
+            2654,
+            "P",
+            0,
+            4019162
+          ],
+          [
+            3858997,
+            1,
+            995,
+            "P",
+            0,
+            3858997
+          ],
+          [
+            3792851,
+            1,
+            77,
+            "P",
+            0,
+            3792851
+          ]
+        ],
+        "A": [
+          [
+            5000505,
+            0,
+            3551,
+            "A",
+            0,
+            5000505
+          ],
+          [
+            4351916,
+            1,
+            2654,
+            "A",
+            0,
+            4351916
+          ],
+          [
+            4296380,
+            0,
+            2654,
+            "A",
+            0,
+            4296380
+          ],
+          [
+            3934187,
+            1,
+            541,
+            "A",
+            0,
+            3934187
+          ],
+          [
+            3529098,
+            1,
+            995,
+            "A",
+            0,
+            3529098
+          ]
+        ],
+        "native": [
+          [
+            6459506,
+            0,
+            9271,
+            "native",
+            0,
+            6459506
+          ],
+          [
+            4895368,
+            0,
+            2654,
+            "native",
+            0,
+            4895368
+          ],
+          [
+            4812149,
+            1,
+            77,
+            "native",
+            0,
+            4812149
+          ],
+          [
+            4796312,
+            1,
+            2654,
+            "native",
+            0,
+            4796312
+          ],
+          [
+            4776324,
+            0,
+            995,
+            "native",
+            0,
+            4776324
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            4295822,
+            1,
+            2654,
+            "P",
+            9172,
+            4286650
+          ],
+          [
+            4027323,
+            0,
+            2654,
+            "P",
+            3387,
+            4023936
+          ],
+          [
+            3521895,
+            1,
+            995,
+            "A",
+            1952,
+            3519943
+          ],
+          [
+            3398692,
+            0,
+            5283,
+            "P",
+            6041,
+            3392651
+          ],
+          [
+            3320657,
+            0,
+            995,
+            "A",
+            6596,
+            3314061
+          ]
+        ],
+        "strong_rule": [
+          [
+            4053203,
+            1,
+            2654,
+            "P",
+            6272,
+            4046931
+          ],
+          [
+            4002665,
+            0,
+            2654,
+            "P",
+            5777,
+            3996888
+          ],
+          [
+            3520567,
+            0,
+            995,
+            "A",
+            11953,
+            3508614
+          ],
+          [
+            3258906,
+            1,
+            995,
+            "A",
+            5660,
+            3253246
+          ],
+          [
+            3079337,
+            0,
+            3151,
+            "P",
+            3034,
+            3076303
+          ]
+        ],
+        "prev_table": [
+          [
+            4125510,
+            1,
+            2654,
+            "P",
+            3980,
+            4121530
+          ],
+          [
+            4114364,
+            0,
+            5043,
+            "P",
+            4130,
+            4110234
+          ],
+          [
+            3913611,
+            0,
+            2654,
+            "P",
+            7392,
+            3906219
+          ],
+          [
+            3321859,
+            0,
+            995,
+            "A",
+            8382,
+            3313477
+          ],
+          [
+            3299413,
+            1,
+            995,
+            "A",
+            8686,
+            3290727
+          ]
+        ],
+        "cost_tree": [
+          [
+            4153966,
+            1,
+            77,
+            "A",
+            13277,
+            4140689
+          ],
+          [
+            3959935,
+            0,
+            2654,
+            "P",
+            9946,
+            3949989
+          ],
+          [
+            3949065,
+            1,
+            2654,
+            "P",
+            7353,
+            3941712
+          ],
+          [
+            3460546,
+            1,
+            995,
+            "A",
+            10480,
+            3450066
+          ],
+          [
+            3428191,
+            0,
+            9271,
+            "P",
+            3333,
+            3424858
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 1378796292.0,
+        "min_sql_ns": 1366297707.5,
+        "pa_agreements": 9612
+      },
+      "rejects": 0
+    },
+    "earthscience": {
+      "seed": 990104,
+      "n": 10000,
+      "nonempty": 5486,
+      "queries_digest": "a033c059354fb2947de27504243dc9be3c50f924b19d895de4eca33637766534",
+      "result_digest": "616a46aa3e41e1ad51f5aedc5a91170ea1e485edc0007aa89f931526801b22a2",
+      "db_build_ns": 34889591,
+      "stats_setup_ns": 4994473,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH a USING COVERING INDEX by_score (parent>? AND parent<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 1762573650,
+            "total_ns": 1762573650
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 1623763711,
+            "total_ns": 1623763711
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 1084871401,
+            "total_ns": 1084871401
+          },
+          "cheap_ratio": {
+            "infer_ns": 19202229,
+            "sql_ns": 887284125,
+            "total_ns": 906486354
+          },
+          "strong_rule": {
+            "infer_ns": 20688538,
+            "sql_ns": 883706516,
+            "total_ns": 904395054
+          },
+          "prev_table": {
+            "infer_ns": 26155940,
+            "sql_ns": 893289849,
+            "total_ns": 919445789
+          },
+          "cost_tree": {
+            "infer_ns": 27108302,
+            "sql_ns": 883844147,
+            "total_ns": 910952449
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 1757986118,
+            "total_ns": 1757986118
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 1610420685,
+            "total_ns": 1610420685
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 1084931858,
+            "total_ns": 1084931858
+          },
+          "cheap_ratio": {
+            "infer_ns": 20092139,
+            "sql_ns": 890928517,
+            "total_ns": 911020656
+          },
+          "strong_rule": {
+            "infer_ns": 20851813,
+            "sql_ns": 887131805,
+            "total_ns": 907983618
+          },
+          "prev_table": {
+            "infer_ns": 26672732,
+            "sql_ns": 891541321,
+            "total_ns": 918214053
+          },
+          "cost_tree": {
+            "infer_ns": 27406550,
+            "sql_ns": 886843490,
+            "total_ns": 914250040
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 1760279884.0,
+          "total_ns": 1760279884.0
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 1617092198.0,
+          "total_ns": 1617092198.0
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 1084901629.5,
+          "total_ns": 1084901629.5
+        },
+        "cheap_ratio": {
+          "infer_ns": 19647184.0,
+          "sql_ns": 889106321.0,
+          "total_ns": 908753505.0
+        },
+        "strong_rule": {
+          "infer_ns": 20770175.5,
+          "sql_ns": 885419160.5,
+          "total_ns": 906189336.0
+        },
+        "prev_table": {
+          "infer_ns": 26414336.0,
+          "sql_ns": 892415585.0,
+          "total_ns": 918829921.0
+        },
+        "cost_tree": {
+          "infer_ns": 27257426.0,
+          "sql_ns": 885343818.5,
+          "total_ns": 912601244.5
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 4576,
+          "A": 5424
+        },
+        "strong_rule": {
+          "P": 5103,
+          "A": 4897
+        },
+        "prev_table": {
+          "P": 4720,
+          "A": 5280
+        },
+        "cost_tree": {
+          "P": 4923,
+          "A": 5077
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "3515409de1ab083b0ad430395844a6ed75a635981c12941799d014f1aeb6ae28",
+        "strong_rule": "93df93ebd77cc8c49c7afa04925eae3a7b9ac3f32cf7b839485c34bae5a475ea",
+        "prev_table": "c3469efbb948fa4d3506e0cdf2943ee9e337517c45bee870d9b2ca49e1fcd009",
+        "cost_tree": "e87a23fb3674d96f093a7b71f628e7c0a89f637fd58695a82110262f201d5847"
+      },
+      "disagree_tree_vs_strong": 370,
+      "disagree_tree_vs_cheap": 679,
+      "disagree_tree_vs_table": 583,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 79219.0,
+          "p99_sql_ns": 1041294.7699999922,
+          "max_sql_ns": 2401162
+        },
+        "A": {
+          "p50_sql_ns": 72321.5,
+          "p99_sql_ns": 960333.4799999956,
+          "max_sql_ns": 3033942
+        },
+        "native": {
+          "p50_sql_ns": 50033.5,
+          "p99_sql_ns": 827923.8199999989,
+          "max_sql_ns": 3076247
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 33237.0,
+          "p99_sql_ns": 804097.6299999994,
+          "max_sql_ns": 3025163,
+          "p50_infer_ns": 1663.0,
+          "p99_infer_ns": 6651.019999999997
+        },
+        "strong_rule": {
+          "p50_sql_ns": 32969.5,
+          "p99_sql_ns": 806445.5899999997,
+          "max_sql_ns": 2255256,
+          "p50_infer_ns": 1774.0,
+          "p99_infer_ns": 7387.009999999998
+        },
+        "prev_table": {
+          "p50_sql_ns": 33330.5,
+          "p99_sql_ns": 799167.8099999975,
+          "max_sql_ns": 2260073,
+          "p50_infer_ns": 2251.0,
+          "p99_infer_ns": 8528.039999999994
+        },
+        "cost_tree": {
+          "p50_sql_ns": 33090.5,
+          "p99_sql_ns": 797744.0799999974,
+          "max_sql_ns": 2876495,
+          "p50_infer_ns": 2346.0,
+          "p99_infer_ns": 8518.109999999982
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            2401162,
+            1,
+            197,
+            "P",
+            0,
+            2401162
+          ],
+          [
+            2115476,
+            1,
+            9777,
+            "P",
+            0,
+            2115476
+          ],
+          [
+            2032071,
+            0,
+            9777,
+            "P",
+            0,
+            2032071
+          ],
+          [
+            2001963,
+            0,
+            3937,
+            "P",
+            0,
+            2001963
+          ],
+          [
+            2000381,
+            0,
+            2446,
+            "P",
+            0,
+            2000381
+          ]
+        ],
+        "A": [
+          [
+            3033942,
+            0,
+            1105,
+            "A",
+            0,
+            3033942
+          ],
+          [
+            2043122,
+            1,
+            9777,
+            "A",
+            0,
+            2043122
+          ],
+          [
+            1956669,
+            1,
+            2226,
+            "A",
+            0,
+            1956669
+          ],
+          [
+            1846091,
+            0,
+            3082,
+            "A",
+            0,
+            1846091
+          ],
+          [
+            1813722,
+            0,
+            9777,
+            "A",
+            0,
+            1813722
+          ]
+        ],
+        "native": [
+          [
+            3076247,
+            1,
+            197,
+            "native",
+            0,
+            3076247
+          ],
+          [
+            1937998,
+            0,
+            9777,
+            "native",
+            0,
+            1937998
+          ],
+          [
+            1910598,
+            0,
+            9759,
+            "native",
+            0,
+            1910598
+          ],
+          [
+            1897628,
+            1,
+            9777,
+            "native",
+            0,
+            1897628
+          ],
+          [
+            1895216,
+            0,
+            3082,
+            "native",
+            0,
+            1895216
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            3031554,
+            1,
+            3082,
+            "P",
+            6391,
+            3025163
+          ],
+          [
+            2355874,
+            1,
+            197,
+            "A",
+            11787,
+            2344087
+          ],
+          [
+            1852149,
+            1,
+            9777,
+            "A",
+            1803,
+            1850346
+          ],
+          [
+            1822727,
+            0,
+            9777,
+            "A",
+            6577,
+            1816150
+          ],
+          [
+            1682794,
+            0,
+            1105,
+            "A",
+            6549,
+            1676245
+          ]
+        ],
+        "strong_rule": [
+          [
+            2265856,
+            0,
+            1105,
+            "A",
+            10600,
+            2255256
+          ],
+          [
+            1978265,
+            1,
+            9777,
+            "P",
+            1895,
+            1976370
+          ],
+          [
+            1964224,
+            0,
+            9777,
+            "P",
+            2685,
+            1961539
+          ],
+          [
+            1868730,
+            1,
+            197,
+            "A",
+            11778,
+            1856952
+          ],
+          [
+            1780509,
+            1,
+            7046,
+            "P",
+            1986,
+            1778523
+          ]
+        ],
+        "prev_table": [
+          [
+            2274175,
+            1,
+            197,
+            "A",
+            14102,
+            2260073
+          ],
+          [
+            2029317,
+            1,
+            2226,
+            "A",
+            6122,
+            2023195
+          ],
+          [
+            1906933,
+            1,
+            1105,
+            "A",
+            2876,
+            1904057
+          ],
+          [
+            1905824,
+            0,
+            9777,
+            "A",
+            4426,
+            1901398
+          ],
+          [
+            1807399,
+            1,
+            9777,
+            "A",
+            4006,
+            1803393
+          ]
+        ],
+        "cost_tree": [
+          [
+            2882577,
+            1,
+            2226,
+            "P",
+            6082,
+            2876495
+          ],
+          [
+            2383625,
+            1,
+            197,
+            "A",
+            14837,
+            2368788
+          ],
+          [
+            2101971,
+            0,
+            2446,
+            "P",
+            24976,
+            2076995
+          ],
+          [
+            1983313,
+            1,
+            1105,
+            "A",
+            4799,
+            1978514
+          ],
+          [
+            1855008,
+            1,
+            9777,
+            "A",
+            5433,
+            1849575
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 874056955.5,
+        "min_sql_ns": 864194227.5,
+        "pa_agreements": 9574
+      },
+      "rejects": 0
+    },
+    "emacs": {
+      "seed": 990105,
+      "n": 10000,
+      "nonempty": 5861,
+      "queries_digest": "4dfc7cb6241cfecca54fc47e05880fd789d8fd16888ff42915779b4ee2c08b9e",
+      "result_digest": "13de9a06f695bcfc36930692452968b7f2fa4c5c2b5ef6f99cbb481ba27c17f5",
+      "db_build_ns": 111369735,
+      "stats_setup_ns": 15449756,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH b USING COVERING INDEX by_score (parent>? AND parent<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 5231806009,
+            "total_ns": 5231806009
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 5325808614,
+            "total_ns": 5325808614
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 7283322273,
+            "total_ns": 7283322273
+          },
+          "cheap_ratio": {
+            "infer_ns": 26184473,
+            "sql_ns": 2456814086,
+            "total_ns": 2482998559
+          },
+          "strong_rule": {
+            "infer_ns": 27379254,
+            "sql_ns": 2393636414,
+            "total_ns": 2421015668
+          },
+          "prev_table": {
+            "infer_ns": 35920909,
+            "sql_ns": 2433444983,
+            "total_ns": 2469365892
+          },
+          "cost_tree": {
+            "infer_ns": 34264239,
+            "sql_ns": 2409027727,
+            "total_ns": 2443291966
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 5247671356,
+            "total_ns": 5247671356
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 5293113339,
+            "total_ns": 5293113339
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 7255319031,
+            "total_ns": 7255319031
+          },
+          "cheap_ratio": {
+            "infer_ns": 26353333,
+            "sql_ns": 2440982413,
+            "total_ns": 2467335746
+          },
+          "strong_rule": {
+            "infer_ns": 26616322,
+            "sql_ns": 2399344765,
+            "total_ns": 2425961087
+          },
+          "prev_table": {
+            "infer_ns": 34655569,
+            "sql_ns": 2433617443,
+            "total_ns": 2468273012
+          },
+          "cost_tree": {
+            "infer_ns": 34413601,
+            "sql_ns": 2395744607,
+            "total_ns": 2430158208
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 5239738682.5,
+          "total_ns": 5239738682.5
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 5309460976.5,
+          "total_ns": 5309460976.5
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 7269320652.0,
+          "total_ns": 7269320652.0
+        },
+        "cheap_ratio": {
+          "infer_ns": 26268903.0,
+          "sql_ns": 2448898249.5,
+          "total_ns": 2475167152.5
+        },
+        "strong_rule": {
+          "infer_ns": 26997788.0,
+          "sql_ns": 2396490589.5,
+          "total_ns": 2423488377.5
+        },
+        "prev_table": {
+          "infer_ns": 35288239.0,
+          "sql_ns": 2433531213.0,
+          "total_ns": 2468819452.0
+        },
+        "cost_tree": {
+          "infer_ns": 34338920.0,
+          "sql_ns": 2402386167.0,
+          "total_ns": 2436725087.0
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 4688,
+          "A": 5312
+        },
+        "strong_rule": {
+          "P": 4960,
+          "A": 5040
+        },
+        "prev_table": {
+          "P": 5063,
+          "A": 4937
+        },
+        "cost_tree": {
+          "P": 5035,
+          "A": 4965
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "79388f8ab32e1e3a3064a63fdb27813b283faeff96131f857a540038e0f061d8",
+        "strong_rule": "eb5fda329f2c9f4550a8575b4e4fa84240482f1f07c628a1aa91e9be75786c43",
+        "prev_table": "7d391d43e6ae34f18ce80237c957f1dcbd1da9321a8a4f2d5f0d3e7a6aaec78a",
+        "cost_tree": "d39370e80234332b7813301f42ee09bb548cf90f5ae4026ed428b4ad3935ac60"
+      },
+      "disagree_tree_vs_strong": 271,
+      "disagree_tree_vs_cheap": 753,
+      "disagree_tree_vs_table": 566,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 212801.0,
+          "p99_sql_ns": 3320392.26,
+          "max_sql_ns": 8133254
+        },
+        "A": {
+          "p50_sql_ns": 219503.5,
+          "p99_sql_ns": 3251708.4099999983,
+          "max_sql_ns": 8641709
+        },
+        "native": {
+          "p50_sql_ns": 275738.0,
+          "p99_sql_ns": 4946315.779999996,
+          "max_sql_ns": 10033563
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 92099.0,
+          "p99_sql_ns": 2288765.9899999895,
+          "max_sql_ns": 7442975,
+          "p50_infer_ns": 2009.0,
+          "p99_infer_ns": 19137.079999999987
+        },
+        "strong_rule": {
+          "p50_sql_ns": 90383.5,
+          "p99_sql_ns": 2260776.0799999977,
+          "max_sql_ns": 7052452,
+          "p50_infer_ns": 2047.0,
+          "p99_infer_ns": 19109.049999999992
+        },
+        "prev_table": {
+          "p50_sql_ns": 90743.0,
+          "p99_sql_ns": 2313399.88999994,
+          "max_sql_ns": 7181908,
+          "p50_infer_ns": 2741.0,
+          "p99_infer_ns": 19236.049999999992
+        },
+        "cost_tree": {
+          "p50_sql_ns": 90699.0,
+          "p99_sql_ns": 2282971.079999989,
+          "max_sql_ns": 6603812,
+          "p50_infer_ns": 2633.0,
+          "p99_infer_ns": 21666.279999999955
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            8133254,
+            0,
+            3643,
+            "P",
+            0,
+            8133254
+          ],
+          [
+            7053317,
+            1,
+            9361,
+            "P",
+            0,
+            7053317
+          ],
+          [
+            7030741,
+            0,
+            9361,
+            "P",
+            0,
+            7030741
+          ],
+          [
+            6169850,
+            1,
+            6892,
+            "P",
+            0,
+            6169850
+          ],
+          [
+            6147098,
+            0,
+            6892,
+            "P",
+            0,
+            6147098
+          ]
+        ],
+        "A": [
+          [
+            8641709,
+            1,
+            9361,
+            "A",
+            0,
+            8641709
+          ],
+          [
+            6478178,
+            0,
+            9361,
+            "A",
+            0,
+            6478178
+          ],
+          [
+            6350808,
+            0,
+            1841,
+            "A",
+            0,
+            6350808
+          ],
+          [
+            6083790,
+            0,
+            5525,
+            "A",
+            0,
+            6083790
+          ],
+          [
+            6029802,
+            0,
+            625,
+            "A",
+            0,
+            6029802
+          ]
+        ],
+        "native": [
+          [
+            10033563,
+            0,
+            573,
+            "native",
+            0,
+            10033563
+          ],
+          [
+            9822506,
+            1,
+            5172,
+            "native",
+            0,
+            9822506
+          ],
+          [
+            8708724,
+            0,
+            448,
+            "native",
+            0,
+            8708724
+          ],
+          [
+            8452667,
+            1,
+            8099,
+            "native",
+            0,
+            8452667
+          ],
+          [
+            8362053,
+            0,
+            1841,
+            "native",
+            0,
+            8362053
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            7451823,
+            1,
+            9361,
+            "P",
+            8848,
+            7442975
+          ],
+          [
+            7061141,
+            0,
+            9361,
+            "P",
+            4507,
+            7056634
+          ],
+          [
+            6750010,
+            0,
+            625,
+            "A",
+            4232,
+            6745778
+          ],
+          [
+            6545483,
+            0,
+            1841,
+            "A",
+            14556,
+            6530927
+          ],
+          [
+            6227511,
+            0,
+            397,
+            "A",
+            6654,
+            6220857
+          ]
+        ],
+        "strong_rule": [
+          [
+            7057655,
+            0,
+            9361,
+            "P",
+            5203,
+            7052452
+          ],
+          [
+            6994162,
+            1,
+            9361,
+            "P",
+            6395,
+            6987767
+          ],
+          [
+            6368284,
+            0,
+            8487,
+            "A",
+            4818,
+            6363466
+          ],
+          [
+            6011414,
+            0,
+            625,
+            "P",
+            4000,
+            6007414
+          ],
+          [
+            5957826,
+            1,
+            625,
+            "P",
+            3105,
+            5954721
+          ]
+        ],
+        "prev_table": [
+          [
+            7186431,
+            0,
+            9361,
+            "P",
+            4523,
+            7181908
+          ],
+          [
+            7015429,
+            1,
+            9361,
+            "P",
+            8219,
+            7007210
+          ],
+          [
+            6741996,
+            0,
+            625,
+            "A",
+            6900,
+            6735096
+          ],
+          [
+            5983284,
+            1,
+            6892,
+            "A",
+            8112,
+            5975172
+          ],
+          [
+            5949633,
+            1,
+            625,
+            "A",
+            7766,
+            5941867
+          ]
+        ],
+        "cost_tree": [
+          [
+            6609976,
+            0,
+            9361,
+            "A",
+            6164,
+            6603812
+          ],
+          [
+            6599396,
+            1,
+            9361,
+            "A",
+            9264,
+            6590132
+          ],
+          [
+            6423911,
+            0,
+            1841,
+            "A",
+            15212,
+            6408699
+          ],
+          [
+            6026427,
+            1,
+            8099,
+            "A",
+            3981,
+            6022446
+          ],
+          [
+            5999362,
+            1,
+            625,
+            "A",
+            4317,
+            5995045
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 2383596855.0,
+        "min_sql_ns": 2368804671.5,
+        "pa_agreements": 9719
+      },
+      "rejects": 0
+    },
+    "aviation": {
+      "seed": 990106,
+      "n": 10000,
+      "nonempty": 6762,
+      "queries_digest": "3a5466a32bd6773a11066605e5ce284ef9125e2ccba7b3817b40df0051ddc58c",
+      "result_digest": "81182173392b85ff2af93082b7f2bef18c72209525048b1340e67b75c1a840ae",
+      "db_build_ns": 196822118,
+      "stats_setup_ns": 19571756,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_score (parent=? AND score>?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 9211238792,
+            "total_ns": 9211238792
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 10365933287,
+            "total_ns": 10365933287
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 10836719481,
+            "total_ns": 10836719481
+          },
+          "cheap_ratio": {
+            "infer_ns": 29250584,
+            "sql_ns": 5737597060,
+            "total_ns": 5766847644
+          },
+          "strong_rule": {
+            "infer_ns": 31342275,
+            "sql_ns": 5693114436,
+            "total_ns": 5724456711
+          },
+          "prev_table": {
+            "infer_ns": 42049986,
+            "sql_ns": 5756040888,
+            "total_ns": 5798090874
+          },
+          "cost_tree": {
+            "infer_ns": 39411335,
+            "sql_ns": 5687721032,
+            "total_ns": 5727132367
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 9222057034,
+            "total_ns": 9222057034
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 10410167177,
+            "total_ns": 10410167177
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 10854385447,
+            "total_ns": 10854385447
+          },
+          "cheap_ratio": {
+            "infer_ns": 30125344,
+            "sql_ns": 5745437623,
+            "total_ns": 5775562967
+          },
+          "strong_rule": {
+            "infer_ns": 32462003,
+            "sql_ns": 5702571103,
+            "total_ns": 5735033106
+          },
+          "prev_table": {
+            "infer_ns": 41782913,
+            "sql_ns": 5765500606,
+            "total_ns": 5807283519
+          },
+          "cost_tree": {
+            "infer_ns": 40301110,
+            "sql_ns": 5698567045,
+            "total_ns": 5738868155
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 9216647913.0,
+          "total_ns": 9216647913.0
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 10388050232.0,
+          "total_ns": 10388050232.0
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 10845552464.0,
+          "total_ns": 10845552464.0
+        },
+        "cheap_ratio": {
+          "infer_ns": 29687964.0,
+          "sql_ns": 5741517341.5,
+          "total_ns": 5771205305.5
+        },
+        "strong_rule": {
+          "infer_ns": 31902139.0,
+          "sql_ns": 5697842769.5,
+          "total_ns": 5729744908.5
+        },
+        "prev_table": {
+          "infer_ns": 41916449.5,
+          "sql_ns": 5760770747.0,
+          "total_ns": 5802687196.5
+        },
+        "cost_tree": {
+          "infer_ns": 39856222.5,
+          "sql_ns": 5693144038.5,
+          "total_ns": 5733000261.0
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5180,
+          "A": 4820
+        },
+        "strong_rule": {
+          "P": 5731,
+          "A": 4269
+        },
+        "prev_table": {
+          "P": 5711,
+          "A": 4289
+        },
+        "cost_tree": {
+          "P": 5706,
+          "A": 4294
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "49945aa4d435ad5695c7c952538557e2bee2041fa5958bf985b77e08d65a51e6",
+        "strong_rule": "01d2d4e86077b8cab6b3452457bb310351091394a27605200d902888485da4e2",
+        "prev_table": "27933ae4c3b37f898384bea38f114cb6a1f77c9e07d32cee4ee67c76fe2f7316",
+        "cost_tree": "2ac146edad2c5d6c5030d5d0a2919bd103f8ea53c1afba6a6c44a5b5f721dad4"
+      },
+      "disagree_tree_vs_strong": 213,
+      "disagree_tree_vs_cheap": 716,
+      "disagree_tree_vs_table": 675,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 405353.0,
+          "p99_sql_ns": 6392584.699999945,
+          "max_sql_ns": 15797266
+        },
+        "A": {
+          "p50_sql_ns": 466713.0,
+          "p99_sql_ns": 6489676.139999997,
+          "max_sql_ns": 14468802
+        },
+        "native": {
+          "p50_sql_ns": 479215.0,
+          "p99_sql_ns": 6642527.519999996,
+          "max_sql_ns": 15691323
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 192577.0,
+          "p99_sql_ns": 5677323.529999996,
+          "max_sql_ns": 15087372,
+          "p50_infer_ns": 2197.0,
+          "p99_infer_ns": 19365.099999999984
+        },
+        "strong_rule": {
+          "p50_sql_ns": 192427.5,
+          "p99_sql_ns": 5697514.309999998,
+          "max_sql_ns": 15041713,
+          "p50_infer_ns": 2369.0,
+          "p99_infer_ns": 19765.449999999768
+        },
+        "prev_table": {
+          "p50_sql_ns": 194947.5,
+          "p99_sql_ns": 5744397.369999983,
+          "max_sql_ns": 15457506,
+          "p50_infer_ns": 3250.0,
+          "p99_infer_ns": 20555.55999999991
+        },
+        "cost_tree": {
+          "p50_sql_ns": 192602.5,
+          "p99_sql_ns": 5688041.679999985,
+          "max_sql_ns": 15012973,
+          "p50_infer_ns": 3008.0,
+          "p99_infer_ns": 23928.289999999954
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            15797266,
+            1,
+            4246,
+            "P",
+            0,
+            15797266
+          ],
+          [
+            14927901,
+            0,
+            597,
+            "P",
+            0,
+            14927901
+          ],
+          [
+            14888109,
+            1,
+            597,
+            "P",
+            0,
+            14888109
+          ],
+          [
+            14728315,
+            0,
+            4246,
+            "P",
+            0,
+            14728315
+          ],
+          [
+            13746853,
+            1,
+            451,
+            "P",
+            0,
+            13746853
+          ]
+        ],
+        "A": [
+          [
+            14468802,
+            1,
+            597,
+            "A",
+            0,
+            14468802
+          ],
+          [
+            14366920,
+            0,
+            597,
+            "A",
+            0,
+            14366920
+          ],
+          [
+            14127499,
+            1,
+            942,
+            "A",
+            0,
+            14127499
+          ],
+          [
+            13990208,
+            0,
+            4246,
+            "A",
+            0,
+            13990208
+          ],
+          [
+            13595428,
+            1,
+            4246,
+            "A",
+            0,
+            13595428
+          ]
+        ],
+        "native": [
+          [
+            15691323,
+            1,
+            4246,
+            "native",
+            0,
+            15691323
+          ],
+          [
+            15639275,
+            0,
+            4246,
+            "native",
+            0,
+            15639275
+          ],
+          [
+            15490829,
+            0,
+            597,
+            "native",
+            0,
+            15490829
+          ],
+          [
+            15395442,
+            1,
+            597,
+            "native",
+            0,
+            15395442
+          ],
+          [
+            13680801,
+            1,
+            8162,
+            "native",
+            0,
+            13680801
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            15090804,
+            0,
+            597,
+            "P",
+            3432,
+            15087372
+          ],
+          [
+            14821102,
+            1,
+            597,
+            "P",
+            4756,
+            14816346
+          ],
+          [
+            14551466,
+            0,
+            4246,
+            "P",
+            5889,
+            14545577
+          ],
+          [
+            14506773,
+            1,
+            4246,
+            "P",
+            11000,
+            14495773
+          ],
+          [
+            14409926,
+            1,
+            7858,
+            "P",
+            9573,
+            14400353
+          ]
+        ],
+        "strong_rule": [
+          [
+            15052606,
+            0,
+            597,
+            "P",
+            10893,
+            15041713
+          ],
+          [
+            15010053,
+            1,
+            597,
+            "P",
+            2747,
+            15007306
+          ],
+          [
+            14582408,
+            1,
+            4246,
+            "P",
+            8539,
+            14573869
+          ],
+          [
+            14527722,
+            0,
+            4246,
+            "P",
+            12798,
+            14514924
+          ],
+          [
+            12222044,
+            1,
+            451,
+            "A",
+            7910,
+            12214134
+          ]
+        ],
+        "prev_table": [
+          [
+            15470692,
+            0,
+            597,
+            "P",
+            13186,
+            15457506
+          ],
+          [
+            14963361,
+            1,
+            597,
+            "P",
+            10074,
+            14953287
+          ],
+          [
+            13282815,
+            1,
+            4246,
+            "A",
+            2728,
+            13280087
+          ],
+          [
+            13270802,
+            0,
+            4246,
+            "A",
+            13704,
+            13257098
+          ],
+          [
+            11788359,
+            1,
+            9898,
+            "P",
+            11576,
+            11776783
+          ]
+        ],
+        "cost_tree": [
+          [
+            15019416,
+            0,
+            597,
+            "P",
+            6443,
+            15012973
+          ],
+          [
+            14793058,
+            1,
+            597,
+            "P",
+            8629,
+            14784429
+          ],
+          [
+            13307486,
+            1,
+            4246,
+            "A",
+            10951,
+            13296535
+          ],
+          [
+            13283595,
+            0,
+            4246,
+            "A",
+            32013,
+            13251582
+          ],
+          [
+            13245309,
+            0,
+            6163,
+            "P",
+            9032,
+            13236277
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 5650625725.0,
+        "min_sql_ns": 5618109821.5,
+        "pa_agreements": 9721
+      },
+      "rejects": 0
+    },
+    "pets": {
+      "seed": 990107,
+      "n": 10000,
+      "nonempty": 5011,
+      "queries_digest": "65734fb5f1bc888f765bebc93f2ff62e286c6b5dde78e0965b9025f514f7e03d",
+      "result_digest": "993e92c36b3a9fa8b64fcf854385425cc77fbf6fb2526244b0dbf2a71e457d4b",
+      "db_build_ns": 48870975,
+      "stats_setup_ns": 6563187,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 1953495337,
+            "total_ns": 1953495337
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 2236873942,
+            "total_ns": 2236873942
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 2067340437,
+            "total_ns": 2067340437
+          },
+          "cheap_ratio": {
+            "infer_ns": 20267605,
+            "sql_ns": 1095892694,
+            "total_ns": 1116160299
+          },
+          "strong_rule": {
+            "infer_ns": 21057785,
+            "sql_ns": 1085757914,
+            "total_ns": 1106815699
+          },
+          "prev_table": {
+            "infer_ns": 28276649,
+            "sql_ns": 1102559528,
+            "total_ns": 1130836177
+          },
+          "cost_tree": {
+            "infer_ns": 28131005,
+            "sql_ns": 1082604602,
+            "total_ns": 1110735607
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 1935832856,
+            "total_ns": 1935832856
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 2213343591,
+            "total_ns": 2213343591
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 2050241844,
+            "total_ns": 2050241844
+          },
+          "cheap_ratio": {
+            "infer_ns": 20070694,
+            "sql_ns": 1090125344,
+            "total_ns": 1110196038
+          },
+          "strong_rule": {
+            "infer_ns": 20795489,
+            "sql_ns": 1078594773,
+            "total_ns": 1099390262
+          },
+          "prev_table": {
+            "infer_ns": 26854565,
+            "sql_ns": 1091317988,
+            "total_ns": 1118172553
+          },
+          "cost_tree": {
+            "infer_ns": 26787215,
+            "sql_ns": 1076253314,
+            "total_ns": 1103040529
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 1944664096.5,
+          "total_ns": 1944664096.5
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 2225108766.5,
+          "total_ns": 2225108766.5
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 2058791140.5,
+          "total_ns": 2058791140.5
+        },
+        "cheap_ratio": {
+          "infer_ns": 20169149.5,
+          "sql_ns": 1093009019.0,
+          "total_ns": 1113178168.5
+        },
+        "strong_rule": {
+          "infer_ns": 20926637.0,
+          "sql_ns": 1082176343.5,
+          "total_ns": 1103102980.5
+        },
+        "prev_table": {
+          "infer_ns": 27565607.0,
+          "sql_ns": 1096938758.0,
+          "total_ns": 1124504365.0
+        },
+        "cost_tree": {
+          "infer_ns": 27459110.0,
+          "sql_ns": 1079428958.0,
+          "total_ns": 1106888068.0
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5053,
+          "A": 4947
+        },
+        "strong_rule": {
+          "P": 5437,
+          "A": 4563
+        },
+        "prev_table": {
+          "P": 5256,
+          "A": 4744
+        },
+        "cost_tree": {
+          "P": 5362,
+          "A": 4638
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "8a5a86a80724b21d15779e1d0403c3dd5614077a1e1adc07f422e5065c11275c",
+        "strong_rule": "fef8acfa795d60bb441b6fecb267bed19ac381a0c3a22adcbc4ff06ba5da7624",
+        "prev_table": "594abb9412b868b0eb6b25c90a4cbc0f5848a054b44ac0a40d8a643836421aa0",
+        "cost_tree": "13957764284ed0ffe2a1a175b75bede69b6821fe8b0c97c12ab87ccb9150fb51"
+      },
+      "disagree_tree_vs_strong": 353,
+      "disagree_tree_vs_cheap": 725,
+      "disagree_tree_vs_table": 498,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 77519.5,
+          "p99_sql_ns": 1342276.3699999943,
+          "max_sql_ns": 3283090
+        },
+        "A": {
+          "p50_sql_ns": 89782.5,
+          "p99_sql_ns": 1453414.0499999998,
+          "max_sql_ns": 3614028
+        },
+        "native": {
+          "p50_sql_ns": 81773.0,
+          "p99_sql_ns": 1478031.089999998,
+          "max_sql_ns": 4090293
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 37650.5,
+          "p99_sql_ns": 1163305.3499999982,
+          "max_sql_ns": 3388052,
+          "p50_infer_ns": 1721.0,
+          "p99_infer_ns": 6753.329999999947
+        },
+        "strong_rule": {
+          "p50_sql_ns": 37269.5,
+          "p99_sql_ns": 1155312.259999987,
+          "max_sql_ns": 3571142,
+          "p50_infer_ns": 1781.0,
+          "p99_infer_ns": 7269.009999999998
+        },
+        "prev_table": {
+          "p50_sql_ns": 37459.0,
+          "p99_sql_ns": 1177536.5199999937,
+          "max_sql_ns": 3360973,
+          "p50_infer_ns": 2336.5,
+          "p99_infer_ns": 9066.089999999986
+        },
+        "cost_tree": {
+          "p50_sql_ns": 37017.5,
+          "p99_sql_ns": 1157263.229999999,
+          "max_sql_ns": 3339191,
+          "p50_infer_ns": 2350.0,
+          "p99_infer_ns": 7946.169999999973
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            3283090,
+            0,
+            996,
+            "P",
+            0,
+            3283090
+          ],
+          [
+            3279701,
+            0,
+            9283,
+            "P",
+            0,
+            3279701
+          ],
+          [
+            3272164,
+            1,
+            996,
+            "P",
+            0,
+            3272164
+          ],
+          [
+            3032760,
+            0,
+            4489,
+            "P",
+            0,
+            3032760
+          ],
+          [
+            2985136,
+            1,
+            4489,
+            "P",
+            0,
+            2985136
+          ]
+        ],
+        "A": [
+          [
+            3614028,
+            1,
+            6366,
+            "A",
+            0,
+            3614028
+          ],
+          [
+            3408955,
+            0,
+            996,
+            "A",
+            0,
+            3408955
+          ],
+          [
+            3389564,
+            1,
+            996,
+            "A",
+            0,
+            3389564
+          ],
+          [
+            3345519,
+            1,
+            6657,
+            "A",
+            0,
+            3345519
+          ],
+          [
+            3296076,
+            1,
+            4489,
+            "A",
+            0,
+            3296076
+          ]
+        ],
+        "native": [
+          [
+            4090293,
+            1,
+            3804,
+            "native",
+            0,
+            4090293
+          ],
+          [
+            3887674,
+            1,
+            996,
+            "native",
+            0,
+            3887674
+          ],
+          [
+            3861297,
+            0,
+            996,
+            "native",
+            0,
+            3861297
+          ],
+          [
+            3527048,
+            0,
+            4489,
+            "native",
+            0,
+            3527048
+          ],
+          [
+            3522284,
+            1,
+            4489,
+            "native",
+            0,
+            3522284
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            3390254,
+            0,
+            996,
+            "P",
+            2202,
+            3388052
+          ],
+          [
+            3288730,
+            1,
+            996,
+            "P",
+            3862,
+            3284868
+          ],
+          [
+            3014330,
+            1,
+            4489,
+            "P",
+            2315,
+            3012015
+          ],
+          [
+            2994915,
+            0,
+            4489,
+            "P",
+            3333,
+            2991582
+          ],
+          [
+            2504384,
+            0,
+            1351,
+            "A",
+            2694,
+            2501690
+          ]
+        ],
+        "strong_rule": [
+          [
+            3573956,
+            0,
+            8497,
+            "A",
+            2814,
+            3571142
+          ],
+          [
+            3389268,
+            1,
+            996,
+            "P",
+            3790,
+            3385478
+          ],
+          [
+            3353059,
+            0,
+            996,
+            "P",
+            2404,
+            3350655
+          ],
+          [
+            3202807,
+            1,
+            4322,
+            "A",
+            3430,
+            3199377
+          ],
+          [
+            2998820,
+            0,
+            4489,
+            "P",
+            6331,
+            2992489
+          ]
+        ],
+        "prev_table": [
+          [
+            3365403,
+            1,
+            996,
+            "P",
+            4430,
+            3360973
+          ],
+          [
+            3266816,
+            0,
+            996,
+            "P",
+            6648,
+            3260168
+          ],
+          [
+            3234289,
+            0,
+            4489,
+            "A",
+            3638,
+            3230651
+          ],
+          [
+            3124078,
+            1,
+            4489,
+            "A",
+            2969,
+            3121109
+          ],
+          [
+            2663480,
+            1,
+            4322,
+            "A",
+            9328,
+            2654152
+          ]
+        ],
+        "cost_tree": [
+          [
+            3342160,
+            1,
+            996,
+            "P",
+            2969,
+            3339191
+          ],
+          [
+            3329168,
+            0,
+            996,
+            "P",
+            4419,
+            3324749
+          ],
+          [
+            3012725,
+            1,
+            4489,
+            "P",
+            2723,
+            3010002
+          ],
+          [
+            2985636,
+            0,
+            4489,
+            "P",
+            4739,
+            2980897
+          ],
+          [
+            2370183,
+            1,
+            1286,
+            "A",
+            7212,
+            2362971
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 1053316916.5,
+        "min_sql_ns": 1045282017.0,
+        "pa_agreements": 9614
+      },
+      "rejects": 0
+    },
+    "outdoors": {
+      "seed": 990108,
+      "n": 10000,
+      "nonempty": 6204,
+      "queries_digest": "4eae6666c3767c47fc9c97dbbe6f4a0c3fde2761f50762335d9c3f5c2e6a28e3",
+      "result_digest": "0988e01fcac8ea12f17974a6e5505b29863a39286fe07373beaa6b37b8560e4a",
+      "db_build_ns": 45437309,
+      "stats_setup_ns": 6805356,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_score (parent=? AND score>?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2652981088,
+            "total_ns": 2652981088
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 3297793549,
+            "total_ns": 3297793549
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 3257107618,
+            "total_ns": 3257107618
+          },
+          "cheap_ratio": {
+            "infer_ns": 21633246,
+            "sql_ns": 1890223664,
+            "total_ns": 1911856910
+          },
+          "strong_rule": {
+            "infer_ns": 22658044,
+            "sql_ns": 1884102563,
+            "total_ns": 1906760607
+          },
+          "prev_table": {
+            "infer_ns": 29422212,
+            "sql_ns": 1886103085,
+            "total_ns": 1915525297
+          },
+          "cost_tree": {
+            "infer_ns": 29870442,
+            "sql_ns": 1875683644,
+            "total_ns": 1905554086
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2645938436,
+            "total_ns": 2645938436
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 3299631005,
+            "total_ns": 3299631005
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 3257034718,
+            "total_ns": 3257034718
+          },
+          "cheap_ratio": {
+            "infer_ns": 20771379,
+            "sql_ns": 1884714712,
+            "total_ns": 1905486091
+          },
+          "strong_rule": {
+            "infer_ns": 22261269,
+            "sql_ns": 1880085162,
+            "total_ns": 1902346431
+          },
+          "prev_table": {
+            "infer_ns": 28362435,
+            "sql_ns": 1878077875,
+            "total_ns": 1906440310
+          },
+          "cost_tree": {
+            "infer_ns": 28490851,
+            "sql_ns": 1877914667,
+            "total_ns": 1906405518
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 2649459762.0,
+          "total_ns": 2649459762.0
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 3298712277.0,
+          "total_ns": 3298712277.0
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 3257071168.0,
+          "total_ns": 3257071168.0
+        },
+        "cheap_ratio": {
+          "infer_ns": 21202312.5,
+          "sql_ns": 1887469188.0,
+          "total_ns": 1908671500.5
+        },
+        "strong_rule": {
+          "infer_ns": 22459656.5,
+          "sql_ns": 1882093862.5,
+          "total_ns": 1904553519.0
+        },
+        "prev_table": {
+          "infer_ns": 28892323.5,
+          "sql_ns": 1882090480.0,
+          "total_ns": 1910982803.5
+        },
+        "cost_tree": {
+          "infer_ns": 29180646.5,
+          "sql_ns": 1876799155.5,
+          "total_ns": 1905979802.0
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5542,
+          "A": 4458
+        },
+        "strong_rule": {
+          "P": 6136,
+          "A": 3864
+        },
+        "prev_table": {
+          "P": 5659,
+          "A": 4341
+        },
+        "cost_tree": {
+          "P": 5903,
+          "A": 4097
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "4ff6821946733d139e6466eaff3097333849283f290d36b1b70abf06dd65c346",
+        "strong_rule": "65657f58a1f1d849f7488fb79ec2f0132ea39856dcc1cb63ea4d6a883cdea467",
+        "prev_table": "e50490417fdaeace517a560e4b6f3557c8778f50d0db1bff098fa618109ac672",
+        "cost_tree": "73402a3ef570f86f64baf51b643d1e4cff888e8a349d210f4872080c6241527d"
+      },
+      "disagree_tree_vs_strong": 343,
+      "disagree_tree_vs_cheap": 625,
+      "disagree_tree_vs_table": 568,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 116002.0,
+          "p99_sql_ns": 2002126.3399999999,
+          "max_sql_ns": 6160072
+        },
+        "A": {
+          "p50_sql_ns": 143986.0,
+          "p99_sql_ns": 2176028.629999997,
+          "max_sql_ns": 8812814
+        },
+        "native": {
+          "p50_sql_ns": 145892.0,
+          "p99_sql_ns": 2095697.3799999955,
+          "max_sql_ns": 4794569
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 60482.0,
+          "p99_sql_ns": 1902635.8299999991,
+          "max_sql_ns": 5341364,
+          "p50_infer_ns": 1793.0,
+          "p99_infer_ns": 7626.099999999984
+        },
+        "strong_rule": {
+          "p50_sql_ns": 60663.5,
+          "p99_sql_ns": 1870114.129999999,
+          "max_sql_ns": 5724101,
+          "p50_infer_ns": 1887.0,
+          "p99_infer_ns": 8168.0
+        },
+        "prev_table": {
+          "p50_sql_ns": 60328.0,
+          "p99_sql_ns": 1872200.9599999993,
+          "max_sql_ns": 5562986,
+          "p50_infer_ns": 2467.0,
+          "p99_infer_ns": 9644.049999999992
+        },
+        "cost_tree": {
+          "p50_sql_ns": 60513.0,
+          "p99_sql_ns": 1884434.9999999958,
+          "max_sql_ns": 9373222,
+          "p50_infer_ns": 2516.0,
+          "p99_infer_ns": 8753.139999999978
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            6160072,
+            1,
+            7820,
+            "P",
+            0,
+            6160072
+          ],
+          [
+            4982679,
+            0,
+            7143,
+            "P",
+            0,
+            4982679
+          ],
+          [
+            4685955,
+            0,
+            7820,
+            "P",
+            0,
+            4685955
+          ],
+          [
+            4373039,
+            0,
+            3769,
+            "P",
+            0,
+            4373039
+          ],
+          [
+            4353312,
+            1,
+            3769,
+            "P",
+            0,
+            4353312
+          ]
+        ],
+        "A": [
+          [
+            8812814,
+            1,
+            7820,
+            "A",
+            0,
+            8812814
+          ],
+          [
+            6286193,
+            0,
+            4256,
+            "A",
+            0,
+            6286193
+          ],
+          [
+            4681859,
+            0,
+            7820,
+            "A",
+            0,
+            4681859
+          ],
+          [
+            4201106,
+            1,
+            2584,
+            "A",
+            0,
+            4201106
+          ],
+          [
+            4195908,
+            1,
+            4256,
+            "A",
+            0,
+            4195908
+          ]
+        ],
+        "native": [
+          [
+            4794569,
+            1,
+            7820,
+            "native",
+            0,
+            4794569
+          ],
+          [
+            4631787,
+            0,
+            7820,
+            "native",
+            0,
+            4631787
+          ],
+          [
+            4511335,
+            0,
+            3769,
+            "native",
+            0,
+            4511335
+          ],
+          [
+            4507375,
+            1,
+            3769,
+            "native",
+            0,
+            4507375
+          ],
+          [
+            4223066,
+            1,
+            7229,
+            "native",
+            0,
+            4223066
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            5348349,
+            1,
+            7820,
+            "P",
+            6985,
+            5341364
+          ],
+          [
+            5171439,
+            0,
+            7166,
+            "P",
+            4138,
+            5167301
+          ],
+          [
+            4839740,
+            0,
+            7143,
+            "P",
+            7975,
+            4831765
+          ],
+          [
+            4756261,
+            1,
+            4760,
+            "P",
+            7330,
+            4748931
+          ],
+          [
+            4665166,
+            0,
+            7820,
+            "P",
+            4688,
+            4660478
+          ]
+        ],
+        "strong_rule": [
+          [
+            5734421,
+            1,
+            7820,
+            "P",
+            10320,
+            5724101
+          ],
+          [
+            4681081,
+            0,
+            7820,
+            "P",
+            1928,
+            4679153
+          ],
+          [
+            4475444,
+            0,
+            3769,
+            "P",
+            3718,
+            4471726
+          ],
+          [
+            4364257,
+            1,
+            3769,
+            "P",
+            5249,
+            4359008
+          ],
+          [
+            4299436,
+            0,
+            4256,
+            "P",
+            6514,
+            4292922
+          ]
+        ],
+        "prev_table": [
+          [
+            5576759,
+            1,
+            7820,
+            "P",
+            13773,
+            5562986
+          ],
+          [
+            5011915,
+            0,
+            5066,
+            "P",
+            12477,
+            4999438
+          ],
+          [
+            4616752,
+            0,
+            7820,
+            "P",
+            7680,
+            4609072
+          ],
+          [
+            4430304,
+            0,
+            3769,
+            "P",
+            10189,
+            4420115
+          ],
+          [
+            4395647,
+            0,
+            4256,
+            "P",
+            44705,
+            4350942
+          ]
+        ],
+        "cost_tree": [
+          [
+            9386765,
+            1,
+            7820,
+            "P",
+            13543,
+            9373222
+          ],
+          [
+            4750409,
+            0,
+            7143,
+            "A",
+            14414,
+            4735995
+          ],
+          [
+            4642270,
+            0,
+            7820,
+            "P",
+            6504,
+            4635766
+          ],
+          [
+            4404008,
+            0,
+            3769,
+            "P",
+            7975,
+            4396033
+          ],
+          [
+            4400415,
+            1,
+            3769,
+            "P",
+            2673,
+            4397742
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 1862153716.5,
+        "min_sql_ns": 1844320159.5,
+        "pa_agreements": 9577
+      },
+      "rejects": 0
+    },
+    "fitness": {
+      "seed": 990109,
+      "n": 10000,
+      "nonempty": 5286,
+      "queries_digest": "8964a0cbe6ffbb1a3dd0769d5bd7f58e3e42092e1ca693f4c6e6f7e8671f2906",
+      "result_digest": "6138247f51f9801bd4948c595bf4d1a17c516ed5fba74337a311b8d6b77fd43a",
+      "db_build_ns": 65217518,
+      "stats_setup_ns": 8948111,
+      "plans": {
+        "P": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_parent (parent=? AND id>? AND id<?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "A": [
+          "SEARCH a USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ],
+        "native": [
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+          "SEARCH a USING COVERING INDEX by_score (parent=? AND score>?)",
+          "SEARCH b USING COVERING INDEX by_score (parent=? AND score>?)"
+        ]
+      },
+      "ulp_diffs_test": 0,
+      "pass_totals": [
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2674131487,
+            "total_ns": 2674131487
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 3212952029,
+            "total_ns": 3212952029
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 3122765571,
+            "total_ns": 3122765571
+          },
+          "cheap_ratio": {
+            "infer_ns": 20547322,
+            "sql_ns": 1561079894,
+            "total_ns": 1581627216
+          },
+          "strong_rule": {
+            "infer_ns": 21806339,
+            "sql_ns": 1550898242,
+            "total_ns": 1572704581
+          },
+          "prev_table": {
+            "infer_ns": 28216204,
+            "sql_ns": 1554678516,
+            "total_ns": 1582894720
+          },
+          "cost_tree": {
+            "infer_ns": 28691885,
+            "sql_ns": 1540976241,
+            "total_ns": 1569668126
+          }
+        },
+        {
+          "P": {
+            "infer_ns": 0,
+            "sql_ns": 2671697839,
+            "total_ns": 2671697839
+          },
+          "A": {
+            "infer_ns": 0,
+            "sql_ns": 3217948683,
+            "total_ns": 3217948683
+          },
+          "native": {
+            "infer_ns": 0,
+            "sql_ns": 3117729319,
+            "total_ns": 3117729319
+          },
+          "cheap_ratio": {
+            "infer_ns": 20905305,
+            "sql_ns": 1560202309,
+            "total_ns": 1581107614
+          },
+          "strong_rule": {
+            "infer_ns": 22041248,
+            "sql_ns": 1544231795,
+            "total_ns": 1566273043
+          },
+          "prev_table": {
+            "infer_ns": 30085469,
+            "sql_ns": 1556177654,
+            "total_ns": 1586263123
+          },
+          "cost_tree": {
+            "infer_ns": 29748907,
+            "sql_ns": 1542388670,
+            "total_ns": 1572137577
+          }
+        }
+      ],
+      "mean_totals": {
+        "P": {
+          "infer_ns": 0.0,
+          "sql_ns": 2672914663.0,
+          "total_ns": 2672914663.0
+        },
+        "A": {
+          "infer_ns": 0.0,
+          "sql_ns": 3215450356.0,
+          "total_ns": 3215450356.0
+        },
+        "native": {
+          "infer_ns": 0.0,
+          "sql_ns": 3120247445.0,
+          "total_ns": 3120247445.0
+        },
+        "cheap_ratio": {
+          "infer_ns": 20726313.5,
+          "sql_ns": 1560641101.5,
+          "total_ns": 1581367415.0
+        },
+        "strong_rule": {
+          "infer_ns": 21923793.5,
+          "sql_ns": 1547565018.5,
+          "total_ns": 1569488812.0
+        },
+        "prev_table": {
+          "infer_ns": 29150836.5,
+          "sql_ns": 1555428085.0,
+          "total_ns": 1584578921.5
+        },
+        "cost_tree": {
+          "infer_ns": 29220396.0,
+          "sql_ns": 1541682455.5,
+          "total_ns": 1570902851.5
+        }
+      },
+      "choice_counts": {
+        "cheap_ratio": {
+          "P": 5397,
+          "A": 4603
+        },
+        "strong_rule": {
+          "P": 5568,
+          "A": 4432
+        },
+        "prev_table": {
+          "P": 5471,
+          "A": 4529
+        },
+        "cost_tree": {
+          "P": 5544,
+          "A": 4456
+        }
+      },
+      "choice_digests": {
+        "cheap_ratio": "7a2124a676cb0024908bccfdc301d4238b53def1c5a34e9115e357e417a957d5",
+        "strong_rule": "c4a92d46d762b737e7e38d5a7ce648cde4d4960c10459aefb2c14e63c20a8e94",
+        "prev_table": "6982728629c71fdd65758fc4fd34c1f0f83305f8ba00c4c72df85ab2eb0ec57d",
+        "cost_tree": "735a4406ca53e75993886711d83e1edb77b1ae7de85c62a424f0acbdba270963"
+      },
+      "disagree_tree_vs_strong": 338,
+      "disagree_tree_vs_cheap": 799,
+      "disagree_tree_vs_table": 541,
+      "percentiles": {
+        "P": {
+          "p50_sql_ns": 105478.0,
+          "p99_sql_ns": 1863416.469999992,
+          "max_sql_ns": 4815638
+        },
+        "A": {
+          "p50_sql_ns": 128890.0,
+          "p99_sql_ns": 2089278.2199999916,
+          "max_sql_ns": 6198864
+        },
+        "native": {
+          "p50_sql_ns": 118832.0,
+          "p99_sql_ns": 2071744.8999999994,
+          "max_sql_ns": 7624258
+        },
+        "cheap_ratio": {
+          "p50_sql_ns": 50879.5,
+          "p99_sql_ns": 1685821.0399999977,
+          "max_sql_ns": 4677120,
+          "p50_infer_ns": 1765.5,
+          "p99_infer_ns": 7147.099999999984
+        },
+        "strong_rule": {
+          "p50_sql_ns": 50037.5,
+          "p99_sql_ns": 1667173.919999984,
+          "max_sql_ns": 5513938,
+          "p50_infer_ns": 1872.0,
+          "p99_infer_ns": 7580.269999999957
+        },
+        "prev_table": {
+          "p50_sql_ns": 50819.5,
+          "p99_sql_ns": 1692778.2199999976,
+          "max_sql_ns": 4826221,
+          "p50_infer_ns": 2447.0,
+          "p99_infer_ns": 9720.799999999872
+        },
+        "cost_tree": {
+          "p50_sql_ns": 50155.0,
+          "p99_sql_ns": 1668144.5999999961,
+          "max_sql_ns": 5242260,
+          "p50_infer_ns": 2488.0,
+          "p99_infer_ns": 9061.509999999918
+        }
+      },
+      "slow_top5": {
+        "P": [
+          [
+            4815638,
+            0,
+            8013,
+            "P",
+            0,
+            4815638
+          ],
+          [
+            4661447,
+            1,
+            4866,
+            "P",
+            0,
+            4661447
+          ],
+          [
+            4639556,
+            0,
+            4866,
+            "P",
+            0,
+            4639556
+          ],
+          [
+            4604463,
+            1,
+            3659,
+            "P",
+            0,
+            4604463
+          ],
+          [
+            4550988,
+            0,
+            3659,
+            "P",
+            0,
+            4550988
+          ]
+        ],
+        "A": [
+          [
+            6198864,
+            0,
+            2943,
+            "A",
+            0,
+            6198864
+          ],
+          [
+            6067511,
+            1,
+            6767,
+            "A",
+            0,
+            6067511
+          ],
+          [
+            5747381,
+            1,
+            4035,
+            "A",
+            0,
+            5747381
+          ],
+          [
+            4911752,
+            0,
+            4866,
+            "A",
+            0,
+            4911752
+          ],
+          [
+            4908953,
+            0,
+            3659,
+            "A",
+            0,
+            4908953
+          ]
+        ],
+        "native": [
+          [
+            7624258,
+            0,
+            2943,
+            "native",
+            0,
+            7624258
+          ],
+          [
+            4767955,
+            1,
+            3659,
+            "native",
+            0,
+            4767955
+          ],
+          [
+            4683609,
+            1,
+            4866,
+            "native",
+            0,
+            4683609
+          ],
+          [
+            4671749,
+            0,
+            3659,
+            "native",
+            0,
+            4671749
+          ],
+          [
+            4666334,
+            0,
+            4866,
+            "native",
+            0,
+            4666334
+          ]
+        ],
+        "cheap_ratio": [
+          [
+            4681560,
+            1,
+            4866,
+            "P",
+            4440,
+            4677120
+          ],
+          [
+            4644884,
+            0,
+            4866,
+            "P",
+            2551,
+            4642333
+          ],
+          [
+            4593407,
+            1,
+            3659,
+            "P",
+            6158,
+            4587249
+          ],
+          [
+            4575853,
+            0,
+            3659,
+            "P",
+            2852,
+            4573001
+          ],
+          [
+            4539738,
+            1,
+            6767,
+            "P",
+            13758,
+            4525980
+          ]
+        ],
+        "strong_rule": [
+          [
+            5523381,
+            0,
+            2943,
+            "P",
+            9443,
+            5513938
+          ],
+          [
+            4727096,
+            1,
+            4866,
+            "P",
+            4455,
+            4722641
+          ],
+          [
+            4714279,
+            1,
+            3659,
+            "P",
+            10807,
+            4703472
+          ],
+          [
+            4711681,
+            0,
+            3659,
+            "P",
+            3422,
+            4708259
+          ],
+          [
+            4657464,
+            0,
+            4866,
+            "P",
+            2617,
+            4654847
+          ]
+        ],
+        "prev_table": [
+          [
+            4834111,
+            1,
+            3659,
+            "P",
+            7890,
+            4826221
+          ],
+          [
+            4644217,
+            1,
+            4866,
+            "P",
+            6818,
+            4637399
+          ],
+          [
+            4643397,
+            0,
+            2943,
+            "P",
+            19879,
+            4623518
+          ],
+          [
+            4626523,
+            0,
+            4866,
+            "P",
+            3334,
+            4623189
+          ],
+          [
+            4623534,
+            0,
+            3659,
+            "P",
+            7416,
+            4616118
+          ]
+        ],
+        "cost_tree": [
+          [
+            5247081,
+            0,
+            2943,
+            "P",
+            4821,
+            5242260
+          ],
+          [
+            4735635,
+            0,
+            4866,
+            "P",
+            8177,
+            4727458
+          ],
+          [
+            4649601,
+            1,
+            4866,
+            "P",
+            4547,
+            4645054
+          ],
+          [
+            4566801,
+            0,
+            3659,
+            "P",
+            4413,
+            4562388
+          ],
+          [
+            4538550,
+            1,
+            6767,
+            "P",
+            12260,
+            4526290
+          ]
+        ]
+      },
+      "diag": {
+        "replay_sql_ns": 1526754903.5,
+        "min_sql_ns": 1516482181.5,
+        "pa_agreements": 9647
+      },
+      "rejects": 0
+    }
+  },
+  "policies": {
+    "P": {
+      "train_db_build_ns": 0.0,
+      "train_stats_setup_ns": 0.0,
+      "train_base_feature_ns": 0.0,
+      "train_extra_feature_ns": 0.0,
+      "train_label_ns": 0.0,
+      "fit_ns": 0.0,
+      "offline_fixed_ns": 0.0,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 0.0,
+      "infer_ns": 0.0,
+      "sql_ns": 36933465683.0,
+      "loop_ns": 36933465683.0,
+      "serving_total_ns": 37752048721.0,
+      "total_ns": 37752048721.0,
+      "model_bytes": 0,
+      "source_bytes": 0,
+      "param_count": 0
+    },
+    "A": {
+      "train_db_build_ns": 0.0,
+      "train_stats_setup_ns": 0.0,
+      "train_base_feature_ns": 0.0,
+      "train_extra_feature_ns": 0.0,
+      "train_label_ns": 0.0,
+      "fit_ns": 0.0,
+      "offline_fixed_ns": 0.0,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 0.0,
+      "infer_ns": 0.0,
+      "sql_ns": 42172270390.0,
+      "loop_ns": 42172270390.0,
+      "serving_total_ns": 42990853428.0,
+      "total_ns": 42990853428.0,
+      "model_bytes": 0,
+      "source_bytes": 0,
+      "param_count": 0
+    },
+    "native": {
+      "train_db_build_ns": 0.0,
+      "train_stats_setup_ns": 0.0,
+      "train_base_feature_ns": 0.0,
+      "train_extra_feature_ns": 0.0,
+      "train_label_ns": 0.0,
+      "fit_ns": 0.0,
+      "offline_fixed_ns": 0.0,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 0.0,
+      "infer_ns": 0.0,
+      "sql_ns": 42435926824.0,
+      "loop_ns": 42435926824.0,
+      "serving_total_ns": 43254509862.0,
+      "total_ns": 43254509862.0,
+      "model_bytes": 0,
+      "source_bytes": 0,
+      "param_count": 0
+    },
+    "cheap_ratio": {
+      "train_db_build_ns": 523287939,
+      "train_stats_setup_ns": 62183937,
+      "train_base_feature_ns": 4271232,
+      "train_extra_feature_ns": 0.0,
+      "train_label_ns": 4397715099,
+      "fit_ns": 5220406,
+      "offline_fixed_ns": 4992678613.0,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 101865109,
+      "infer_ns": 229679155.0,
+      "sql_ns": 21528801897.0,
+      "loop_ns": 21758481052.0,
+      "serving_total_ns": 22678929199.0,
+      "total_ns": 27671607812.0,
+      "model_bytes": 32,
+      "source_bytes": 735,
+      "param_count": 1
+    },
+    "strong_rule": {
+      "train_db_build_ns": 523287939,
+      "train_stats_setup_ns": 62183937,
+      "train_base_feature_ns": 4271232,
+      "train_extra_feature_ns": 3041036,
+      "train_label_ns": 4397715099,
+      "fit_ns": 503067916,
+      "offline_fixed_ns": 5493567159,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 101865109,
+      "infer_ns": 241315724.0,
+      "sql_ns": 21322174836.0,
+      "loop_ns": 21563490560.0,
+      "serving_total_ns": 22483938707.0,
+      "total_ns": 27977505866.0,
+      "model_bytes": 64,
+      "source_bytes": 770,
+      "param_count": 6
+    },
+    "prev_table": {
+      "train_db_build_ns": 523287939,
+      "train_stats_setup_ns": 62183937,
+      "train_base_feature_ns": 4271232,
+      "train_extra_feature_ns": 0.0,
+      "train_label_ns": 4397715099,
+      "fit_ns": 292065132,
+      "offline_fixed_ns": 5279523339.0,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 101865109,
+      "infer_ns": 314343924.0,
+      "sql_ns": 21533944400.5,
+      "loop_ns": 21848288324.5,
+      "serving_total_ns": 22768736471.5,
+      "total_ns": 28048259810.5,
+      "model_bytes": 513,
+      "source_bytes": 1000,
+      "param_count": 128
+    },
+    "cost_tree": {
+      "train_db_build_ns": 523287939,
+      "train_stats_setup_ns": 62183937,
+      "train_base_feature_ns": 4271232,
+      "train_extra_feature_ns": 11340667,
+      "train_label_ns": 4397715099,
+      "fit_ns": 3751949161,
+      "offline_fixed_ns": 8750748035,
+      "test_db_build_ns": 818583038,
+      "test_stats_setup_ns": 101865109,
+      "infer_ns": 315324233.0,
+      "sql_ns": 21290256535.5,
+      "loop_ns": 21605580768.5,
+      "serving_total_ns": 22526028915.5,
+      "total_ns": 31276776950.5,
+      "model_bytes": 674,
+      "source_bytes": 1592,
+      "param_count": 29
+    }
+  },
+  "per_site_serving_ns": {
+    "P": [
+      3986758733.5,
+      3048743519.0,
+      4185517682.5,
+      2544716539.0,
+      1795169475.0,
+      5351108417.5,
+      9413470031.0,
+      1993535071.5,
+      2694897071.0,
+      2738132181.0
+    ],
+    "A": [
+      4812209140.5,
+      4113009438.5,
+      4501053226.0,
+      3008099571.0,
+      1651981789.0,
+      5420830711.5,
+      10584872350.0,
+      2273979741.5,
+      3344149586.0,
+      3280667874.0
+    ],
+    "native": [
+      4287142413.5,
+      3722829856.0,
+      4400901116.0,
+      2705144731.5,
+      1119791220.5,
+      7380690387.0,
+      11042374582.0,
+      2107662115.5,
+      3302508477.0,
+      3185464963.0
+    ],
+    "cheap_ratio": [
+      2496124422.0,
+      2100807358.5,
+      2265240132.0,
+      1493474354.5,
+      948637569.0,
+      2601986643.5,
+      5987599179.5,
+      1168612330.5,
+      1960914165.5,
+      1655533044.0
+    ],
+    "strong_rule": [
+      2491325709.5,
+      2081937722.0,
+      2231968498.5,
+      1477198958.5,
+      946073400.0,
+      2550307868.5,
+      5946138782.5,
+      1158537142.5,
+      1956796184.0,
+      1643654441.0
+    ],
+    "prev_table": [
+      2524548193.5,
+      2099740986.5,
+      2263588022.0,
+      1505516725.0,
+      958713985.0,
+      2595638943.0,
+      6019081070.5,
+      1179938527.0,
+      1963225468.5,
+      1658744550.5
+    ],
+    "cost_tree": [
+      2497690666.5,
+      2082167513.5,
+      2234407851.0,
+      1480725685.5,
+      952485308.5,
+      2563544578.0,
+      5949394135.0,
+      1162322230.0,
+      1958222467.0,
+      1645068480.5
+    ]
+  },
+  "per_site_loop_ns": {
+    "P": [
+      3866664802.5,
+      2989044798.0,
+      4102284767.5,
+      2491766314.0,
+      1760279884.0,
+      5239738682.5,
+      9216647913.0,
+      1944664096.5,
+      2649459762.0,
+      2672914663.0
+    ],
+    "A": [
+      4692115209.5,
+      4053310717.5,
+      4417820311.0,
+      2955149346.0,
+      1617092198.0,
+      5309460976.5,
+      10388050232.0,
+      2225108766.5,
+      3298712277.0,
+      3215450356.0
+    ],
+    "native": [
+      4167048482.5,
+      3663131135.0,
+      4317668201.0,
+      2652194506.5,
+      1084901629.5,
+      7269320652.0,
+      10845552464.0,
+      2058791140.5,
+      3257071168.0,
+      3120247445.0
+    ],
+    "cheap_ratio": [
+      2363198796.0,
+      2033361145.5,
+      2171154767.0,
+      1432423296.5,
+      908753505.0,
+      2475167152.5,
+      5771205305.5,
+      1113178168.5,
+      1908671500.5,
+      1581367415.0
+    ],
+    "strong_rule": [
+      2358400083.5,
+      2014491509.0,
+      2137883133.5,
+      1416147900.5,
+      906189336.0,
+      2423488377.5,
+      5729744908.5,
+      1103102980.5,
+      1904553519.0,
+      1569488812.0
+    ],
+    "prev_table": [
+      2391622567.5,
+      2032294773.5,
+      2169502657.0,
+      1444465667.0,
+      918829921.0,
+      2468819452.0,
+      5802687196.5,
+      1124504365.0,
+      1910982803.5,
+      1584578921.5
+    ],
+    "cost_tree": [
+      2364765040.5,
+      2014721300.5,
+      2140322486.0,
+      1419674627.5,
+      912601244.5,
+      2436725087.0,
+      5733000261.0,
+      1106888068.0,
+      1905979802.0,
+      1570902851.5
+    ]
+  },
+  "comparisons": {
+    "best_tuned_rule": "cheap_ratio",
+    "fastest_baseline": "cheap_ratio",
+    "fastest_serving_baseline": "strong_rule",
+    "vs": {
+      "cheap_ratio": {
+        "all_in": {
+          "saving": -0.13028405009905475,
+          "ci95_low": -0.1753323087884747,
+          "ci95_high": -0.09498088684733196,
+          "loso_min": -0.1680212475814693,
+          "loso_max": -0.1347650117577539,
+          "site_wins_serving": 8,
+          "site_wins_all_in": 0,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "serving": {
+          "saving": 0.0067419533858212866,
+          "ci95_low": 0.003445788586263743,
+          "ci95_high": 0.009987847098575564,
+          "loso_min": 0.005700978507240162,
+          "loso_max": 0.007653372745101694,
+          "site_wins_serving": 8,
+          "site_wins_all_in": 8,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "pass0_all_in_saving": -0.1298334155535812,
+        "pass1_all_in_saving": -0.13073498139917117,
+        "pass0_serving_saving": 0.007236743699909787,
+        "pass1_serving_saving": 0.006246765479803185
+      },
+      "strong_rule": {
+        "all_in": {
+          "saving": -0.11792584729682698,
+          "ci95_low": -0.15476258732322518,
+          "ci95_high": -0.08812326227672289,
+          "loso_min": -0.1496055927672546,
+          "loso_max": -0.12181593336356644,
+          "site_wins_serving": 0,
+          "site_wins_all_in": 0,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "serving": {
+          "saving": -0.0018720122416493457,
+          "ci95_low": -0.003279584157577009,
+          "ci95_high": -0.0009201145692760205,
+          "loso_min": -0.002348248024361954,
+          "loso_max": -0.001447478346206399,
+          "site_wins_serving": 0,
+          "site_wins_all_in": 0,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "pass0_all_in_saving": -0.1178301659319394,
+        "pass1_all_in_saving": -0.11802153170858709,
+        "pass0_serving_saving": -0.0017552524331743147,
+        "pass1_serving_saving": -0.0019887766766883974
+      },
+      "native": {
+        "all_in": {
+          "saving": 0.27691292652983435,
+          "ci95_low": 0.11792774030654166,
+          "ci95_high": 0.3735572351142916,
+          "loso_min": 0.19960481507942363,
+          "loso_max": 0.2803015513165783,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 9,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "serving": {
+          "saving": 0.4792212653115834,
+          "ci95_low": 0.4201844100554997,
+          "ci95_high": 0.543980789361659,
+          "loso_min": 0.44353613220884947,
+          "loso_max": 0.4879865274393588,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 10,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "pass0_all_in_saving": 0.27722235734474554,
+        "pass1_all_in_saving": 0.2766032738256907,
+        "pass0_serving_saving": 0.47945821162790414,
+        "pass1_serving_saving": 0.4789841490838197
+      },
+      "P": {
+        "all_in": {
+          "saving": 0.17152106944855838,
+          "ci95_low": 0.0546347611087238,
+          "ci95_high": 0.24413858688150808,
+          "loso_min": 0.10625782991588706,
+          "loso_max": 0.16369262465451895,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 7,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "serving": {
+          "saving": 0.4033163847086888,
+          "ci95_low": 0.3602238227184112,
+          "ci95_high": 0.4528790552488926,
+          "loso_min": 0.38389182071535066,
+          "loso_max": 0.415050593685932,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 10,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "pass0_all_in_saving": 0.17138503628693857,
+        "pass1_all_in_saving": 0.17165703900891682,
+        "pass0_serving_saving": 0.40323456395453483,
+        "pass1_serving_saving": 0.4033981672081768
+      },
+      "A": {
+        "all_in": {
+          "saving": 0.2724783423320135,
+          "ci95_low": 0.1902694676105575,
+          "ci95_high": 0.32003396590851113,
+          "loso_min": 0.2184349316708566,
+          "loso_max": 0.26644607267433496,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 9,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "serving": {
+          "saving": 0.47602740770833907,
+          "ci95_low": 0.4525836427778791,
+          "ci95_high": 0.5020050459190675,
+          "loso_min": 0.4686592422864605,
+          "loso_max": 0.4884698987942796,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 10,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "pass0_all_in_saving": 0.27275148079466727,
+        "pass1_all_in_saving": 0.27220503672097773,
+        "pass0_serving_saving": 0.4762383028515079,
+        "pass1_serving_saving": 0.4758163835068837
+      },
+      "prev_table": {
+        "all_in": {
+          "saving": -0.11510579129730503,
+          "ci95_low": -0.15544745822120506,
+          "ci95_high": -0.08264929991436845,
+          "loso_min": -0.14971979275428948,
+          "loso_max": -0.11940937796952888,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 0,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "serving": {
+          "saving": 0.010659684884306242,
+          "ci95_low": 0.008347764861741902,
+          "ci95_high": 0.012425765181130845,
+          "loso_min": 0.010248519231706221,
+          "loso_max": 0.011425076484097185,
+          "site_wins_serving": 10,
+          "site_wins_all_in": 10,
+          "n_sites": 10,
+          "reps": 10000,
+          "seed": 20261222
+        },
+        "pass0_all_in_saving": -0.11400544269399537,
+        "pass1_all_in_saving": -0.11620816200581663,
+        "pass0_serving_saving": 0.011872826314857754,
+        "pass1_serving_saving": 0.00944379654384675
+      }
+    },
+    "pass_vs_cheapest_tuned_rule": false,
+    "pass_vs_fastest_baseline": false,
+    "verdict": "FAIL"
+  },
+  "diag": {
+    "replay_sql_ns": 21084309593.5,
+    "min_sql_ns": 20928422305.0,
+    "pa_agreements": 96414,
+    "total_queries": 100000,
+    "total_executions": 1400000,
+    "total_rejects": 0,
+    "prior_excluded_unique": 12096
+  }
+}

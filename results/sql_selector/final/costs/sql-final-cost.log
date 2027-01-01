@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":3.253612878,"data":"STAGE0_CHECK primary artifacts verified; global_unique_test: 100000\n"}
+,{"stream_name":"stdout","time":32.378868104,"data":"COST_TEST boardgames (1/10): tree_ms 2516.95 strong_ms 2465.01 cheap_ms 2519.35 table_ms 2514.59 native_ms 4276.64\n"}
+,{"stream_name":"stdout","time":57.091668748,"data":"COST_TEST chess (2/10): tree_ms 2072.37 strong_ms 2113.88 cheap_ms 2107.56 table_ms 2127.83 native_ms 3683.04\n"}
+,{"stream_name":"stdout","time":84.539885701,"data":"COST_TEST gardening (3/10): tree_ms 2234.25 strong_ms 2249.99 cheap_ms 2292.15 table_ms 2314.21 native_ms 4366.67\n"}
+,{"stream_name":"stdout","time":102.282475529,"data":"COST_TEST linguistics (4/10): tree_ms 1459.95 strong_ms 1489.4 cheap_ms 1483.15 table_ms 1549.8 native_ms 2643.88\n"}
+,{"stream_name":"stdout","time":112.295456172,"data":"COST_TEST earthscience (5/10): tree_ms 922.18 strong_ms 912.39 cheap_ms 917.3 table_ms 923.68 native_ms 1106.2\n"}
+,{"stream_name":"stdout","time":148.424376486,"data":"COST_TEST emacs (6/10): tree_ms 2587.68 strong_ms 2612.55 cheap_ms 2643.73 table_ms 2642.61 native_ms 7282.51\n"}
+,{"stream_name":"stdout","time":218.63116874,"data":"COST_TEST aviation (7/10): tree_ms 5969.36 strong_ms 5989.6 cheap_ms 5951.12 table_ms 6030.71 native_ms 10834.89\n"}
+,{"stream_name":"stdout","time":232.388801032,"data":"COST_TEST pets (8/10): tree_ms 1133.22 strong_ms 1126.43 cheap_ms 1167.15 table_ms 1145.44 native_ms 2068.67\n"}
+,{"stream_name":"stdout","time":255.015649281,"data":"COST_TEST outdoors (9/10): tree_ms 1946.63 strong_ms 1974.08 cheap_ms 1947.57 table_ms 1961.79 native_ms 3249.2\n"}
+,{"stream_name":"stdout","time":275.056425981,"data":"COST_TEST fitness (10/10): tree_ms 1668.36 strong_ms 1669.06 cheap_ms 1661.57 table_ms 1663.0 native_ms 3112.28\n"}
+,{"stream_name":"stdout","time":280.229074456,"data":"COST_AUDIT_DONE equiv_checks: 800000 choice_checks: 400000\n"}
+,{"stream_name":"stdout","time":280.22910922,"data":"cost_tree wall_srv_s 22.511 orig_srv_s 22.526 core_all_in_s 31.5685 strict_all_in_s 31.6288\n"}
+,{"stream_name":"stdout","time":280.22911993,"data":"strong_rule wall_srv_s 22.6024 orig_srv_s 22.4839 core_all_in_s 28.4026 strict_all_in_s 28.4552\n"}
+,{"stream_name":"stdout","time":280.229125196,"data":"cheap_ratio wall_srv_s 22.6907 orig_srv_s 22.6789 core_all_in_s 27.9909 strict_all_in_s 28.0442\n"}
+,{"stream_name":"stdout","time":280.229130612,"data":"prev_table wall_srv_s 22.8736 orig_srv_s 22.7687 core_all_in_s 28.4597 strict_all_in_s 28.52\n"}
+,{"stream_name":"stdout","time":280.229135675,"data":"native wall_srv_s 42.624 orig_srv_s 43.2545 core_all_in_s 42.624 strict_all_in_s 42.6428\n"}
+,{"stream_name":"stderr","time":283.228228868,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":283.228268394,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":283.646337186,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":283.646367183,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":285.902252909,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":287.24069752,"data":"[NbConvertApp] Writing 357493 bytes to __results__.html\n"}
+]
